@@ -129,6 +129,14 @@ To run the desktop application from within the build tree, switch to the main CM
 
 Note that RStudio will attempt to launch the copy of `RSession.exe` that matches the bit flavor of the default version of R on the system, but by default the makefiles will only produce the 32-bit flavor of `RSession.exe`. This means that if you have 64 bit R on your system set as the default, you will need to *hold down Control while launching RStudio Desktop for the first time*, and select the 32 bit version of R to use with RStudio.
 
+### OS X Desktop Development
+
+To run the desktop application from OS X, create and switch to a new build directory and run the following commands:
+
+- cmake -G Xcode ~/rstudio/src/cpp
+- xcodebuild
+- ./desktop-mac/Debug/RStudio.app/Contents/MacOS/RStudio
+
 ## Testing
 
 RStudio includes a suite of tests authored using the [Selenium](http://docs.seleniumhq.org/) test framework. These tests only cover a small portion of the product's functionality. You can run them as follows:
