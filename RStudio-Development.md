@@ -137,6 +137,8 @@ To run the desktop application from OS X, create and switch to a new build direc
 - xcodebuild
 - ./desktop-mac/Debug/RStudio.app/Contents/MacOS/RStudio
 
+To run using the native OS components (for instance, to use the OS dialogs) run `ant draft` instead of `ant devmode`
+
 ## Testing
 
 RStudio includes a suite of tests authored using the [Selenium](http://docs.seleniumhq.org/) test framework. These tests only cover a small portion of the product's functionality. You can run them as follows:
