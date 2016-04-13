@@ -176,4 +176,6 @@ C:\Program Files\R\R-2.15.1\bin\i386
 
 - On launching `rstudio.exe`, you may be met with a blank screen. If this happens, first launch `rstudio.exe` by CTRL-clicking on it, and then select a 32-bit flavor of R. After this, the invocation `desktop\rstudio.exe` should successfully launch RStudio.
 
-- If you get compilation errors related to `R_running_as_main_program`, you're working with a version of R that is missing an `extern` declaration on this symbol (this is known to be an issue in R-3.2). Find where R is installed on your system, and add `extern` to the declaration of `R_running_as_main_program` in `Rinterface.h` (see https://github.com/wch/r-source/commit/a20404b9b8310ef5e58f50458a492400abbea4bf). 
+- If you get compilation errors related to `R_running_as_main_program`, you're working with a version of R that is missing an `extern` declaration on this symbol (this is known to be an issue in R-3.2). Find where R is installed on your system, and add `extern` to the declaration of `R_running_as_main_program` in `Rinterface.h` (see https://github.com/wch/r-source/commit/a20404b9b8310ef5e58f50458a492400abbea4bf).
+
+- RStudio uses git during the build + install phases with `cmake`. On Windows, you can use the the Git installer provided [here](https://git-scm.com/download/win) -- after installing to the default location, you can put `C:\Program Files\Git\cmd` on the `PATH` (note: not `C:\Program Files\Git\bin`)
