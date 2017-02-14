@@ -97,21 +97,15 @@ Currently, we build against Qt 5.4.1 -- you can download this from the Qt websit
 
 [http://download.qt.io/official_releases/qt/5.4/5.4.1/qt-opensource-windows-x86-mingw491_opengl-5.4.1.exe](http://download.qt.io/official_releases/qt/5.4/5.4.1/qt-opensource-windows-x86-mingw491_opengl-5.4.1.exe)
 
+You should download and install this to the default location on your system (`C:/Qt/Qt5.4.1`).
 
-This installation comes with MinGW 4.9.1 pre-packaged, and so should be sufficient for installation. Ensure that you install in the default location:
+### Rtools
 
-![Qt Installation Directory](http://i.imgur.com/v8qwJPN.png)
+In the past, RStudio used the MinGW toolchain packaged with Qt for compilation of C / C++ code; however, RStudio now instead uses [Rtools 3.3](https://cran.r-project.org/bin/windows/Rtools/) to ensure compatibility with versions of R built with the newer Rtools toolchain. Running the dependency script at:
 
-On installation, you must ensure that the `MinGW 4.9.1` toolchain is installed as well:
+    dependencies/windows/install-dependencies.cmd
 
-![MinGW 4.9.1 Tool Selection](http://i.imgur.com/EsDvUKX.png)
-
-Finally, make sure the following directories are made available on your `PATH`:
-
-    C:\Qt\Qt5.4.1\5.4\mingw491_32\bin
-    C:\Qt\Qt5.4.1\Tools\mingw491_32\bin
-
-After this, you should be able to successfully open the `src/CMakeLists.txt` file within Qt Creator, and build RStudio on Windows.
+should be sufficient to ensure that Rtools is installed in the RStudio source tree. After this, you should be able to successfully open the `src/CMakeLists.txt` file within Qt Creator, and build RStudio on Windows.
 
 ### CMake
 
