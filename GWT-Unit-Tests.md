@@ -48,6 +48,8 @@ If you use Eclipse, you can write and run tests inside Eclipse. This shortens th
 
 If you want to write your tests in Eclipse, you need to add the `src/gwt/test` folder to your project. Right-click on your project in Package Explorer and choose *Build Path > Link Source...*
 
+![](images/link-source.png)
+
 ### Running Tests
 
 Right-click on your test class file (`FooTests`) in Package Explorer and choose *Run As > JUnit Test*.
