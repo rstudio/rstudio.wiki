@@ -95,7 +95,7 @@ or you can [compile OpenSSL yourself](https://apple.stackexchange.com/questions/
 
 Currently, we build against Qt 5.4.1 -- you can download this from the Qt website at:
 
-[http://download.qt.io/official_releases/qt/5.4/5.4.1/qt-opensource-windows-x86-mingw491_opengl-5.4.1.exe](http://download.qt.io/official_releases/qt/5.4/5.4.1/qt-opensource-windows-x86-mingw491_opengl-5.4.1.exe)
+[http://download.qt.io/archive/qt/5.4/5.4.1/qt-opensource-windows-x86-mingw491_opengl-5.4.1.exe](http://download.qt.io/archive/qt/5.4/5.4.1/qt-opensource-windows-x86-mingw491_opengl-5.4.1.exe)
 
 You should download and install this to the default location on your system (`C:/Qt/Qt5.4.1`).
 
