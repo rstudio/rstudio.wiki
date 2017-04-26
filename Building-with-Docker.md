@@ -1,4 +1,6 @@
-RStudio is built inside Docker containers. It is often helpful to build it yourself inside Docker. This is useful, for instance:
+RStudio can build natively on an appropriately configured machine. However, official releases are now (or soon will be) built inside Docker containers. It's occasionally useful to be able to simulate this process using your local machine; for instance:
+
+- To build a platform for which you don't have a warm development configuration
 
 - To validate a change which only affects a platform other than your system's native operating system; for instance, an `#ifdef` that affects Linux when you're developing on macOS
 
@@ -7,6 +9,8 @@ RStudio is built inside Docker containers. It is often helpful to build it yours
 - To validate the effect of non-code configuration changes
 
 - To double-check a fix for a build break prior to committing it
+
+etc., etc.
 
 In the build lab, the Docker containers are orchestrated by Jenkins, but on your own development machine, you can kick off builds manually. Inside the `docker` folder you'll find a script `docker-compile.sh`. Run it as follows:
 
