@@ -123,7 +123,7 @@ It's possible when compiling the GWT sources that Java will run out of heap spac
 
 To run the desktop application from within the build tree, switch to the main CMake build directory (the one where rserver-dev is run from as described above) and run this command (it's distinct for each platform):
 
-- Linux: `desktop/rstudio`
+- Linux: `rstudio-dev`
 - Mac OS X: `desktop/RStudio.app/Contents/MacOS/RStudio`
 - Windows: `desktop\rstudio.exe`
 
