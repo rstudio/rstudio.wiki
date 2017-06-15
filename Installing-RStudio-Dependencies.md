@@ -27,6 +27,10 @@ On all platforms you need to install a version of R to target development agains
 
 ## Additional Dependencies (Linux)
 
+Note that RStudio does not currently compile on Linux with `gcc` version 4.8 or newer. Ubuntu ships with `gcc` 4.8 starting in Ubuntu 13.10. 
+
+Run `gcc --version` to see what version is current on your system. On most systems, you can install `gcc` 4.7 (e.g. on Debian-based systems `apt-get install gcc-4.7` and then `apt-get install g++-4.7`) side-by-side with the newer compiler. This must be done before running the following scripts.
+
 On Linux all dependencies can be installed installed using the scripts in:
 
 ```text
@@ -40,10 +44,6 @@ There is a separate script for systems with debian, yum, or zypper based package
 ```text
 ./install-dependencies-debian
 ```
-
-Finally, note that RStudio does not currently compile on Linux with `gcc` version 4.8 or newer. Ubuntu ships with `gcc` 4.8 starting in Ubuntu 13.10. 
-
-Run `gcc --version` to see what version is current on your system. On most systems, you can install `gcc` 4.7 (e.g. on Debian-based systems `apt-get install gcc-4.7` and then `apt-get install g++-4.7`) side-by-side with the newer compiler. 
 
 ## Additional Dependencies (Mac OS X)
 
