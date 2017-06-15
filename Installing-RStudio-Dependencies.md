@@ -27,12 +27,12 @@ On all platforms you need to install a version of R to target development agains
 
 ## Additional Dependencies (Linux)
 
-### Special Cases for Newer Ubuntu Builds (13.10+)
+### gcc version
 Note that RStudio does not currently compile on Linux with `gcc` version 4.8 or newer. Ubuntu ships with `gcc` 4.8 starting in Ubuntu 13.10.
 
-Run `gcc --version` to see what version is current on your system. On most systems, you can install `gcc` 4.7 (e.g. on Debian-based systems `apt-get install gcc-4.7` and then `apt-get install g++-4.7`) side-by-side with the newer compiler. This must be done before running the following scripts.
+Run `gcc --version` to see what version is on your system. On most systems, you can install `gcc` 4.7 (e.g. on Debian-based systems `apt-get install gcc-4.7` and then `apt-get install g++-4.7`) side-by-side with the newer compiler. Then you must ensure 4.7 is the default compiler. This must be done before running the following scripts.
 
-Also, you must manually select and install an OpenJDK, the Ubuntu/Debian script does not do it. For example, you could do `apt-get install openjdk-8-jdk`. 
+Also, on Debian platforms you must manually select and install an OpenJDK, the Ubuntu/Debian script does not do it. For example, you could do `apt-get install openjdk-8-jdk`. 
 
 ### Install Linux Dependencies
 
