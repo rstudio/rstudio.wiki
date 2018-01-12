@@ -1,6 +1,6 @@
 ## Overview
 
-This document describes how to configure a Linux, OS X, or Windows system to do RStudio development. After installing required dependencies for your target platform you should install the recommended development tools and review the section on iterative development to understand the optimal development workflow.
+This document describes how to configure a Linux, macOS, or Windows system to do RStudio development. After installing required dependencies for your target platform you should install the recommended development tools and review the section on iterative development to understand the optimal development workflow.
 
 ## Getting the Code
 
@@ -69,11 +69,11 @@ Once the plugin is installed, open the project:
 
 ## Development Workflow
 
-Linux or Mac OS X are strongly recommended for feature development since they support an incremental development model (described below) whereas on Windows you need to do a rebuild and/or relaunch for each iteration. 
+Linux or macOS are strongly recommended for feature development since they support an incremental development model (described below) whereas on Windows you need to do a rebuild and/or relaunch for each iteration. 
 
 ### C/C++ 
 
-To run a local server on Linux or Mac OS X you execute a script within the CMake build directory. For example:
+To run a local server on Linux or macOS you execute a script within the CMake build directory. For example:
 
 ```
 cd rstudio/src/cpp-build
@@ -123,19 +123,12 @@ It's possible when compiling the GWT sources that Java will run out of heap spac
 
 To run the desktop application from within the build tree, switch to the main CMake build directory (the one where rserver-dev is run from as described above) and run this command (it's distinct for each platform):
 
-- Linux: `rstudio-dev`
-- Mac OS X: `desktop/RStudio.app/Contents/MacOS/RStudio`
+- Linux and macOS: `rstudio-dev`
 - Windows: `desktop\rstudio.exe`
 
 Note that RStudio will attempt to launch the copy of `RSession.exe` that matches the bit flavor of the default version of R on the system, but by default the makefiles will only produce the 32-bit flavor of `RSession.exe`. This means that if you have 64 bit R on your system set as the default, you will need to *hold down Control while launching RStudio Desktop for the first time*, and select the 32 bit version of R to use with RStudio.
 
-### OS X Desktop Development
-
-To run the desktop application from OS X, create and switch to a new build directory and run the following commands:
-
-- cmake -G Xcode ~/rstudio/src/cpp
-- xcodebuild
-- ./desktop-mac/Debug/RStudio.app/Contents/MacOS/RStudio
+### macOS Desktop Development
 
 To run using the native OS components (for instance, to use the OS dialogs) run `ant desktop` (or `ant draft` for release builds) instead of `ant devmode`
 
