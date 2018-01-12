@@ -96,11 +96,11 @@ or you can [compile OpenSSL yourself](https://apple.stackexchange.com/questions/
 
 ### Qt SDK
 
-Currently, we build against Qt 5.4.1 -- you can download this from the Qt website at:
+Currently, we build against Qt 5.9.2 -- you can download this from the Qt website at:
 
-[http://download.qt.io/archive/qt/5.4/5.4.1/qt-opensource-windows-x86-mingw491_opengl-5.4.1.exe](http://download.qt.io/archive/qt/5.4/5.4.1/qt-opensource-windows-x86-mingw491_opengl-5.4.1.exe)
+[https://download.qt.io/official_releases/qt/5.9/5.9.2/qt-opensource-windows-x86-5.9.2.exe](https://download.qt.io/official_releases/qt/5.9/5.9.2/qt-opensource-windows-x86-5.9.2.exe)
 
-You should download and install this to the default location on your system (`C:/Qt/Qt5.4.1`).
+You should download and install this to the default location on your system (`C:/Qt/Qt5.9.2`).
 
 ### Rtools
 
