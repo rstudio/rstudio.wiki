@@ -12,7 +12,7 @@ On all platforms you need to install a version of R to target development agains
 - [Older versions](http://cran.rstudio.com/src/base/R-2/)
 - [Development versions](http://cran.rstudio.com/Software/R/)
 
-### Mac OS X
+### macOS
 
 - [Current version](http://cran.rstudio.com/bin/macosx/)
 - [Older versions](http://cran.rstudio.com/bin/macosx/old/)
@@ -48,7 +48,7 @@ There is a separate script for systems with debian, yum, or zypper based package
 ./install-dependencies-debian
 ```
 
-## Additional Dependencies (Mac OS X)
+## Additional Dependencies (macOS)
 
 ### C/C++ Tools
 
