@@ -68,7 +68,7 @@ You should install the latest version of CMake from here:
 
 - [CMake Download](http://www.cmake.org/cmake/resources/software.html)
 
-Finally, you can install the remaining dependencies (including the Boost C++ libraries) using the script at:
+Finally, you can install the remaining dependencies (including the Boost C++ libraries and Qt 5.9.2) using the script at:
 
 ```text
 rstudio
