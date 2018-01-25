@@ -54,13 +54,13 @@ There is a separate script for systems with debian, yum, or zypper based package
 
 The C/C++ development tools required RStudio development can be obtained by installing the Command Line Tools for XCode. You can do this one of two ways. Either:
 
-1. Download and install XCode from the Mac AppStore: [http://itunes.apple.com/us/app/xcode/id497799835?mt=12](http://itunes.apple.com/us/app/xcode/id497799835?mt=12)
+1. Download and install XCode from the Mac AppStore: <http://itunes.apple.com/us/app/xcode/id497799835?mt=12>
 2. Within XCode go to **Preferences : Downloads** and install the Command Line Tools
 
 Or alternatively (for a smaller download size):
 
-1. Register as an Apple Developer (free) here: [https://developer.apple.com/programs/register/](https://developer.apple.com/programs/register/)
-2. Download the Command Line Tools for XCode appropriate for the version of OS X you are running from here: [https://developer.apple.com/downloads/](https://developer.apple.com/downloads/)
+1. Register as an Apple Developer (free) here: <https://developer.apple.com/programs/register/>
+2. Download the Command Line Tools for Xcode appropriate for the version of OS X you are running from here: <https://developer.apple.com/downloads/](https://developer.apple.com/downloads/>
 
 ### Other Dependencies
 
@@ -98,13 +98,13 @@ or you can [compile OpenSSL yourself](https://apple.stackexchange.com/questions/
 
 Currently, we build against Qt 5.10 -- you can download this from the Qt website at:
 
-<https://download.qt.io/official_releases/qt/5.10/5.10.0/qt-opensource-windows-x86-5.10.0.exe>
+- <https://download.qt.io/official_releases/qt/5.10/5.10.0/qt-opensource-windows-x86-5.10.0.exe>
 
 You should download and install this to the default location on your system (`C:/Qt`).
 
 ### MSVC
 
-RStudio uses MSVC 2015 for compilation on Windows. These can be downloaded here: http://landinghub.visualstudio.com/visual-cpp-build-tools. Install these tools to the default location. If you're using Qt Creator during development, it should automatically detect this as a 'kit' to use with RStudio.
+RStudio uses MSVC 2015 for compilation on Windows. These can be downloaded here: <http://landinghub.visualstudio.com/visual-cpp-build-tools>. Install these tools to the default location. If you're using Qt Creator during development, it should automatically detect this as a 'kit' to use with RStudio.
 
 ### CMake
 
@@ -117,12 +117,12 @@ You should install the latest version of CMake from here: [CMake Download](http:
 
 In order to build the RStudio client GWT code, you need a JDK as well as the Ant build tool. You can install these tools from the following URLs:
 
-- [http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
-- [http://code.google.com/p/winant](http://code.google.com/p/winant)
+- <http://www.oracle.com/technetwork/java/javase/downloads/index.html>
+- <http://code.google.com/p/winant>
 
 ### Installer Tools
 
-If you want to build RStudio installers for Windows, you should also install the Nullsoft Installer System (NSIS) from here: [http://nsis.sourceforge.net](http://nsis.sourceforge.net)
+If you want to build RStudio installers for Windows, you should also install the Nullsoft Installer System (NSIS) from here: <http://nsis.sourceforge.net>
 
 ### Other Dependencies
 
