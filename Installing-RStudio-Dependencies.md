@@ -68,7 +68,7 @@ You should install the latest version of CMake from here:
 
 - [CMake Download](http://www.cmake.org/cmake/resources/software.html)
 
-Finally, you can install the remaining dependencies (including the Boost C++ libraries and Qt 5.9.2) using the script at:
+Finally, you can install the remaining dependencies (including the Boost C++ libraries and Qt 5.10.0) using the script at:
 
 ```text
 rstudio
@@ -96,19 +96,15 @@ or you can [compile OpenSSL yourself](https://apple.stackexchange.com/questions/
 
 ### Qt SDK
 
-Currently, we build against Qt 5.9.2 -- you can download this from the Qt website at:
+Currently, we build against Qt 5.10 -- you can download this from the Qt website at:
 
-[https://download.qt.io/official_releases/qt/5.9/5.9.2/qt-opensource-windows-x86-5.9.2.exe](https://download.qt.io/official_releases/qt/5.9/5.9.2/qt-opensource-windows-x86-5.9.2.exe)
+<https://download.qt.io/official_releases/qt/5.10/5.10.0/qt-opensource-windows-x86-5.10.0.exe>
 
-You should download and install this to the default location on your system (`C:/Qt/Qt5.9.2`).
+You should download and install this to the default location on your system (`C:/Qt`).
 
-### Rtools
+### MSVC
 
-In the past, RStudio used the MinGW toolchain packaged with Qt for compilation of C / C++ code; however, RStudio now instead uses [Rtools 3.3](https://cran.r-project.org/bin/windows/Rtools/) to ensure compatibility with versions of R built with the newer Rtools toolchain. Running the dependency script at:
-
-    dependencies/windows/install-dependencies.cmd
-
-should be sufficient to ensure that Rtools is installed in the RStudio source tree. After this, you should be able to successfully open the `src/CMakeLists.txt` file within Qt Creator, and build RStudio on Windows.
+RStudio uses MSVC 2015 for compilation on Windows. These can be downloaded here: http://landinghub.visualstudio.com/visual-cpp-build-tools. Install these tools to the default location. If you're using Qt Creator during development, it should automatically detect this as a 'kit' to use with RStudio.
 
 ### CMake
 
@@ -154,25 +150,19 @@ additional directories are available on the path:
 
 ```text
 C:\QtSDK\mingw\bin
-C:\Qt\4.8.3\bin
+C:\Qt\5.10.0\bin
 ```
 
 Finally, you should also ensure that your R installation's bin directory is on the system path. For example:
 
 ```text
-C:\Program Files\R\R-2.15.1\bin\i386
+C:\Program Files\R\R-3.0.1\bin\i386
 ```
 
 ### Miscellaneous
 
-- When setting up `Qt Creator` for the project, you may need to explicitly set the `gcc.exe` and `g++.exe` compilers (especially if you already have `Rtools` in your path!). Furthermore, `cmake` expects unix-style path separators (`/)` or escaped Windows-style path separators (`\\`). The following invocation should prepare RStudio for development with `Qt Creator` (assuming you followed the steps as above):
-
-    `cmake ../cpp -G"MinGW Makefiles" -DCMAKE_C_COMPILER=C:/QtSDK/mingw/bin/gcc.exe -DCMAKE_CXX_COMPILER=C:/QtSDK/mingw/bin/g++.exe`
-
-- Prefer installing R in the default location (ie, `C:\Program Files\R`) so that `cmake` can find it easily. Otherwise, you can try setting the `LIBR_HOME` variable to point to the R directory you wish to use.
+- On Windows, prefer installing R into a location where your user account has write permissions (e.g. `C:\R\R-x.y.z`). This is necessary as RStudio will generate export libraries for the MinGW DLLs used by RStudio, so that the libraries can be consumed by MSVC.
 
 - On launching `rstudio.exe`, you may be met with a blank screen. If this happens, first launch `rstudio.exe` by CTRL-clicking on it, and then select a 32-bit flavor of R. After this, the invocation `desktop\rstudio.exe` should successfully launch RStudio.
-
-- If you get compilation errors related to `R_running_as_main_program`, you're working with a version of R that is missing an `extern` declaration on this symbol (this is known to be an issue in R-3.2). Find where R is installed on your system, and add `extern` to the declaration of `R_running_as_main_program` in `Rinterface.h` (see https://github.com/wch/r-source/commit/a20404b9b8310ef5e58f50458a492400abbea4bf).
 
 - RStudio uses git during the build + install phases with `cmake`. On Windows, you can use the the Git installer provided [here](https://git-scm.com/download/win) -- after installing to the default location, you can put `C:\Program Files\Git\cmd` on the `PATH` (_not_ `C:\Program Files\Git\bin`)
