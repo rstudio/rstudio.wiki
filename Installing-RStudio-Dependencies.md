@@ -60,7 +60,7 @@ The C/C++ development tools required RStudio development can be obtained by inst
 Or alternatively (for a smaller download size):
 
 1. Register as an Apple Developer (free) here: <https://developer.apple.com/programs/register/>
-2. Download the Command Line Tools for Xcode appropriate for the version of OS X you are running from here: <https://developer.apple.com/downloads/](https://developer.apple.com/downloads/>
+2. Download the Command Line Tools for Xcode appropriate for the version of OS X you are running from here: <https://developer.apple.com/downloads/>
 
 ### Other Dependencies
 
