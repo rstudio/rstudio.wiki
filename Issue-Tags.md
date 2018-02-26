@@ -1,0 +1,63 @@
+
+## Categories
+
+Every issue should fall into one of these categories.
+
+| tag           | meaning                                                                    
+| ---           | ---                                                                        
+| `bug`         | Is a bug (something broken). Mutually exclusive with `enhancement`.           |
+| `enhancement` | Is a request for a new feature or improvement. Mutually exclusive with `bug`. |
+
+Everything else that is posted as an issue -- questions, etc. -- should be closed.
+
+
+## Classes
+
+| tag          | meaning                                                             |
+| ---          | ---                                                                 |
+| `regression` | Worked in an earlier version of RStudio, but doesn't work any more. |
+| `security`   | Affects the security of RStudio.                                    |
+
+## Workflow
+
+| tag            | meaning                                                                               |
+| ---            | ---                                                                                   |
+| `in progress`  | Is actively being worked on by a developer.                                           |
+| `repro needed` | Cannot be reproduced, but hope exists; waiting for additional info or repro attempts. |
+| `high`         | Is high priority.                                                                     |
+| `medium`       | Is medium priority.                                                                   |
+| `low`          | Is low priority.                                                                      |
+
+## Platforms and Areas
+
+These tags should be used to indicate where the issue (or request) lies in the product. They are mutually exclusive in most cases.
+
+| tag              | meaning                                                                                  |
+| ---              | ---                                                                                      |
+| `ace`            | Involves Ace, the code editor used in the Source pane.                                   |
+| `autocompletion` | Is related to autocompleting code.                                                       |
+| `builds`         | Involves the RStudio building or build publishing systems                                |
+| `connections`    | Involves the Connections pane or ODBC connectivity.                                      |
+| `desktop`        | Is associated *only* with desktop editions of RStudio. Mutually exclusive with `server`. |
+| `encoding`       | Is related to text encodings.                                                            |
+| `linux`          | Reproduces *only* on Linux.                                                              |
+| `macos`          | Reproduces *only* on macOS.                                                              |
+| `publishing`     | Has to do with publishing to RStudio Connect or RPubs.                                   |
+| `qtwebengine`    | Is related to the web browser component that renders RStudio Desktop.                    |
+| `vcs`            | Related to the version control system in RStudio (git, subversion, etc.)                 |
+| `windows`        | Reproduces *only* on Windows.                                                            |
+| `server`         | Is associated *only* with server editions of RStudio. Mutually exclusive with `desktop`. |
+
+
+## Closed Issues
+
+These tags are only applied to issues that have already been closed.
+
+| tag                | meaning                                                                                                         |
+| ---                | ---                                                                                                             |
+| `won't fix`        | Will not be fixed. Usually a minor issue in a fragile area of the product.                                      |
+| `not reproducible` | Cannot be reproduced after several attempts. |
+| `duplicate`        | Has already been reported. Duplicate issues should always be closed, and a link to the original issue provided. |
+| `verified`         | Changes which have been verified by QA. |
+
+
