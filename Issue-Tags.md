@@ -8,7 +8,7 @@ Every issue should fall into one of these categories.
 | `bug`         | Is a bug (something broken). Mutually exclusive with `enhancement`.           |
 | `enhancement` | Is a request for a new feature or improvement. Mutually exclusive with `bug`. |
 
-Everything else that is posted as an issue -- questions, etc. -- should be closed.
+Everything else that is posted as an issue -- questions, etc. -- should be closed, with a polite comment indicating the correct forum.
 
 
 ## Classes
