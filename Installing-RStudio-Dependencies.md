@@ -100,7 +100,11 @@ Currently, we build against Qt 5.10 -- you can download this from the Qt website
 
 - <https://download.qt.io/official_releases/qt/5.10/5.10.0/qt-opensource-windows-x86-5.10.0.exe>
 
-You should download and install this to the default location on your system (`C:/Qt`).
+You should download and install this to the default location on your system (`C:/Qt`). The following components **must** be included to build RStudio on Windows:
+
+- MSVC 2015 32-bit
+- MSVC 2015 64-bit
+- Qt WebEngine
 
 ### MSVC
 
