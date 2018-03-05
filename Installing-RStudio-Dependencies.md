@@ -94,6 +94,10 @@ or you can [compile OpenSSL yourself](https://apple.stackexchange.com/questions/
 
 ## Additional Dependencies (Windows)
 
+### R Location
+
+On Windows, prefer installing R into a location where your user account has write permissions (e.g. `C:\R\R-x.y.z`). This is necessary as RStudio will generate export libraries for the MinGW DLLs used by RStudio, so that the libraries can be consumed by MSVC. If you are not sure, reinstall R under `C:\R\` will save some configuration time later on.
+
 ### Qt SDK
 
 Currently, we build against Qt 5.10 -- you can download this from the Qt website at:
@@ -106,9 +110,9 @@ You should download and install this to the default location on your system (`C:
 - MSVC 2015 64-bit
 - Qt WebEngine
 
-### MSVC
+### Microsoft Build Tools
 
-RStudio uses MSVC 2015 for compilation on Windows. These can be downloaded here: <http://landinghub.visualstudio.com/visual-cpp-build-tools>. Install these tools to the default location. If you're using Qt Creator during development, it should automatically detect this as a 'kit' to use with RStudio.
+RStudio uses Microsoft Build Tools 2015 for compilation on Windows. These can be downloaded here: <https://www.microsoft.com/en-us/download/details.aspx?id=48159>. Install these tools to the default location. If you're using Qt Creator during development, it should automatically detect this as a 'kit' to use with RStudio.
 
 ### CMake
 
@@ -153,8 +157,8 @@ installation). For Qt and MinGW you should ensure that the following
 additional directories are available on the path:
 
 ```text
-C:\QtSDK\mingw\bin
-C:\Qt\5.10.0\bin
+C:\Qt\Qt5.10.0\Tools\mingw530_32\bin
+C:\Qt\Qt5.10.0\Tools\QtCreator\bin
 ```
 
 Finally, you should also ensure that your R installation's bin directory is on the system path. For example:
@@ -163,9 +167,19 @@ Finally, you should also ensure that your R installation's bin directory is on t
 C:\Program Files\R\R-3.0.1\bin\i386
 ```
 
-### Miscellaneous
+### Building from QT Creator
 
-- On Windows, prefer installing R into a location where your user account has write permissions (e.g. `C:\R\R-x.y.z`). This is necessary as RStudio will generate export libraries for the MinGW DLLs used by RStudio, so that the libraries can be consumed by MSVC.
+- Open QT Creator, `Projects` then  `Manage Kits`.
+- Make sure the `MSVC2015` kit is the default.
+- Make sure `NMake MakeFiles` is selected under `CMake Generator` and not `NMake MakeFiles JOM`.
+- Under `CMake Configuration` add the following entries:
+  - `RSTUDIO_TARGET:STRING=Desktop`
+  - `RSTUDIO_VERIFY_R_VERSION:INTERNAL=FALSE`
+- In theory, this step is not needed if R was installed under `c:\R`; but wouldn't hurt to: Open a terminal as administrator, from the RStudio repo base folder, run `c:\Program Files\R\R-3.4.3\bin\R.exe` (or wherever R is installed in) then `source("src/cpp/tools/dll2lib.R")`, this will compile a set of `.lib` files, run `quit()` to exit. Then repeat this for the `x86` R by running `c:\Program Files\R\R-3.4.3\bin\i386\R.exe` and running again `source("src/cpp/tools/dll2lib.R")` and `quit()`.
+- Now from QT Creator, under `Edit`, right-click on `RSTUDIO_CPP` and `Run CMake`, this command should finish with status `CMake Project was parsed successfully.`
+- Now you can build with `build` menu, `build all`.
+
+### Miscellaneous
 
 - On launching `rstudio.exe`, you may be met with a blank screen. If this happens, first launch `rstudio.exe` by CTRL-clicking on it, and then select a 32-bit flavor of R. After this, the invocation `desktop\rstudio.exe` should successfully launch RStudio.
 
