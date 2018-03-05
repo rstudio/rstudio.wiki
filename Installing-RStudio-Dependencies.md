@@ -179,6 +179,18 @@ C:\Program Files\R\R-3.0.1\bin\i386
 - Now from QT Creator, under `Edit`, right-click on `RSTUDIO_CPP` and `Run CMake`, this command should finish with status `CMake Project was parsed successfully.`
 - Now you can build with `build` menu, `build all`.
 
+### Windows SDK
+
+To make sure `rstudio.bat` runs correctly, install the latest version of Windows SDK from <https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk>, you might need to uninstall the installed version first, make sure at least the following options are selected:
+
+```
+Debugging tools for Windows
+Windows app certification kit
+Windows SDK Signing tools for desktop apps
+Windows SDK for Desktop C++ x86 Apps
+Windows SDK for Desktop C++ amd64 Apps
+```
+
 ### Miscellaneous
 
 - On launching `rstudio.exe`, you may be met with a blank screen. If this happens, first launch `rstudio.exe` by CTRL-clicking on it, and then select a 32-bit flavor of R. After this, the invocation `desktop\rstudio.exe` should successfully launch RStudio.
