@@ -124,7 +124,7 @@ It's possible when compiling the GWT sources that Java will run out of heap spac
 To run the desktop application from within the build tree, switch to the main CMake build directory (the one where rserver-dev is run from as described above) and run this command (it's distinct for each platform):
 
 - Linux and macOS: `rstudio-dev`
-- Windows: `desktop\rstudio.exe`
+- Windows: `rstudio.bat`
 
 Note that RStudio will attempt to launch the copy of `RSession.exe` that matches the bit flavor of the default version of R on the system, but by default the makefiles will only produce the 32-bit flavor of `RSession.exe`. This means that if you have 64 bit R on your system set as the default, you will need to *hold down Control while launching RStudio Desktop for the first time*, and select the 32 bit version of R to use with RStudio.
 
