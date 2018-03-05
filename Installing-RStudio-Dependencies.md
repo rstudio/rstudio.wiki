@@ -123,9 +123,9 @@ You should install the latest version of CMake from here: [CMake Download](http:
 
 ### Java Tools
 
-In order to build the RStudio client GWT code, you need a JDK as well as the Ant build tool. You can install these tools from the following URLs:
+In order to build the RStudio client GWT code, you need a JDK as well as the Ant build tool. You can install these tools from the following URLs, install Java 8 since Java 9 is currently unsupported:
 
-- <http://www.oracle.com/technetwork/java/javase/downloads/index.html>
+- <http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html>
 - <http://code.google.com/p/winant>
 
 ### Installer Tools
