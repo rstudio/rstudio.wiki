@@ -94,7 +94,7 @@ or you can [compile OpenSSL yourself](https://apple.stackexchange.com/questions/
 
 ## Additional Dependencies (Windows)
 
-### R Location
+### R
 
 On Windows, prefer installing R into a location where your user account has write permissions (e.g. `C:\R\R-x.y.z`). This is necessary as RStudio will generate export libraries for the MinGW DLLs used by RStudio, so that the libraries can be consumed by MSVC. If you are not sure, reinstall R under `C:\R\` will save some configuration time later on.
 
@@ -112,7 +112,7 @@ You should download and install this to the default location on your system (`C:
 
 ### Microsoft Build Tools
 
-RStudio uses Microsoft Build Tools 2015 for compilation on Windows. These can be downloaded here: <https://www.microsoft.com/en-us/download/details.aspx?id=48159>. Install these tools to the default location. If you're using Qt Creator during development, it should automatically detect this as a 'kit' to use with RStudio.
+RStudio uses `Microsoft Build Tools 2015 Update 3` for compilation on Windows. These can be downloaded here: <https://www.visualstudio.com/vs/older-downloads/>. Install these tools to the default location. If you're using Qt Creator during development, it should automatically detect this as a 'kit' to use with RStudio.
 
 ### CMake
 
