@@ -84,12 +84,12 @@ This runs an RStudio server on http://localhost:8787.
 
 There are two additional tweaks to the configuration within Qt Creator that will yield faster builds and more convenient turnarounds on changes:
 
-1. Add -j4 to the make command line (to use 4 cores for building)
+1. Add -j8 to a new `MAKEFLAGS` key (to use 8 cores for building)
 2. Add a post build command to force suspension of any running rsession processes
 
 The Qt Creator Build Settings for these changes look like this:
 
-![Build Settings](http://rstudioblog.files.wordpress.com/2013/05/buildsettings.png)
+![Build Settings](https://i.imgur.com/rcOV66v.png)
 
 ### GWT 
 
