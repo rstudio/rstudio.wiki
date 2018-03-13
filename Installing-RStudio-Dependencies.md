@@ -157,7 +157,6 @@ installation). For Qt and MinGW you should ensure that the following
 additional directories are available on the path:
 
 ```text
-C:\Qt\Qt5.10.0\Tools\mingw530_32\bin
 C:\Qt\Qt5.10.0\Tools\QtCreator\bin
 ```
 
@@ -171,13 +170,7 @@ C:\Program Files\R\R-3.0.1\bin\i386
 
 - Open QT Creator, `Projects` then  `Manage Kits`.
 - Make sure the `MSVC2015` kit is the default.
-- Make sure `NMake MakeFiles` is selected under `CMake Generator` and not `NMake MakeFiles JOM`.
-- Under `CMake Configuration` add the following entries:
-  - `RSTUDIO_TARGET:STRING=Desktop`
-  - `RSTUDIO_VERIFY_R_VERSION:INTERNAL=FALSE`
-- In theory, this step is not needed if R was installed under `c:\R`; but wouldn't hurt to: Open a terminal as administrator, from the RStudio repo base folder, run `c:\Program Files\R\R-3.4.3\bin\R.exe` (or wherever R is installed in) then `source("src/cpp/tools/dll2lib.R")`, this will compile a set of `.lib` files, run `quit()` to exit. Then repeat this for the `x86` R by running `c:\Program Files\R\R-3.4.3\bin\i386\R.exe` and running again `source("src/cpp/tools/dll2lib.R")` and `quit()`.
-- Now from QT Creator, under `Edit`, right-click on `RSTUDIO_CPP` and `Run CMake`, this command should finish with status `CMake Project was parsed successfully.`
-- Now you can build with `build` menu, `build all`.
+- In theory, this step is not needed if R was installed under `c:\R`; but just in case: Open a terminal as administrator, from the RStudio repo base folder, run `c:\Program Files\R\R-3.4.3\bin\R.exe` (or wherever R is installed in) then `source("src/cpp/tools/dll2lib.R")`, this will compile a set of `.lib` files, run `quit()` to exit. Then repeat this for the `x86` R by running `c:\Program Files\R\R-3.4.3\bin\i386\R.exe` and running again `source("src/cpp/tools/dll2lib.R")` and `quit()`.
 
 ### Windows SDK
 
