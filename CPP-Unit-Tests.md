@@ -28,7 +28,7 @@ You can run `rstudio-core-tests` directly to execute all of the core tests, or u
 
 The session tests are for most purposes identical to the core tests; they use the same framework and conventions. You can run just the session tests as follows:
 
-    $ ./rstudio-tests --scope session
+    $ ./rstudio-tests --scope rsession
 
 ## Session R Tests
 
