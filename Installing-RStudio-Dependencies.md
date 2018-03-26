@@ -102,9 +102,9 @@ You will also want to be sure that the R executable is in your system or user `%
 
 ### Qt SDK
 
-Currently, we build against Qt 5.10 -- you can download this from the Qt website at:
+Currently, we build against Qt 5.10.1 -- you can download this from the Qt website at:
 
-- <https://download.qt.io/official_releases/qt/5.10/5.10.0/qt-opensource-windows-x86-5.10.0.exe>
+- <https://download.qt.io/official_releases/qt/5.10/5.10.1/qt-opensource-windows-x86-5.10.1.exe>
 
 You should download and install this to the default location on your system (`C:/Qt`). The following components **must** be included to build RStudio on Windows:
 
