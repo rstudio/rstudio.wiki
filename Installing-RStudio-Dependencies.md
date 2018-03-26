@@ -98,6 +98,8 @@ or you can [compile OpenSSL yourself](https://apple.stackexchange.com/questions/
 
 On Windows, prefer installing R into a location where your user account has write permissions (e.g. `C:\R\R-x.y.z`). This is necessary as RStudio will generate export libraries for the MinGW DLLs used by RStudio, so that the libraries can be consumed by MSVC. If you are not sure, reinstall R under `C:\R\` will save some configuration time later on.
 
+You will also want to be sure that the R executable is in your system or user `%PATH%`, such that typing `R` in `cmd.exe` starts the R interpreter. This is required by several RStudio dependency installation scripts.
+
 ### Qt SDK
 
 Currently, we build against Qt 5.10 -- you can download this from the Qt website at:
