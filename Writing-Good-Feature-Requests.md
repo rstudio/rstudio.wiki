@@ -54,7 +54,7 @@ You get the idea!
 
 It should go without saying, but unfortunately it doesn't: don't file a feature request as if it were a bug. It might feel like a missing feature "breaks" the product for your use case, but that doesn't make it a bug!
 
-It's also not helpful to add comments such as "it's shameful that this request has been ignored" or "it's been years, why hasn't this been implemented yet?". Most people who are reading this use RStudio for free, and we're a small dev team. We care very much about our community and we probably love your idea, but we can only do so many features in each release while keeping quality and stability high. Help us focus on the very best ones by writing great requests!
+It's also not helpful to add comments such as "it's shameful that this request has been ignored" or "it's been years, why hasn't this been implemented yet?". Most people who are reading this use RStudio for free, and RStudio has a small core dev team. We care very much about our community and we probably love your idea, but we can only do so many features in each release while keeping quality and stability high. Help us focus on the very best ones by writing great requests!
 
 ### Are you a developer?
 
