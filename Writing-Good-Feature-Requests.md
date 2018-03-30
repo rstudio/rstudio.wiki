@@ -44,11 +44,51 @@ Is there already software that has the behavior you're interested in? What is it
 
 Can you give a concrete example of how you'd use the feature? A relevant code sample?
 
+What other ways did you try to solve your problem?
+
 Are there any relevant existing standards or conventions?
 
 Can you draw a picture of what you're imagining?
 
 You get the idea! 
+
+### State the title simply and succinctly
+
+There's no need to decorate the title of your issue with words like *Enhancement* or *Request*. Use your feature request's title to state it as simply and clearly as possible, with ordinary casing. This will help other people find it when they're looking to contribute.
+
+#### Bad Title
+
+> [ENHANCEMENT] Too Hard to Scroll on WINDOWS RStudio Desktop 1.1.442, Need More Scrollbar Space
+
+#### Good title
+
+> Increase scrollbar width on Windows
+
+### Feature request example
+
+> Title: Add support for custom RStudio color schemes based on .tmtheme files
+>
+> I'm a partially color-blind user of RStudio. I have a hard time seeing the difference between the color for variables and the color for functions in almost all the color schemes that RStudio uses. This makes it more difficult to write code.
+> 
+> I've already developed a number of color-blind friendly editor themes in the TextMade .tmtheme format (link to spec). You can see my color schemes here:
+>
+> - Theme 1 (link)
+> - Theme 2 (link)
+> - Theme 3 (link)
+>
+> However, I can't use these in RStudio since it doesn't offer a way to use custom colorschemes. It'd be great to be able to use these .tmtheme color themes in RStudio. 
+>
+> As an example, I really like the way my second favorite program, Mark's Editor, handles these: I drop the .tmtheme file into a special folder in my home directory and it just shows up as an option in the preferences pane. 
+> 
+> Thanks for a great product!
+
+Notice how this feature request:
+
+- Is simple and to the point
+- Describes the problem being solved
+- Proposes a specific solution
+- Gives context around how and why the solution will be used
+- Links to relevant examples of context and existing work
 
 ### Don't disguise as a bug, and be polite
 
