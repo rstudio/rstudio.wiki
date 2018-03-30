@@ -16,9 +16,13 @@ If you find that someone else has already filed the feature request, don't just 
 
 A good feature request describes the context in which the feature will be used. It's easy to forget to write about context because you already know it so well that it seems obvious! Just like any tool, though, the best improvements are made with a deep understanding of how it's used. 
 
-| Vague | Improved |
-| --- | --- |
-| Add an option to beep whenever the letter Q is emitted. | I regularly use the doneQuickR package, which emits the letter Q when a task is done. I'd like RStudio to notify me when the Q is emitted so I know my task is done. Perhaps a beep or system notification? |
+#### Vague
+
+> Add an option to beep whenever the letter Q is emitted. 
+
+#### Improved
+
+> I regularly use the doneQuickR package, which emits the letter Q when a task is done. I'd like RStudio to notify me when the Q is emitted so I know my task is done. A beep would be perfect because I'm usually working across the office while it runs.
 
 ### Describe the problem and propose a solution
 
@@ -26,15 +30,19 @@ Most feature requests only describe solutions -- that is, a specific product imp
 
 Make your feature request better by describing the problem you are facing, and only then proposing the feature request as one solution to that problem. You might find that the product team (or another RStudio user) proposes a different solution you hadn't thought of.
 
-| Solution | Problem and Solution |
-| --- | --- |
-| Make it so scrolling with the mouse wheel is twice as fast when I hold down Ctrl. | I often add code to the bottom of the file, then scroll to the top to update a revision date. That takes a long time because my files are sometimes thousands of lines long. I'd like to be able to scroll faster, and in my second favorite program I can do that by holding down Ctrl while I scroll. |
+#### Solution Only
+
+> Make it so scrolling with the mouse wheel is twice as fast when I hold down Ctrl. 
+
+#### Problem and Solution
+
+> I often add code to the bottom of the file, then scroll to the top to update a revision date. That takes a long time because my files are sometimes thousands of lines long. I'd like to be able to scroll faster, and in my second favorite program I can do that by holding down Ctrl while I scroll. 
 
 ### Link to examples and research
 
 Is there already software that has the behavior you're interested in? What is it, and how does it work?
 
-Can you give a concrete example of how you'd use the feature?
+Can you give a concrete example of how you'd use the feature? A relevant code sample?
 
 Are there any relevant existing standards or conventions?
 
