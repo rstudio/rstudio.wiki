@@ -68,7 +68,7 @@ You should install the latest version of CMake from here:
 
 - [CMake Download](http://www.cmake.org/cmake/resources/software.html)
 
-Finally, you can install the remaining dependencies (including the Boost C++ libraries and Qt 5.10.0) using the script at:
+Finally, you can install the remaining dependencies (including the Boost C++ libraries and Qt 5.10.1) using the script at:
 
 ```text
 rstudio
@@ -96,7 +96,7 @@ or you can [compile OpenSSL yourself](https://apple.stackexchange.com/questions/
 
 ### R
 
-On Windows, prefer installing R into a location where your user account has write permissions (e.g. `C:\R\R-x.y.z`). This is necessary as RStudio will generate export libraries for the MinGW DLLs used by RStudio, so that the libraries can be consumed by MSVC. If you are not sure, reinstall R under `C:\R\` will save some configuration time later on.
+On Windows, prefer installing R into a location where your user account has write permissions (e.g. `C:\R\R-x.y.z`). This is necessary as RStudio will generate export libraries for the MinGW DLLs used by RStudio, so that the libraries can be consumed by MSVC. If you are not sure, reinstalling R under `C:\R\` will save some configuration time later on.
 
 You will also want to be sure that the R executable is in your system or user `%PATH%`, such that typing `R` in `cmd.exe` starts the R interpreter. This is required by several RStudio dependency installation scripts.
 
@@ -110,7 +110,7 @@ You should download and install this to the default location on your system (`C:
 
 - MSVC 2015 32-bit
 - MSVC 2015 64-bit
-- Qt WebEngine
+- Qt WebEngine (for both components)
 
 ### Microsoft Build Tools
 
@@ -125,9 +125,13 @@ You should install the latest version of CMake from here: [CMake Download](http:
 
 ### Java Tools
 
-In order to build the RStudio client GWT code, you need a JDK as well as the Ant build tool. You can install these tools from the following URLs, install Java 8 since Java 9 is currently unsupported:
+In order to build the RStudio client GWT code, you need a JDK as well as the Ant build tool. You can install Java 8 from the following URL (note that Java 9 and 10 are currently unsupported):
 
 - <http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html>
+
+Next, you can install Ant from one of the following URLs:
+
+- https://ant.apache.org/bindownload.cgi
 - <http://code.google.com/p/winant>
 
 ### Installer Tools
@@ -152,14 +156,14 @@ install-dependencies.cmd
 
 ### Updating the System Path
 
-Building RStudio requires that the CMake, Qt, and MingGW executables be 
+Building RStudio requires that the CMake, and Qt be 
 accessible via the system path (note that CMake should already be accessible
 via the CMake installer if the "Add to system path" option was chosen during
-installation). For Qt and MinGW you should ensure that the following 
+installation). For Qt, you should ensure that the following 
 additional directories are available on the path:
 
 ```text
-C:\Qt\Qt5.10.0\Tools\QtCreator\bin
+C:\Qt\Qt5.10.1\Tools\QtCreator\bin
 ```
 
 Finally, you should also ensure that your R installation's bin directory is on the system path. For example:
@@ -170,9 +174,9 @@ C:\Program Files\R\R-3.0.1\bin\i386
 
 ### Building from QT Creator
 
-- Open QT Creator, `Projects` then  `Manage Kits`.
-- Make sure the `MSVC2015` kit is the default.
-- In theory, this step is not needed if R was installed under `c:\R`; but just in case: Open a terminal as administrator, from the RStudio repo base folder, run `c:\Program Files\R\R-3.4.3\bin\R.exe` (or wherever R is installed in) then `source("src/cpp/tools/dll2lib.R")`, this will compile a set of `.lib` files, run `quit()` to exit. Then repeat this for the `x86` R by running `c:\Program Files\R\R-3.4.3\bin\i386\R.exe` and running again `source("src/cpp/tools/dll2lib.R")` and `quit()`.
+- Open Qt Creator, `Projects` then  `Manage Kits`.
+- Make sure the `MSVC 2015` kit is the default.
+- In theory, this step is not needed if R was installed under `C:\R`; but just in case: Open a terminal as administrator, from the RStudio repo base folder, run `c:\Program Files\R\R-3.4.3\bin\R.exe` (or wherever R is installed in) then `source("src/cpp/tools/dll2lib.R")`, this will compile a set of `.lib` files, run `quit()` to exit. Then repeat this for the `x86` R by running `c:\Program Files\R\R-3.4.3\bin\i386\R.exe` and running again `source("src/cpp/tools/dll2lib.R")` and `quit()`.
 
 ### Windows SDK
 
