@@ -92,6 +92,16 @@ brew install openssl
 
 or you can [compile OpenSSL yourself](https://apple.stackexchange.com/questions/221587/how-to-make-a-clean-install-of-openssl-on-el-capitan). 
 
+### Java Tools
+
+In order to build the RStudio client GWT code, you need a JDK as well as the Ant build tool. You can install Java 8 from the following URL (note that Java 9 and 10 are currently unsupported):
+
+- <http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html>
+
+Next, you can install Ant from one of the following URLs:
+
+- https://ant.apache.org/bindownload.cgi
+
 ## Additional Dependencies (Windows)
 
 ### R
