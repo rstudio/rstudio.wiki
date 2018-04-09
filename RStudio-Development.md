@@ -73,14 +73,9 @@ Linux or macOS are strongly recommended for feature development since they suppo
 
 ### C/C++ 
 
-To run a local server on Linux or macOS you execute a script within the CMake build directory. For example:
+Before you compile RStudio the first time, you will need to run CMake. Among other things, CMake will set the build directory. Before running CMake, it may be a good idea to change the configured build directory. To do so, navigate to the projects pane on the left hand bar. Under the CMake section you should see a "Build directory:" text edit box. Change the directory to your desired output location. 
 
-```
-cd rstudio/src/cpp-build
-./rserver-dev
-```
-
-This runs an RStudio server on http://localhost:8787. 
+Now run the CMake build.
 
 There are two additional tweaks to the configuration within Qt Creator that will yield faster builds and more convenient turnarounds on changes:
 
@@ -90,6 +85,17 @@ There are two additional tweaks to the configuration within Qt Creator that will
 The Qt Creator Build Settings for these changes look like this:
 
 ![Build Settings](http://rstudioblog.files.wordpress.com/2013/05/buildsettings.png)
+
+Finally, run the project build.
+
+To run a local server on Linux or macOS you execute a script within the CMake build directory. For example:
+
+```
+cd rstudio/src/cpp-build
+./rserver-dev
+```
+
+This runs an RStudio server on http://localhost:8787. 
 
 ### GWT 
 
