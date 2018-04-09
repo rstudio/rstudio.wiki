@@ -4,13 +4,26 @@ This page is intended to help you configure your own machine for RStudio develop
 
 ## Installing R
 
-On all platforms you need to install a version of R to target development against (RStudio is compatible with R version 3.0.1 or later). The following are links to the installers for current, older, and development versions of R for all supported platforms.
+On all platforms you need to install a version of R to target development against; you should install R before running any dependency installation scripts in RStudio. 
+
+RStudio itself is compatible with R version 3.0.1 or later, but version 3.1 or greater is recommended for development installations. The following are links to the installers for current, older, and development versions of R for all supported platforms.
 
 ### Linux (Source)
+
+A version of R exists in the package repository for most major versions of Linux, but it's usually very outdated, so we recommend installing R binaries from CRAN instead.
 
 - [Current version](http://cran.rstudio.com/)
 - [Older versions](http://cran.rstudio.com/src/base/R-2/)
 - [Development versions](http://cran.rstudio.com/Software/R/)
+
+#### Ubuntu Quickstart
+
+If you're building an Ubuntu dev box, here's the tl;dr for getting R installed:
+
+    apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E084DAB9
+    echo 'deb http://cran.rstudio.com/bin/linux/ubuntu trusty/' >> /etc/apt/sources.list
+    apt-get update
+    apt-get install r-base
 
 ### macOS
 
