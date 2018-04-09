@@ -199,7 +199,7 @@ C:\Program Files\R\R-3.0.1\bin\i386
 
 - Open Qt Creator, `Projects` then  `Manage Kits`.
 - Make sure the `MSVC 2015` kit is the default.
-- If you didn't install `R` at the recommended location (`C:\R`), you will need to manually run the scripts that generate MSVC compatible export libraries for each of the R dlls. Follow the instructions below to do so:
+- If you didn't install R at the recommended location (`C:\R`), you will need to manually run the scripts that generate MSVC compatible export libraries for each of the R dlls. Follow the instructions below to do so:
     - Open a terminal as administrator
     - Navigate to the RStudio repo base folder
     - Run the following command: `<Path to R installation>\bin\x64\Rscript.exe src\cpp\tools\dll2lib.R`
