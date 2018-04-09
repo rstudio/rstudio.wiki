@@ -4,6 +4,11 @@ All of the tests for the C++ code can be run using the `rstudio-tests` script, w
 
     $ ./rstudio-tests
 
+## Prerequisites
+Newer versions of the C++ unit tests require an R package called `testthat`. This can be installed by launching RStudio and entering `install.packages("testthat")` into the R terminal. 
+
+Note that `testthat` requires an R version >= 3.1.0.
+
 ## Core Tests
 
 ### Execution
