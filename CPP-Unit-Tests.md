@@ -41,7 +41,7 @@ Sometimes it's useful to write session unit tests in R instead of C++, or to wri
 
     > install.packages("testthat")
 
-### Execution
+### Execution in the Console
 
 The R tests can be run as follows:
 
@@ -50,6 +50,16 @@ The R tests can be run as follows:
 If you are working on just one feature, it is also possible to filter the tests so that only the tests for your feature are run. This is useful for rapidly iterating on a single set of tests. If your feature is called `foo`, you can run tests for just your feature using the following command (note that `scope` is not used in this case):
 
     $ ./rstudio-tests --filter foo
+
+### Execution in RStudio
+
+The R tests can also be run in RStudio by running the following command (replace `~/rstudio/` with the root of the RStudio repo on your machine):
+
+    > testthat::test_dir("~/rstudio/src/cpp/tests/testthat")
+
+Finally, if you'd like to iterate on the tests in a single file, you can do so as follows:
+
+    > testthat::test_file("~/rstudio/src/cpp/tests/testthat/your-test-file.R")
 
 ### Authoring
 
