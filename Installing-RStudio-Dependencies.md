@@ -2,9 +2,13 @@
 
 This page is intended to help you configure your own machine for RStudio development. If you'd prefer an isolated development environment in a preconfigured virtual machine, you can use our Vagrant configuration script to create one (see [[RStudio Development]] for details). 
 
+## Windows Bootstrapper
+
+On a **clean** Windows-10 system, you can bootstrap RStudio development by following the instructions [here](https://github.com/rstudio/rstudio/blob/master/dependencies/windows/README.md). Otherwise, configure manually per the following instructions.
+
 ## Installing R
 
-On all platforms you need to install a version of R to target development against; you should install R before running any dependency installation scripts in RStudio. 
+On all platforms you need to install a version of R to target development against; you should install R before running any dependency installation scripts in RStudio.
 
 RStudio itself is compatible with R version 3.0.1 or later, but version 3.1 or greater is recommended for development installations. The following are links to the installers for current, older, and development versions of R for all supported platforms.
 
