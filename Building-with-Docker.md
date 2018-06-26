@@ -23,3 +23,10 @@ where `IMAGE-NAME` is the image you want to build (run `docker-compile.sh` with 
 would produce an RStudio Server .deb installer from the Ubuntu Xenial container, and label it version 1.2.345. 
 
 This script has no prerequisites and takes care of all the Docker minutiae for you; it will build an image from the appropriate `Dockerfile`, configure RStudio, and compile it inside a container. 
+
+## Windows Specifics (Work in Progress, not in master yet)
+To build the Windows installer via Docker, you need:
+- Windows-10 Pro 64-bit or better
+- Hyper-V enabled
+- Docker for Windows, with Windows containers
+- use `win-docker-compile.cmd` with no arguments to start the build
