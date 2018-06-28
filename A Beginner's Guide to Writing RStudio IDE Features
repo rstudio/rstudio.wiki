@@ -1,0 +1,27 @@
+## Introduction
+Learning a new codebase can be a daunting task, and trying to add a feature to a codebase that you're still trying to learn can be more daunting still. The purpose of this article is to help you understand the RStudio IDE codebase a little better and kick start your feature development.
+
+## Understanding the Architecture
+
+### A Little More Detail
+
+## Writing Your Feature
+
+### On the Backend
+#### Modifying the RStudio R API
+
+### On the Frontend
+
+### Communicating Between the Backend & Frontend
+
+#### From the Frontend to the Backend
+
+#### From the Backend to the Frontend
+
+## Preparing Your Feature for PR
+
+### Cleaning Up Your Code
+
+### Testing Your Feature
+
+### Writing a Good PR Comment
