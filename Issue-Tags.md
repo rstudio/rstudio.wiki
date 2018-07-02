@@ -59,5 +59,6 @@ These tags are only applied to issues that have already been closed.
 | `not reproducible` | Cannot be reproduced after several attempts. |
 | `duplicate`        | Has already been reported. Duplicate issues should always be closed, and a link to the original issue provided. |
 | `verified`         | Changes which have been verified by QA. |
+| `external`         | A real bug, but not in RStudio—most likely in base R or a contributed R package. Suggested resources: the [Stack Overflow R discussion](https://stackoverflow.com/questions/tagged/r) or the package repository page. |
 
 
