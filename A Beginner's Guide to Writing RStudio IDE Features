@@ -2,11 +2,33 @@
 Learning a new codebase can be a daunting task, and trying to add a feature to a codebase that you're still trying to learn can be more daunting still. The purpose of this article is to help you understand the RStudio IDE codebase a little better and kick start your feature development.
 
 ## Understanding the Architecture
+At this point, you may be familiar with the fact that the RStudio IDE has two deployment models: Desktop and Server. Destkop is basically a simplified version of Server, so we'll start by understanding how Server works, and then come back and look at how that is modified for Desktop.
 
-### A Little More Detail
+### Server
+RStudio Server has a multi-process architecture. It's composed of a single "Server" process and one more "R Session" processes. The server process is responsible for acting as an HTTP server. The web browser sends HTTP requests and the server responds as any web server would - by supplying the requested resource (if available.)
+
+The R session processes, or more simply, R sessions, are responsible for executing any R code. Additionally, because there are many R sessions and only one server process, anything that needs to be done per user will likely be delegated to an R session.
+
+**VERIFY** Like many web servers, RStudio isn't perfectly stateless. As a result, a user may experience a performance gain by being routed to an R session with which it had been previously communicating. The server implements a form of sticky sessions based on the client's identity to facilitate this performance gain.
+
+![RStudio Server Architecture](images/RStudioServerArch.png "RStudio Server Architecture")
+
+### Desktop
+As you can see from the diagram below, the RStudio Desktop architecture, while still multi-process, is significantly simpler. The main differences between RStudio Server and RStudio Desktop are the apparent lack of a web browser and the existence of only one R session.
+
+The R session in RStudio Desktop has the same responsibilities as each R session in RStudio Server. Since there can only be one user, there is no need for more R sessions. The "Desktop" process, on the other hand, does have the same responsibilities as the "Server" process, but it also is responsible for acting as the web browser and displaying a GUI. This is achieved using QtWebEngine. [See here for more details](https://doc.qt.io/qt-5.11/qtwebengine-overview.html).
+
+![RStudio Desktop Architecture](images/RStudioDesktopArch.png "RStudio Desktop Arch")
+
+### The Frontend
+So far, everything that's been discussed, except the web browser, we refer to as the backend, and the frontend has been glossed over. In the [server architecture section](#server), it was briefly mentioned that the server process is responsible for serving the resources requested by the web browser. These resources (usually a mixture of HTML, CSS, images, and JavaScript) are what we refer to as the frontend.
+
+If you examine the source code of RStudio, you'll find that there are no HTML files[<sup>1</sup>](#footnotes). There is also very little JavaScript code. This is because we use a framework called [GWT](http://www.gwtproject.org/overview.html) which we use to write Java code that gets transpiled into JavaScript. In turn, the HTML that the server returns is built by the JavaScript code.
+
+ Note that there are small amounts of native JavaScript code embedded within the Java code, but generally we prefer to write anything of a reasonable magnitude in Java.
 
 ## Writing Your Feature
-
+Generally when writing a feature for the RStudio IDE, your work will need to span the frontend and the backend.
 ### On the Backend
 #### Modifying the RStudio R API
 
@@ -18,6 +40,8 @@ Learning a new codebase can be a daunting task, and trying to add a feature to a
 
 #### From the Backend to the Frontend
 
+## Fixing Your Feature
+
 ## Preparing Your Feature for PR
 
 ### Cleaning Up Your Code
@@ -25,3 +49,6 @@ Learning a new codebase can be a daunting task, and trying to add a feature to a
 ### Testing Your Feature
 
 ### Writing a Good PR Comment
+
+## Footnotes
+1. If you run `find <path/to/rstudio/repo>/src -name "*.html"` you may find some html files, but none of these are used
