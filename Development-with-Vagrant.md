@@ -4,6 +4,11 @@ RStudio includes a script for creating a virtual machine using [Vagrant](https:/
 
 Our VM provisioning script supports [VirtualBox](https://www.virtualbox.org/wiki/Downloads) on any operating system. If you're using Windows, you can get increased performance by using [Hyper-V](https://technet.microsoft.com/en-us/windowsserver/dd448604.aspx). 
 
+## Installing VirtualBox on Mac OS High Sierra or later
+
+There is a frustrating permissions issue trying to install Virtual Box on later versions of Mac OS due to their permission granting GUI being broken. [This StackOverflow Answer](https://apple.stackexchange.com/a/313660) worked for me, though:
+> reboot in Recovery mode and enter spctl kext-consent add VB5E2TV963
+
 ### Install Vagrant
 
 Download the [Vagrant installer](https://www.vagrantup.com/downloads.html) for your platform.
