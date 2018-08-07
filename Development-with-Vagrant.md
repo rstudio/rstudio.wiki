@@ -7,8 +7,7 @@ Our VM provisioning script supports [VirtualBox](https://www.virtualbox.org/wiki
 ### Installing VirtualBox on Mac OS High Sierra or later
 
 There is a frustrating permissions issue trying to install Virtual Box on later versions of Mac OS due to their permission granting GUI being broken. [This StackOverflow Answer](https://apple.stackexchange.com/a/313660) worked for me, though:
-
-    reboot in Recovery (command + option + r) mode and enter into the terminal `spctl kext-consent add VB5E2TV963`
+> reboot in Recovery (command + option + r) mode and enter into the terminal: `spctl kext-consent add VB5E2TV963`
 
 ### Install Vagrant
 
