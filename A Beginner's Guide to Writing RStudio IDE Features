@@ -1,3 +1,5 @@
+## Table of Contents
+
 ## Introduction
 Learning a new codebase can be a daunting task, and trying to add a feature to a codebase that you're still trying to learn can be more daunting still. The purpose of this article is to help you understand the RStudio IDE codebase a little better and kick start your feature development.
 
@@ -23,22 +25,395 @@ The R session in RStudio Desktop has the same responsibilities as each R session
 ### The Frontend
 So far, everything that's been discussed, except the web browser, we refer to as the backend, and the frontend has been glossed over. In the [server architecture section](#server), it was briefly mentioned that the server process is responsible for serving the resources requested by the web browser. These resources (usually a mixture of HTML, CSS, images, and JavaScript) are what we refer to as the frontend.
 
-If you examine the source code of RStudio, you'll find that there are no HTML files[<sup>1</sup>](#footnotes). There is also very little JavaScript code. This is because we use a framework called [GWT](http://www.gwtproject.org/overview.html) which we use to write Java code that gets transpiled into JavaScript. In turn, the HTML that the server returns is built by the JavaScript code.
+If you examine the source code of RStudio, you'll find that there are no HTML files. There is also very little JavaScript code. This is because we use a framework called [GWT](http://www.gwtproject.org/overview.html) which we use to write Java code that gets transpiled into JavaScript. In turn, the HTML that the server returns is built by the JavaScript code.
 
- Note that there are small amounts of native JavaScript code embedded within the Java code, but generally we prefer to write anything of a reasonable magnitude in Java.
+ Note that there are small amounts of native JavaScript code embedded within the Java code, but generally we prefer to write anything of a reasonable magnitude in Java, due to the advantages that Java offers in terms of type safety **(other reasons?)**.
+
+The frontend is implemented roughly according to the [MVP architecture](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter), with an event loop that receives events from an input source and dispatches them to their handlers.
 
 ## Writing Your Feature
 Generally when writing a feature for the RStudio IDE, your work will need to span the frontend and the backend.
-### On the Backend
-#### Modifying the RStudio R API
-
-### On the Frontend
 
 ### Communicating Between the Backend & Frontend
+**TODO: Check links** Because your feature probably spans the full stack of the RStudio IDE, you'll probably need a way for the frontend and the backend to talk to each other. Fortunately, so did we. This section covers how to communicate between the frontend and the backend, and the later sections, ["On the Frontend"](#on-the-frontend) and ["On the Backend"](#on-the-backend), will discuss in more detail how to make these changes in the relevant locations.
 
 #### From the Frontend to the Backend
+There are two main ways to make a request of the server from the frontend: via a URI endpoint, or via an RPC. Most of the time, you'll probably want to use RPCs to manage your communication. URI endpoints are useful when you want the web browser to be able to treat the backend as a normal web server - e.g. asking for a resource such as css or an image.
+
+To add an RPC or a URI endpoint, you'll need to add the relevant handling code on the server, as well as calling code on the client. For a URI endpoint, the calling code on the client may be as simple as adding a link element to the html document.
+
+In reality, an RPC is just a special URI endpoint that the server handles differently, but there is a significant amount of scaffolding in place that makes RPCs easier to write.
 
 #### From the Backend to the Frontend
+Occasionally, you may find the need to notify the frontend of a change in the backend. For example, if a user makes a change to their global or project preferences using the RStudio R API, you need to send the updated preferences to the frontend. This can be done by enqueuing an event to be processed by the frontend's event loop.
+
+#### Caveats
+When adding communication between the frontend and backend, try to avoid doing heavy operations during startup. If possible, reduce the scope of the operation occurring at startup to the bare minimum and postpone the heavy operation until absolutely necessary.
+
+### On the Backend
+Because the majority of the functionality of the server and desktop processes already exists and is fairly stable, it's most likely that the majority of any backend work required for your feature belongs in the R session process. Most of the interesting new features are tasks which will be done on a per user basis.
+
+#### Understanding the Code Structure
+Before delving into the internals of the codebase, it may be useful to have your project set up. If you haven't already, follow the instructions [found here](RStudio-Development.md) to get the code and set up your workspace.
+
+Now that you have your project set up, you should see some folders that look something like this:
+
+![RStudio Backend Project Structure](images/cppProjectStructure.png "RStudio Backend Project Structure")
+
+Each folder corresponds to a component of RStudio. See the table below for descriptions of each component.
+
+| Component | Description |
+| :----: | ----------- |
+| _core_ | This component contains utility classes that are shared amongst multiple components of rstudio. |
+| _desktop_ | This component contains code specific to the RStudio Desktop deployment mode. This will be linked with _core_ and to create the `rdesktop` executable. |
+| _diagnostics_ | This component creates a diagnostic application which generates diagnostic reports. [See here for more details.](https://support.rstudio.com/hc/en-us/articles/200321257-Running-a-Diagnostics-Report) |
+| _ext_ | This component ontains external libraries. You may notice that this looks empty in your Qt Creator project because currently the only library it contains is header only. |
+| _monitor_ | This component is responsible for collecting and recording metric information. |
+| *r* | This component is responsible for making calls into R code very easy. |
+| _server_ | This is code specific to the RStudio Server deployment mode. This will be linked with _core_ and *server_core* to make the `rserver` exectuable. |
+| *server_core* | This component contains code which can be shared amongst server components. |
+| _session_ | This component contains code which will be executed in the R session. It links with _core_ and *r* to create the `rsession` executable. |
+
+Based on the table above you should hopefully be able to see that your new code probably belongs in the _session_ component.
+
+Most of the time, you should be able to ignore almost all of the subcomponents within the _session_ component except modules. Here is where you will find a module for most major features of the IDE. It is a good idea to take some time to look through some existing modules to get an idea of how the code fits together.
+
+Some examples of features and their corresponding modules: <br/>
+*Git Integration* - `modules/SessionGit.cpp`, `modules/SessionGit.hpp` <br/>
+*Shiny App Viewer* - `modules/SessionShinyViewer.cpp`, `modules/SessionShinyViewer.hpp`, `modules/SessionShinyViewer.R` </br>
+*R Markdown Support* - `modules/rmarkdown/*``
+
+For a more complicated feature, like R Markdown Support, it is necessary to further divide the code. A separate folder can be used to keep the related code together. Also note that it is possible to use both R and C++ to implement your session module, as was done in the case of the Shiny App Viewer.
+
+#### Getting Started with your Module
+To add a module to RStudio, you will need to create an initialization function for your module. Each module has its own initialization function, so it is necessary to use namespaces to keep them distinct. Here is an example `SessionMyModule.hpp`:
+
+```C++
+/*
+ * SessionMyModule.hpp
+ *
+ * Copyright (C) 2018 by RStudio, Inc.
+ *
+ * Unless you have received this program directly from RStudio pursuant
+ * to the terms of a commercial license agreement with RStudio, then
+ * this program is licensed to you under the terms of version 3 of the
+ * GNU Affero General Public License. This program is distributed WITHOUT
+ * ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING THOSE OF NON-INFRINGEMENT,
+ * MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. Please refer to the
+ * AGPL (http://www.gnu.org/licenses/agpl-3.0.txt) for more details.
+ *
+ */
+
+namespace rstudio {
+namespace core {
+   class Error;
+}
+}
+
+namespace rstudio {
+namespace session {
+namespace modules {
+namespace my_module {
+   core::Error initialize();
+}
+}
+}
+}```
+
+You may add other things to your header file as you find the need, but keep in mind that it is a good idea to keep your headers as minimal as possible and avoid including other headers wherever possible to avoid polluting translation units.
+
+Later you'll want to add things to your `initialize` function, but for now it should be enough to just return `Success()` (inlcude from `"core/Error.hpp"`)
+
+#### Using R in your Module
+Depending on what your feature should do, you may find it useful to write some of your routines in R. Before you start combining R and C++, you may find it useful to read through [this section of Hadley Wickham's Advanced R book](http://adv-r.had.co.nz/C-interface.html).
+
+To use R in your module, you should create an R file alongside your module. By convention, we generally name this the same as the related CPP and HPP files (e.g. `SessionShinyViewer.hpp`, `SessionShinyViewer.cpp`, and `SessionShinyViewer.R`).
+
+To help keep the global environment clean, it is best to add your R functions to a special RStudio namespace called `tools`. This can be done by defining your function using `.rs.addFunction`. If your function will be an RStudio R API function, you should instead use `.rs.addApiFunction`. For example, the following block of code will add a function called `.rs.myNewFunction` to the tools namespace. Alternately, if `.rs.addApiFunction` had been used, the new function would be called `.rs.api.myNewFunction`.
+
+```R
+.rs.addFunction("myNewFunction", function(<parameters here>){
+   # Function body here.
+})
+```
+
+When calling R code from your C++ module, it is important to call it "safely" (i.e. no excpetions will be thrown to the top of the stack), because any errors that occur in R could cause the entire R Session process to stop. This is why you will find that RPC methods and other functions used in the R Session follow the much more C-like pattern of returning an Error class rather than throwing an exception.
+
+Helpfully, the RStudio IDE already has some utilities built in to help you with that. You can find most of the helpful functionality in the component called `r` ([See here for more details about components](#understanding_the_code_structure)). It's probably a good idea to take a look at some of the functions available in `r/RExec.hpp` and `r/RSexp.hpp` before you get started. If you find any of the function definitions confusing, it's always a good idea to use Qt Creators `Find Usages` feature, in the right click menu, to look for examples of how the function is used.
+
+Additionally, you will have to register your R file as a source file for your module inside your `initialize` function.
+
+Below is an example of calling `myNewFunction` from inside a helper function in your module's `cpp` file:
+
+```C++
+/*
+ * SessionMyModule.cpp
+ *
+ * Copyright (C) 2018 by RStudio, Inc.
+ *
+ * Unless you have received this program directly from RStudio pursuant
+ * to the terms of a commercial license agreement with RStudio, then
+ * this program is licensed to you under the terms of version 3 of the
+ * GNU Affero General Public License. This program is distributed WITHOUT
+ * ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING THOSE OF NON-INFRINGEMENT,
+ * MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. Please refer to the
+ * AGPL (http://www.gnu.org/licenses/agpl-3.0.txt) for more details.
+ *
+ */
+
+#include "MyModule.hpp"
+
+// This is used with an ExecBlock for registering your R source as well as
+// other parts of your module, which will show up later in the guide.
+#include <boost/bind.hpp>
+
+// The rstudio::core::Error class is used for all error handling, and is
+// preferred over throwing exceptions.
+#include <core/Error.hpp>
+// This includes the ExecBlock class, mentioned above.
+#include <core/Exec.hpp>
+
+// This provides the registration functions for registering parts of your
+// module.
+#include <session/SessionModuleContext.hpp>
+
+// These are both used for executing R and manipulating R objects.
+#include <r/RExec.hpp>
+#include <r/RSexp.hpp>
+
+using namespace rstudio::core;
+
+namespace rstudio {
+namespace session {
+namespace modules {
+namespace myModule {
+
+namespace {
+
+void aHelperFunc()
+{
+   // Create an RFunction object and tell it to look for your function by name.
+   r::exec::RFunction myNewFunction(".rs.myNewFunction");
+   // Do this as many times as necessary to set all the parameters.
+   myNewFunction.addParam(<param name>, <param value>);
+
+   // **Clarify** This is used to protect R calls.
+   r::sexp::Protect protect;
+   // This will hold the return value of your function. If you don't have a
+   // return value, or you don't care about it, you can omit this as well as
+   // "protect". A Protect object will still be used, but the parameter-less
+   // "call" function will create one for you.
+   SEXP result;
+   Error error = myNewFunction.call(&result, &protect);
+
+   // Errors can be treated like booleans. True if there's an error. False if
+   // there was no error.
+   if (error)
+      // Handle your error as you see fit.
+
+   // Otherwise do some stuff with the result.
+}
+
+} // anonymous namespace
+
+Error initialize()
+{
+   using boost::bind;
+
+   // This exec block collects all the registrations we need to do and executes
+   // them all at once at the end, returning an error if any fail.
+   ExecBlock initBlock;
+   initBlock.addFunctions()
+      (bind(sourceModuleRFile, "MyModule.R"));
+
+   return initBlock.execute();
+}
+
+} // namespace myModule
+} // namespace modules
+} // namespace session
+} // namespace rstudio
+```
+
+#### Using `C/C++` in your `R` Code
+You may find it necessary to call back into your C++ code from R. This can be done by creating a helper function that returns a `SEXP` and takes `SEXP`s as parameters. Then, you can register it to your module by adding `RS_REGISTER_CALL_METHOD(<method name>);` to your `initialize` function. This macro is included from `r/RRoutines.hpp`.
+
+By convention, we prefix all `C++` functions that are intended to be called from `R` with `rs_`.
+
+To call the function from your `R` code, simply use `result <- .Call("<method name>", <param1>, <param2>, ...)`.
+
+`r/RSexp.hpp` provides many helpful functions for manipulating `SEXP` objects, including safely converting your parameters to `C++` objects and easily converting your return value from a `C++` object into a `SEXP`.
+
+In my example `aHelperFunc` has a return type of `void`, and there's no clear handling of the error that may get returned by the call to `myNewFunction`. Most likely, the proper handling of an error will be to simply return it to the client, and many of your helper functions will likely return `Error`.
+
+#### Adding an RPC
+Now that you know how to implement the guts of your feature, you probably need a way to get whatever it does back to the user. The most common way to do that is via an RPC. For now, we'll just consider how to add the RPC to the server and we'll look at how to call the RPC from the client in the [On the Frontend](#on_the_frontend) section.
+
+When writing your RPC try to consider the flow of execution: the user initiates an action, the client needs the server to do all or some of the work for the action, the client sends an RPC request to the server, your module's RPC implementation is invoked, the response is returned to the client.
+
+All RPCs have the following signature:
+```C++
+Error myRpcFunction(const json::JsonRpcRequest& request,
+                          json::JsonRpcResponse* pResponse)
+```
+
+`json::JsonRpcRequest` and `json::JsonRpcResponse` are in the namespace `rstudio::core`, but if you recall from the earlier example, we've added the `using namespace rstudio::core;` declaration near the top of the `cpp` file. They can be included from `<core/json/JsonRpc.hpp>`.
+
+These functions, like your other helper functions, should be implemented in the unnamed namespace block. This helps to keep your module isolated and avoid cluttering other namespaces unnecessarily. To make the implementation available to the server's routing code, we register it with the server in a similar way to the source R file. Here is the updated initialize function after adding `myRpcFunction`:
+
+```C++
+Error initialize()
+{
+   using boost::bind;
+
+   // This exec block collects all the registrations we need to do and executes
+   // them all at once at the end, returning an error if any fail.
+   ExecBlock initBlock;
+   initBlock.addFunctions()
+      (bind(sourceModuleRFile, "MyModule.R"))
+      (bind(registerRpcMethod, "my_rpc_function", myRpcFunction));
+
+   return initBlock.execute();
+}
+```
+
+Now your RPC should be available to call from the client.
+
+### On the Frontend
+Before you begin, you should set up the project (`rstudio/src/gwt`) under a Java IDE of your choice.
+
+#### Where to Add Your New Code
+Navigating a new codebase can be challenging, and full understanding is something that will build up slowly over time. Deciding how to modify a codebase that you're unfamiliar with can be a stumbling block, but try to remember that moving files around is easy compared to actually implementing the feature. Take your best guess based on other examples that you see, and if there's something not quite right about it can be addressed during code review.
+
+With that being said, here's a quick overview of the project structure on the frontend:
+* `src`
+  * `com` - this is where we keep the GWT jars
+  * `org.rstudio` - this is where all the RStudio implementation goes. Generally speaking, all of your work will be somewhere under this folder.
+    * `core` - this is where general purpose utilities go. For example, if you wanted to add a new type of widget, say a special type of button that could be used when creating a UI pane, that would go here.
+    * `studio.client` - this is where everything more specific goes. For example, if you wanted to add a new UI preferences pane for some new preferences that were added, that would go under here.
+
+After that, where your work goes will be quite specific to the work that you are doing. The best way is probably to look at a similar feature and follow the same pattern that it does.
+
+Generally speaking, we try to keep the frontend code organized in an MVP fashion, with models in a `model` folder and UI elements in a `views` folder.
+
+#### How to Call an RPC
+Access from the client to the server is provided via `RemoteServer`. If you take a look at that file, you'll see that it has quite a lot of functionality in it, and that it extends from a large number of interfaces. This architecture keeps the all the server code together, but if used directly could be a bit unwieldy. Fortunately, the frontend codebase uses [GWT dependency injection](https://code.google.com/archive/p/google-gin/) (GIN). The interfaces that `RemoteServer` extends allow us to isolate the functionality into much smaller and more manageable components. Then, in the constructor of the class you can add a parameter for the relevant interface and the annotation `@Inject` above the constructor, and GIN will inject the singleton instance of RemoteServer into the constructor. This way, objects only need to know about the parts of RemoteServer that are directly relevant to them.
+
+Now suppose that you want to call the `my_rpc_function` that was defined in an earlier example from the client. Here's what that would look like:
+
+```Java
+/*
+ * MyModuleOperations.java
+ *
+ * Copyright (C) 2018 by RStudio, Inc.
+ *
+ * Unless you have received this program directly from RStudio pursuant
+ * to the terms of a commercial license agreement with RStudio, then
+ * this program is licensed to you under the terms of version 3 of the
+ * GNU Affero General Public License. This program is distributed WITHOUT
+ * ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING THOSE OF NON-INFRINGEMENT,
+ * MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. Please refer to the
+ * AGPL (http://www.gnu.org/licenses/agpl-3.0.txt) for more details.
+ *
+ */
+
+package org.rstudio.studio.client.<appropriate.pkg.location>.model;
+
+import org.rstudio.studio.client.server.ServerRequestCallback;
+import org.rstudio.studio.client.server.Void;
+
+public interface MyModuleServerOperations
+{
+    void myRpcFunction(ServerRequestCallback<Void> request);
+}
+```
+
+This example assumes that `my_rpc_function` takes no parameters and returns nothing. If your request returns a value, you can change the `Void` parameter in the `ServerRequestCallback` definition to an appropriate type. If your function takes paramters, you can add parameters to your function of an appropriate type after the `request` parameter. There are a lot of existing examples in the client code if you do need to do this.
+
+After you've created your interface, you need to have `RemoteServer` extend it; however, a direct extension may not be the right way. There are some `ServerOperations` interfaces which group other `ServerOperations` interfaces into logical groups. For example, if your feature is related to a specific part of the workbench, it would make more sense to have `WorkbenchServerOperations` extend from your interface. `RemoteServer` already indirectly extends from `WorkbenchServerOperations`, so after you've changed that you can go ahead and implement your interface's function on the `RemoteServer` class. Even if your feature is an isolated feature, it should still be grouped under the `Server` interface.
+
+Here's an example of implementing your feature in `RemoteServer.java`:
+
+```Java
+...
+
+public class RemoteServer extends Server
+{
+
+...
+
+    @Override
+    public void myRpcFunction(ServerRequestCallback<Void> callback)
+    {
+        sendRequest(RPC_SCOPE, MY_RPC_FUNCTION, new JSONArray(), callback);
+    }
+
+...
+
+    // session methods
+    ...
+    private static final String MY_RPC_FUNCTION = "my_rpc_function";
+    ...
+}
+```
+
+Then you just need to call `myRpcFunction` from the class that is called by the UI. For example:
+
+```Java
+/*
+ * MyModule.java
+ *
+ * Copyright (C) 2018 by RStudio, Inc.
+ *
+ * Unless you have received this program directly from RStudio pursuant
+ * to the terms of a commercial license agreement with RStudio, then
+ * this program is licensed to you under the terms of version 3 of the
+ * GNU Affero General Public License. This program is distributed WITHOUT
+ * ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING THOSE OF NON-INFRINGEMENT,
+ * MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. Please refer to the
+ * AGPL (http://www.gnu.org/licenses/agpl-3.0.txt) for more details.
+ *
+ */
+
+package org.rstudio.studio.client.<appropriate.pkg.location>.model;
+
+import com.google.inject.Inject;
+
+import org.rstudio.studio.client.server.VoidServerRequestCallback;
+import org.rstudio.studio.client.server.Void;
+import org.rstudio.studio.client.<appropriate.pkg.location>.model.MyModuleServerOperations;
+
+public class MyModule
+{
+    @Inject
+    public MyModule(MyModuleServerOperations myModuleServerOperations)
+    {
+        myModuleServerOperations_ = myModuleServerOperations;
+    }
+
+    public void callMyRpcFunction()
+    {
+        myModuleServerOperations_.myRpcFunction(new VoidServerRequestCallback()
+        {
+            @Override
+            public void onSuccess()
+            {
+                // Handle a successful RPC call.
+            }
+
+            @Override
+            public void onFailure()
+            {
+                // Handle a failed RPC call.
+            }
+        });
+    }
+
+    private MyModuleServerOperations myModuleServerOperations_;
+}
+```
+
+Depending on the complexity of your feature, this could be a UI class directly (and should be in a `ui` package instead of `model` package), or your structure could include an `events` package as well as `module` and `ui`. The Plumber module uses all three, so it might be a good thing to read through to get an idea of how you want to structure your own feature on the frontend.
 
 ## Fixing Your Feature
 
@@ -50,5 +425,4 @@ Generally when writing a feature for the RStudio IDE, your work will need to spa
 
 ### Writing a Good PR Comment
 
-## Footnotes
-1. If you run `find <path/to/rstudio/repo>/src -name "*.html"` you may find some html files, but none of these are used
+## Continued Learning
