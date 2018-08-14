@@ -208,7 +208,7 @@ C:\Program Files\R\R-3.0.1\bin\i386
     - Navigate to the RStudio repo base folder
     - Run the following command: `<Path to R installation>\bin\x64\Rscript.exe src\cpp\tools\dll2lib.R`
         - The path to your R installation will change depending on what version of R you installed and what settings you chose at install time. (e.g. `C:\Program Files\R\R-3.4.4`)
-    - Repeat this for `x86` by running the following command: `<Path to R installation>\bin\x86\Rscript.exe src\cpp\tool\dll2lib.R`
+    - Repeat this for `x86` by running the following command: `<Path to R installation>\bin\x86\Rscript.exe src\cpp\tools\dll2lib.R`
 
 ### Windows SDK
 
