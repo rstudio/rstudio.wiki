@@ -129,19 +129,19 @@ You will also want to be sure that the R executable is in your system or user `%
 
 ### Qt SDK
 
-Currently, we build against Qt 5.10.1 -- you can download this from the Qt website at:
+Currently, we build against Qt 5.11.1 -- you can download this from the Qt website at:
 
-- <https://download.qt.io/official_releases/qt/5.10/5.10.1/qt-opensource-windows-x86-5.10.1.exe>
+- <http://blog.qt.io/blog/2018/06/19/qt-5-11-1-released/>
 
 You should download and install this to the default location on your system (`C:/Qt`). The following components **must** be included to build RStudio on Windows:
 
-- MSVC 2015 32-bit
-- MSVC 2015 64-bit
+- MSVC 2017 32-bit
+- MSVC 2017 64-bit
 - Qt WebEngine (for both components)
 
 ### Microsoft Build Tools
 
-RStudio uses `Microsoft Build Tools 2015 Update 3` for compilation on Windows. These can be downloaded here: <https://www.visualstudio.com/vs/older-downloads/>. Install these tools to the default location. If you're using Qt Creator during development, it should automatically detect this as a 'kit' to use with RStudio.
+RStudio uses `Microsoft Build Tools 2017` for compilation on Windows. These can be downloaded here: <https://www.visualstudio.com/vs/older-downloads/>. Install these tools to the default location. If you're using Qt Creator during development, it should automatically detect this as a 'kit' to use with RStudio.
 
 ### CMake
 
@@ -149,6 +149,10 @@ You should install the latest version of CMake from here: [CMake Download](http:
 
 **NOTE**: You should choose the "Add to system path" option during the installation.
 **NOTE**: On Windows, the build servers use [CMake 2.8.12.2](http://www.cmake.org/files/v2.8/cmake-2.8.12.2-win32-x86.exe); if you encounter problems when using the latest version of CMake when attempting to build RStudio, you should fall back to this version.
+**NOTE**: This version is NOT compatible with the latest version of Qt/Qt Creator. Last tested dev versions as of the edit of the wiki are:
+- Qt Creator 4.7.0
+- Qt 5.11.1
+- CMake 3.12.1
 
 ### Java Tools
 
@@ -190,7 +194,7 @@ installation). For Qt, you should ensure that the following
 additional directories are available on the path:
 
 ```text
-C:\Qt\Qt5.10.1\Tools\QtCreator\bin
+C:\Qt\Qt5.11.1\Tools\QtCreator\bin
 ```
 
 Finally, you should also ensure that your R installation's bin directory is on the system path. For example:
@@ -202,7 +206,7 @@ C:\Program Files\R\R-3.0.1\bin\i386
 ### Building from QT Creator
 
 - Open Qt Creator, `Projects` then  `Manage Kits`.
-- Make sure the `MSVC 2015` kit is the default.
+- Make sure the `MSVC 2017` kit is the default.
 - If you didn't install R at the recommended location (`C:\R`), you will need to manually run the script that generates MSVC compatible export libraries for each of the R dlls. Follow the instructions below to do so:
     - Open a terminal as administrator
     - Navigate to the RStudio repo base folder
