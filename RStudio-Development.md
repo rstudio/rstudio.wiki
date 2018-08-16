@@ -79,9 +79,9 @@ Now run the CMake build.
 
 There are two additional tweaks to the configuration within Qt Creator that will yield faster builds and more convenient turnarounds on changes:
 
-1. Add -j4 to the make command line (to use 4 cores for building)
+1. Add -j4 to the make command line (to use 4 cores for building, feel free to use 8 if you have them)
+    - Windows does not support the -j parameter, use Ninja (https://github.com/ninja-build/ninja), configure this under Tools->Options->Kits and click on the 2017 64-bit kit.
 2. Add a post build command to force suspension of any running rsession processes
-
 The Qt Creator Build Settings for these changes look like this:
 
 ![Build Settings](http://rstudioblog.files.wordpress.com/2013/05/buildsettings.png)
