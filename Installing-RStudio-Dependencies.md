@@ -22,12 +22,20 @@ A version of R exists in the package repository for most major versions of Linux
 
 #### Ubuntu Quickstart
 
-If you're building an Ubuntu dev box, here's the tl;dr for getting R installed:
+If you're building an Ubuntu dev box, here's the tl;dr for getting R installed on Trusty (Ubuntu 14):
 
     apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E084DAB9
     echo 'deb http://cran.rstudio.com/bin/linux/ubuntu trusty/' >> /etc/apt/sources.list
     apt-get update
     apt-get install r-base
+
+For Ubuntu 18:
+
+    apt install apt-transport-https software-properties-common
+    apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E298A3A825C0D65DFD57CBB651716619E084DAB9
+    add-apt-repository 'deb https://cloud.r-project.org/bin/linux/ubuntu bionic-cran35/'
+    apt update
+    apt install r-base
 
 ### macOS
 
