@@ -101,6 +101,10 @@ Even if you're using the latest stable version of RStudio, your issue might alre
 
 [RStudio Dailies](https://dailies.rstudio.com/)
 
+If you tried more than one version of RStudio, let us know every version you tried (for example: "I use RStudio 1.1.463, but I also tried the daily build, 1.2.9234, and saw the problem there too.").
+
+And if your bug reproduces in the latest stable version but does *not* reproduce in a newer build, it's probably not worth filing. Unless the issue is urgent enough to be backported (this is rare), it will probably be closed as "already fixed".
+
 ## What does your environment look like?
 
 A minority of bugs only reproduce on certain systems. To help us make sure our environment matches yours when we try to reproduce, it's always helpful to know your:
@@ -111,7 +115,7 @@ A minority of bugs only reproduce on certain systems. To help us make sure our e
 
 It is not generally helpful to know your machine's hardware specs (processor, disk, memory, etc.)
 
-## Additional helpful data
+## What else might help?
 
 The following are not always helpful, but can be. Use your best judgment!
 
@@ -120,6 +124,15 @@ The following are not always helpful, but can be. Use your best judgment!
 3. An RStudio **request log**. Especially helpful if the UI is not working properly; this is a record of communication between the UI and R itself. Go to *Help | Diagnostics | Request Log*, press `e` to export, and copy/paste the results.
 4. **Environment variables**; run `Sys.getenv()` to see them. 
 
+## Can you fix the bug yourself?
+
+Here's where we remind you gently that RStudio is an [open-source product](https://github.com/rstudio/rstudio/blob/master/COPYING), and we [welcome contributions](https://github.com/rstudio/rstudio/blob/master/CONTRIBUTING.md). If you have some programming experience, you can try your hand at fixing the issue yourself! We'd be very happy to help you do this (just ask when you file the bug).
+
+The quickest way to get started building and running RStudio is with Docker:
+
+[[Building with Docker]]
+
 ## Thank you
 
-Finally -- *thank you* for taking the time to write a good bug report. It's an old open-source adage that [given enough eyeballs, all bugs are shallow](https://en.wikipedia.org/wiki/Linus%27s_Law) -- but that only holds true if those eyeballs are connected to hands that take the time to report what they're seeing! We're very grateful to the RStudio community for the hundreds of thoughtful, high-quality bug reports we receive every year.
+Finally -- *thank you* for taking the time to read this, and to write a good bug report. It's an old open-source adage that [given enough eyeballs, all bugs are shallow](https://en.wikipedia.org/wiki/Linus%27s_Law) -- but that only holds true if those eyeballs are connected to hands that take the time to report what they're seeing! We're very grateful to the RStudio community for the hundreds of thoughtful, high-quality bug reports we receive every year. 
+
