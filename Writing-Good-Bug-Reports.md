@@ -1,4 +1,4 @@
-This is a guide for effective community bug reporting for the RStudio IDE.
+Welcome! This is a guide for effective community bug reporting for the RStudio IDE; its goal is to help you write better bug reports. 
 
 ## Basics
 
@@ -98,6 +98,7 @@ It's often helpful to describe the larger task you were trying to accomplish. So
 Even if you're using the latest stable version of RStudio, your issue might already be fixed in a newer build! If you're able, it's very helpful for you to try to reproduce your problem in the very latest builds. You can get them here:
 
 [RStudio Preview](https://www.rstudio.com/products/rstudio/download/preview/)
+
 [RStudio Dailies](https://dailies.rstudio.com/)
 
 ## What does your environment look like?
