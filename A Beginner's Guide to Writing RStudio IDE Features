@@ -7,13 +7,15 @@ Learning a new codebase can be a daunting task, and trying to add a feature to a
 At this point, you may be familiar with the fact that the RStudio IDE has two deployment models: Desktop and Server. Destkop is basically a simplified version of Server, so we'll start by understanding how Server works, and then come back and look at how that is modified for Desktop.
 
 ### Server
-RStudio Server has a multi-process architecture. It's composed of a single "Server" process and one more "R Session" processes. The server process is responsible for acting as an HTTP server. The web browser sends HTTP requests and the server responds as any web server would - by supplying the requested resource (if available.)
+RStudio Server has a multi-process architecture. It's composed of a single "Server" process and one or more "R Session" processes. The server process is responsible for acting as an HTTP server. The web browser sends HTTP requests and the server responds as any web server would - by supplying the requested resource (if available).
 
-The R session processes, or more simply, R sessions, are responsible for executing any R code. Additionally, because there are many R sessions and only one server process, anything that needs to be done per user will likely be delegated to an R session.
+The R session processes, or R sessions, are responsible for executing any R code. Additionally, because there are many R sessions and only one server process, anything that needs to be done per user will likely be delegated to an R session.
 
 **VERIFY** Like many web servers, RStudio isn't perfectly stateless. As a result, a user may experience a performance gain by being routed to an R session with which it had been previously communicating. The server implements a form of sticky sessions based on the client's identity to facilitate this performance gain.
 
 ![RStudio Server Architecture](images/RStudioServerArch.png "RStudio Server Architecture")
+
+*This diagram shows process names as they appear on Unix systems (e.g. Ubuntu, macOS, RedHat).*
 
 ### Desktop
 As you can see from the diagram below, the RStudio Desktop architecture, while still multi-process, is significantly simpler. The main differences between RStudio Server and RStudio Desktop are the apparent lack of a web browser and the existence of only one R session.
@@ -21,6 +23,8 @@ As you can see from the diagram below, the RStudio Desktop architecture, while s
 The R session in RStudio Desktop has the same responsibilities as each R session in RStudio Server. Since there can only be one user, there is no need for more R sessions. The "Desktop" process, on the other hand, does have the same responsibilities as the "Server" process, but it also is responsible for acting as the web browser and displaying a GUI. This is achieved using QtWebEngine. [See here for more details](https://doc.qt.io/qt-5.11/qtwebengine-overview.html).
 
 ![RStudio Desktop Architecture](images/RStudioDesktopArch.png "RStudio Desktop Arch")
+
+*This diagram shows process names as they appear on Windows systems.*
 
 ### The Frontend
 So far, everything that's been discussed, except the web browser, we refer to as the backend, and the frontend has been glossed over. In the [server architecture section](#server), it was briefly mentioned that the server process is responsible for serving the resources requested by the web browser. These resources (usually a mixture of HTML, CSS, images, and JavaScript) are what we refer to as the frontend.
@@ -81,7 +85,7 @@ Most of the time, you should be able to ignore almost all of the subcomponents w
 Some examples of features and their corresponding modules: <br/>
 *Git Integration* - `modules/SessionGit.cpp`, `modules/SessionGit.hpp` <br/>
 *Shiny App Viewer* - `modules/SessionShinyViewer.cpp`, `modules/SessionShinyViewer.hpp`, `modules/SessionShinyViewer.R` </br>
-*R Markdown Support* - `modules/rmarkdown/*``
+*R Markdown Support* - `modules/rmarkdown/*`
 
 For a more complicated feature, like R Markdown Support, it is necessary to further divide the code. A separate folder can be used to keep the related code together. Also note that it is possible to use both R and C++ to implement your session module, as was done in the case of the Shiny App Viewer.
 
@@ -415,14 +419,79 @@ public class MyModule
 
 Depending on the complexity of your feature, this could be a UI class directly (and should be in a `ui` package instead of `model` package), or your structure could include an `events` package as well as `module` and `ui`. The Plumber module uses all three, so it might be a good thing to read through to get an idea of how you want to structure your own feature on the frontend.
 
+## Testing Your Feature
+Now that you've written your feature, you'll want to make sure that it works the way you intended. There are two main ways to test changes to the RStudio IDE right now: unit tests, and ad-hoc tests.
+
+### Unit Testing
+Unit tests are not required for a PR to be accepted, but they are extremely helpful. Besides helping to ensure that future changes don't break the intended functionality of your feature, unit tests can also help other developers understand the expected output of the components of your feature. Similarly, they can also highlight valid vs. invalid input and other edge cases that might not be immediately clear.
+
+### Ad-Hoc Testing
+When ad-hoc testing your feature, make sure to try things that should cause error or warning messages to pop up to the user, rather than just focusing on the "working" workflow. It's just as important that a user gets an informative error message when they do something out of order as it is that the feature works when they do everything right.
+
+There are a couple of other considerations to keep in mind when you're doing your testing: platforms and deployment method. RStudio Server is supported on Linux and RStudio Desktop is supported on Linux, Mac OS, and Windows. For an official list of supported platforms, see the download list [here](https://www.rstudio.com/products/rstudio/download/). Desktop and Server may have different behaviors, especially if you've changed something in the backend, so it is a good idea to test your feature in both configurations. If your feature involves significant changes, it is also highly recommended that you test your feature on at least one distribution of all the supported platforms (e.g. Mac OSX 10.13, Windows 8, and Ubuntu 16).
+
 ## Fixing Your Feature
+If something isn't working properly, the first step is to figure out whether the backend is broken, the frontend is broken, or both. After that it should be easier to figure out exactly what isn't working and then fix it.
+
+Generally speaking, debugging the RStudio Server is easier than debugging RStudio Desktop so if you find a bug in RStudio Desktop the first step should be to determine whether you can reproduce it in RStudio Server. If you can, it's best to proceed with debugging process using RStudio Server.
+
+### Frontend or Backend?
+Before you get into debugging, there are a few things to look for that might help determine whether the issue is occurring in the frontend or the backend.
+
+#### Look at the Browser Development Tools
+Anywhere on the IDE, right-click to bring up the context menu and choose `Inspect` or `Inspect Element`. This should bring up the browser's development tools. There are two major things to check for here: an error on the `Console` tab, or a non-200 response on the `Network` tab. You may have to reproduce the error while the development tools are open to see any errors.
+
+If you're seeing a non-200 response from an HTTP request, it is more likely that the bug is in the backend. If you're seeing a JavaScript error (such as an object is undefined), it's more likely that the bug is in the frontend. Ultimately, determining where the bug is located is very contextual, and it wouldn't be uncommon to guess wrong and have to switch where you're debugging.
+
+#### Look at the Logs
+If you've run `rserver-dev` or `rdesktop-dev` from the terminal, you should be able to see logs directly on the terminal. Reading these can help you get an idea of where the bug is.
+
+If you're running a version of RStudio that was installed via a package (such as a `.deb` or `.rpm`), you can find log files by opening the `Help > Diagnostics > Show Log Files` menu item.
+
+#### Look at the RPC Request Log
+The RPC Request Log can be opened via the menu (`Help > Diagnostics > Request Log`) or using hot key `ctrl+``. You should be able to see a record of all the RPC requests made by the frontend and the responses sent back by the backend. Here's an example of what the RPC Request Log might look like:
+
+![RCP Request Log](images/RPCRequestLog.png "RPC Request Log")
+
+To see the details of the request and the response, just click on the response in the list. To exit this view, press escape.
+
+#### Add More Logging
+If you are still having trouble determining where the bug is happening, it can be beneficial to add logging on both the client and server. This can help you see where you are getting unexpected values and show where to start debugging. Because you can add logging to both the frontend and backend at the same time and only need to reproduce the issue to generate the logs, this can be a faster method of narrowing down the source of the issue than just jumping straight into debugging.
+
+### Which Backend Process?
+If you've determined that the issue is in the backend, there is an additional step: determining which backend process contains the bug. Whether you're running RStudio Server or RStudio Desktop, there are effectively two processes: `rserver` (or `rdesktop`), and `rsession`. There will always be exactly one `rserver` (or `rdesktop`) process. When running RStudio Server, there may be multiple `rsession` processes. For more information, see the
+["Understanding the Architecture"](#understanding-the-architecture) section. Try to use similar methods as described in the ["Frontend or Backend?"](#frontend-or-backend?) section to determine which process should be debugged.
+
+After you know which backend process you want to debug, you'll need to attach and start debugging. If the process is the `rsession`, it will be easier to find the right process if you only have one `rsession` running. If you do have multiple running, you can find the PID of the desired `rsession` by running `Sys.getpid()` from the R console of the same `rsession`.
+
+If you need to debug something that happens during the startup of the `rsession` process, you can either stop all existing `rsession` processes and then use a debugger that allows you to attach to an unstarted process (Qt Creator has this feature via gdb), or add a short sleep at the very beginning of `rsession` startup to give you time to attach.
+
+### The Problem is in My R Code
+If you've used R in your session module, and the R code is the source of the issue, you may not be able to hit your breakpoint by simply setting a breakpoint in the R file within RStudio. **VERIFY** This is because the R code is not sourced and running within the current environment. Instead it is running within the context of the IDE itself. To break in your R code, add a call to `browser()` at the desired location.
+
+### How do I Debug the Frontend?
+To debug the frontend code, you'll need to run ant in SuperDevMode, which can be done by running `ant devmode` (or `ant desktop` for RStudio Desktop, but again, I would highly recommend you use RStudio Server for debugging issues unless they only occur in RStudio Desktop) from the `src/gwt` folder under your RStudio git repository root.
+
+To start, open the browser's development tools by right-clicking to open the context menu and selecting `Inspect` or `Inspect Element`. Then switch to the `Sources` tab. The easiest way to get to the location where you would like to set a breakpoint is to open the file search with `cmd+o` or `ctrl+o` (hot keys may vary depending on platform and browser) and then start typing the name of the file.
+
+Alternatively, if you have access to an IDE that supports debugging web-based frontends, such as IntelliJ, you can use that instead of the browser's development tools. You may need to configure the IDE to correctly find the SuperDevMode server and the source maps, and it's possible you may need to do some extra work to get the IDE to work correctly with GWT.
 
 ## Preparing Your Feature for PR
+Once you're satisfied that your feature is complete and working correctly you're almost ready to submit a PR for your branch. Before you do, it's a good idea to review your code, clean it up, and craft a PR comment that will help any reviewers understand the intent of your feature.
 
 ### Cleaning Up Your Code
+There are a couple of things you can do to clean up your code that will help make your PR process smoother. A quick review of your code can help you find and remove leftover debugging code, spelling mistakes, and any cruft. Try not to leave commented out code - if the code isn't necessary for the feature it's better to remove it completely.
 
-### Testing Your Feature
+Additionally, comments aren't required by our coding standard but they can be useful to help reviewers understand what's going on in the code. Comments can also be extremely useful for maintaining the code later on when it hasn't been touched in a while, and everyone's forgotten what it's supposed to do. It's recommended to add explanatory comments to any part of your code that is counterintuitive or moderately complex.
 
 ### Writing a Good PR Comment
+A good PR comment should include a full description of the changes that your branch includes. Besides the main functionality or bug fix on your branch, you should also include a description of any other minor features or bug fixes that you made on the same branch (although it's best to keep the scope of a branch as small as possible).
+
+If your PR is a feature, we recommend including an explanation of how to use all aspects of the feature, including step-by-step instructions where possible.
+If your PR involves UI changes, it is useful to include screenshots of what the new UI looks like.
+If your PR is fixing a bug or closes a feature request, including a phrase like `Closes #123` or `Fixes #123`, where `#123` is the Git Issue that describes the bug being fixed. Additionally, including an explanation of what was causing the bug and how it was fixed is very helpful.
+
+### Choosing Reviewers
+If you're not sure who you should include as a reviewer for your PR, you can take a look at the history of the file(s) (or folder(s)) that are affected by your PR to see who has been modifying that area of the codebase recently. Don't stress too much about picking the right person though: if you assign someone who doesn't feel they have the requisite familiarity with that part of the codebase to review your PR, they'll probably help you find the right person.
 
 ## Continued Learning
