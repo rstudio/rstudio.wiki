@@ -1,4 +1,4 @@
-f you are experiencing difficulties with RStudio, send us a diagnostics report. This will help us be able to further investigate the problem. We also recommend first upgrading to the latest version of RStudio.
+If you are experiencing difficulties with RStudio, send us a diagnostics report. This will help us be able to further investigate the problem. We also recommend first upgrading to the latest version of RStudio.
 
 To run a diagnostics report you can do the following:
 
