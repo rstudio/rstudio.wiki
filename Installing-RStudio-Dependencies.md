@@ -80,7 +80,11 @@ There is a separate script for systems with debian, yum, or zypper based package
 The C/C++ development tools required RStudio development can be obtained by installing the Command Line Tools for XCode. You can do this one of two ways. Either:
 
 1. Download and install XCode from the Mac AppStore: <http://itunes.apple.com/us/app/xcode/id497799835?mt=12>
-2. Within XCode go to **Preferences : Downloads** and install the Command Line Tools
+2. From a terminal, execute:
+
+```
+xcode-select --install
+```
 
 Or alternatively (for a smaller download size):
 
