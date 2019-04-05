@@ -9,9 +9,7 @@ At this point, you may be familiar with the fact that the RStudio IDE has two de
 ### Server
 RStudio Server has a multi-process architecture. It's composed of a single "Server" process and one or more "R Session" processes. The server process is responsible for acting as an HTTP server. The web browser sends HTTP requests and the server responds as any web server would - by supplying the requested resource (if available).
 
-The R session processes, or R sessions, are responsible for executing any R code. Additionally, because there are many R sessions and only one server process, anything that needs to be done per user will likely be delegated to an R session.
-
-**VERIFY** Like many web servers, RStudio isn't perfectly stateless. As a result, a user may experience a performance gain by being routed to an R session with which it had been previously communicating. The server implements a form of sticky sessions based on the client's identity to facilitate this performance gain.
+The R session processes, or R sessions, are responsible for executing any R code. R sessions are created on a per-user basis. Each user can have one active session, and the server implements a form of sticky sessions based on the client ID to keep the user connected to their currently active session. Because there are many R sessions, as opposed to one server process, and R sessions are allocated per user most things that need to happen on a per user basis will be done in the R session.
 
 ![RStudio Server Architecture](images/RStudioServerArch.png "RStudio Server Architecture")
 
@@ -39,7 +37,7 @@ The frontend is implemented roughly according to the [MVP architecture](https://
 Generally when writing a feature for the RStudio IDE, your work will need to span the frontend and the backend.
 
 ### Communicating Between the Backend & Frontend
-**TODO: Check links** Because your feature probably spans the full stack of the RStudio IDE, you'll probably need a way for the frontend and the backend to talk to each other. Fortunately, so did we. This section covers how to communicate between the frontend and the backend, and the later sections, ["On the Frontend"](#on-the-frontend) and ["On the Backend"](#on-the-backend), will discuss in more detail how to make these changes in the relevant locations.
+Because your feature probably spans the full stack of the RStudio IDE, you'll probably need a way for the frontend and the backend to talk to each other. Fortunately, so did we. This section covers how to communicate between the frontend and the backend, and the later sections, ["On the Frontend"](#on-the-frontend) and ["On the Backend"](#on-the-backend), will discuss in more detail how to make these changes in the relevant locations.
 
 #### From the Frontend to the Backend
 There are two main ways to make a request of the server from the frontend: via a URI endpoint, or via an RPC. Most of the time, you'll probably want to use RPCs to manage your communication. URI endpoints are useful when you want the web browser to be able to treat the backend as a normal web server - e.g. asking for a resource such as css or an image.
@@ -244,7 +242,7 @@ You may find it necessary to call back into your C++ code from R. This can be do
 
 By convention, we prefix all `C++` functions that are intended to be called from `R` with `rs_`.
 
-To call the function from your `R` code, simply use `result <- .Call("<method name>", <param1>, <param2>, ...)`.
+To call the function from your `R` code, simply use `result <- .Call("<method name>", <param1>, <param2>, ..., PACKAGE="(embedding)")`. Setting `PACKAGE="(embedding)"` ensures that you will load the correct C++, and safely avoid any naming collisions.
 
 `r/RSexp.hpp` provides many helpful functions for manipulating `SEXP` objects, including safely converting your parameters to `C++` objects and easily converting your return value from a `C++` object into a `SEXP`.
 
@@ -489,9 +487,9 @@ A good PR comment should include a full description of the changes that your bra
 
 If your PR is a feature, we recommend including an explanation of how to use all aspects of the feature, including step-by-step instructions where possible.
 If your PR involves UI changes, it is useful to include screenshots of what the new UI looks like.
-If your PR is fixing a bug or closes a feature request, including a phrase like `Closes #123` or `Fixes #123`, where `#123` is the Git Issue that describes the bug being fixed. Additionally, including an explanation of what was causing the bug and how it was fixed is very helpful.
+If your PR is fixing a bug or closes a feature request, including a phrase like `Closes #123` or `Fixes #123`, where `#123` is the Git Issue being closed by the PR. Additionally, including an explanation of what was causing the bug and how it was fixed is very helpful.
 
 ### Choosing Reviewers
-If you're not sure who you should include as a reviewer for your PR, you can take a look at the history of the file(s) (or folder(s)) that are affected by your PR to see who has been modifying that area of the codebase recently. Don't stress too much about picking the right person though: if you assign someone who doesn't feel they have the requisite familiarity with that part of the codebase to review your PR, they'll probably help you find the right person.
+If you're not sure who you should include as a reviewer for your PR, you can take a look at the history of the file(s) (or folder(s)) that are affected by your PR to see who has been modifying that area of the codebase recently. Don't stress too much about picking the right person. If you assign someone who doesn't feel they have the requisite familiarity with that part of the codebase to review your PR, they'll probably help you find the right person.
 
 ## Continued Learning
