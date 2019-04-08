@@ -4,6 +4,7 @@
   - [Server](#server)
   - [Desktop](#desktop)
   - [The Frontend](#the-frontend)
+- [Before You Begin](#before-you-begin)
 - [Writing Your Feature](#writing-your-feature)
   - [Communicating Between the Backend & Frontend](#communicating-between-the-backend-&-frontend)
     -[From the Frontend to the Backend](#from-the-frontend-to-the-backend)
@@ -68,6 +69,9 @@ If you examine the source code of RStudio, you'll find that there are no HTML fi
  Note that there are small amounts of native JavaScript code embedded within the Java code, but generally we prefer to write anything of a reasonable magnitude in Java, due to the advantages that Java offers in terms of type safety **(other reasons?)**.
 
 The frontend is implemented roughly according to the [MVP architecture](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter), with an event loop that receives events from an input source and dispatches them to their handlers.
+
+## Before You Begin
+Take a look at the other pages in this wiki. Many of them contain useful information that will help you get started. In particular, you should follow through the instructions in [[RStudio Development|RStudio-Development]] to get your development environment set up correctly.
 
 ## Writing Your Feature
 Generally when writing a feature for the RStudio IDE, your work will need to span the frontend and the backend.
