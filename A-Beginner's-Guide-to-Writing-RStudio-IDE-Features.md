@@ -464,6 +464,8 @@ Now that you've written your feature, you'll want to make sure that it works the
 ### Unit Testing
 Unit tests are not required for a PR to be accepted, but they are extremely helpful. Besides helping to ensure that future changes don't break the intended functionality of your feature, unit tests can also help other developers understand the expected output of the components of your feature. Similarly, they can also highlight valid vs. invalid input and other edge cases that might not be immediately clear.
 
+To get started with unit testing on the front end, try reading through [[GWT Unit Tests|GWT-Unit-Tests]]. For unit testing on the backend, take a look at [[CPP Unit Tests|CPP-Unit-Tests]].
+
 ### Ad-Hoc Testing
 When ad-hoc testing your feature, make sure to try things that should cause error or warning messages to pop up to the user, rather than just focusing on the "working" workflow. It's just as important that a user gets an informative error message when they do something out of order as it is that the feature works when they do everything right.
 
