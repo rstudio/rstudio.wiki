@@ -66,7 +66,7 @@ So far, everything that's been discussed, except the web browser, we refer to as
 
 If you examine the source code of RStudio, you'll find that there are no HTML files. There is also very little JavaScript code. This is because we use a framework called [GWT](http://www.gwtproject.org/overview.html) which we use to write Java code that gets transpiled into JavaScript. In turn, the HTML that the server returns is built by the JavaScript code.
 
- Note that there are small amounts of native JavaScript code embedded within the Java code, but generally we prefer to write anything of a reasonable magnitude in Java, due to the advantages that Java offers in terms of type safety **(other reasons?)**.
+ Note that there are small amounts of native JavaScript code embedded within the Java code, but generally we prefer to write anything of a reasonable magnitude in Java, due to the advantages that Java offers in terms of type safety, refactoring capabilities, widget libraries, and the ability to design scalable architectures.
 
 The frontend is implemented roughly according to the [MVP architecture](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter), with an event loop that receives events from an input source and dispatches them to their handlers.
 
