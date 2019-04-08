@@ -490,7 +490,7 @@ If you've run `rserver-dev` or `rdesktop-dev` from the terminal, you should be a
 If you're running a version of RStudio that was installed via a package (such as a `.deb` or `.rpm`), you can find log files by opening the `Help > Diagnostics > Show Log Files` menu item.
 
 #### Look at the RPC Request Log
-The RPC Request Log can be opened via the menu (`Help > Diagnostics > Request Log`) or using hot key `ctrl+``. You should be able to see a record of all the RPC requests made by the frontend and the responses sent back by the backend. Here's an example of what the RPC Request Log might look like:
+The RPC Request Log can be opened via the menu (`Help > Diagnostics > Request Log`) or using hot key `` ctrl+` ``. You should be able to see a record of all the RPC requests made by the frontend and the responses sent back by the backend. Here's an example of what the RPC Request Log might look like:
 
 ![RCP Request Log](images/RPCRequestLog.png "RPC Request Log")
 
