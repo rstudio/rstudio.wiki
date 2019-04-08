@@ -77,7 +77,7 @@ Take a look at the other pages in this wiki. Many of them contain useful informa
 Generally when writing a feature for the RStudio IDE, your work will need to span the frontend and the backend.
 
 ### Communicating Between the Backend & Frontend
-Because your feature probably spans the full stack of the RStudio IDE, you'll probably need a way for the frontend and the backend to talk to each other. Fortunately, so did we. This section covers how to communicate between the frontend and the backend, and the later sections, ["On the Frontend"](#on-the-frontend) and ["On the Backend"](#on-the-backend), will discuss in more detail how to make these changes in the relevant locations.
+Because your feature probably spans the full stack of the RStudio IDE, you'll probably need a way for the frontend and the backend to talk to each other. Fortunately, so did we. This section covers how to communicate between the frontend and the backend. The later sections, ["On the Frontend"](#on-the-frontend) and ["On the Backend"](#on-the-backend), will discuss in more detail how to make these changes in the relevant locations.
 
 #### From the Frontend to the Backend
 There are two main ways to make a request of the server from the frontend: via a URI endpoint, or via an RPC. Most of the time, you'll probably want to use RPCs to manage your communication. URI endpoints are useful when you want the web browser to be able to treat the backend as a normal web server - e.g. asking for a resource such as css or an image.
