@@ -1,4 +1,40 @@
 ## Table of Contents
+- [Introduction](#introduction)
+- [Understanding the Architecture](#understanding-the-architecture)
+  - [Server](#server)
+  - [Desktop](#desktop)
+  - [The Frontend](#the-frontend)
+- [Writing Your Feature](#writing-your-feature)
+  - [Communicating Between the Backend & Frontend](#communicating-between-the-backend-&-frontend)
+    -[From the Frontend to the Backend](#from-the-frontend-to-the-backend)
+    -[From the Backend to the Frontend](#from-the-backend-to-the-frontend)
+    -[Caveats](#caveats)
+  - [On the Backend](#on-the-backend)
+    - [Understanding the Code Structure](#understanding-the-code-structure)
+    - [Getting Started with Your Module](#getting-started-with-your-module)
+    - [Using R in Your Module](#using-r-in-your-module)
+    - [Using C/C++ in Your R Code](#using-c/c++-in-your-r-code)
+    - [Adding an RPC](#adding-an-rpc)
+  - [On the Frontend](#on-the-frontend)
+    - [Where to Add Your New Code](#where-to-add-your-new-code)
+    - [How to Call an RPC](#how-to-call-an-rpc)
+- [Testing Your Feature](#testing-your-feature)
+  - [Unit Testing](#unit-testing)
+  - [Ad-Hoc Testing](#ad-hoc-testing)
+- [Fixing Your Feature](#fixing-your-feature)
+  - [Frontend or Backend?](#frontend-or-backend?)
+    - [Look at the Browser Development Tools](#look-at-the-browser-development-tools)
+    - [Look at the Logs](#look-at-the-logs)
+    - [Look at the RPC Request Log](#look-at-the-rpc-request-log)
+    - [Add More Logging](#add-more-logging)
+  - [Which Backend Process?](#which-backend-process?)
+  - [The Problem is in My R Code](#the-problem-is-in-my-r-code)
+  - [How do I Debug the Frontend?](#how-do-i-debug-the-frontend?)
+- [Preparing Your Feature for PR](#preparing-your-feature-for-pr)
+  - [Cleaning Up Your Code](#cleaning-up-your-code)
+  - [Writing a Good PR Comment](#writing-a-good-pr-comment)
+  - [Choosing Reviewers](#choosing-reviewers)
+- [Continued Learning](#continued-learning)
 
 ## Introduction
 Learning a new codebase can be a daunting task, and trying to add a feature to a codebase that you're still trying to learn can be more daunting still. The purpose of this article is to help you understand the RStudio IDE codebase a little better and kick start your feature development.
@@ -87,7 +123,7 @@ Some examples of features and their corresponding modules: <br/>
 
 For a more complicated feature, like R Markdown Support, it is necessary to further divide the code. A separate folder can be used to keep the related code together. Also note that it is possible to use both R and C++ to implement your session module, as was done in the case of the Shiny App Viewer.
 
-#### Getting Started with your Module
+#### Getting Started with Your Module
 To add a module to RStudio, you will need to create an initialization function for your module. Each module has its own initialization function, so it is necessary to use namespaces to keep them distinct. Here is an example `SessionMyModule.hpp`:
 
 ```C++
@@ -126,7 +162,7 @@ You may add other things to your header file as you find the need, but keep in m
 
 Later you'll want to add things to your `initialize` function, but for now it should be enough to just return `Success()` (inlcude from `"core/Error.hpp"`)
 
-#### Using R in your Module
+#### Using R in Your Module
 Depending on what your feature should do, you may find it useful to write some of your routines in R. Before you start combining R and C++, you may find it useful to read through [this section of Hadley Wickham's Advanced R book](http://adv-r.had.co.nz/C-interface.html).
 
 To use R in your module, you should create an R file alongside your module. By convention, we generally name this the same as the related CPP and HPP files (e.g. `SessionShinyViewer.hpp`, `SessionShinyViewer.cpp`, and `SessionShinyViewer.R`).
@@ -237,7 +273,7 @@ Error initialize()
 } // namespace rstudio
 ```
 
-#### Using `C/C++` in your `R` Code
+#### Using C/C++ in Your R Code
 You may find it necessary to call back into your C++ code from R. This can be done by creating a helper function that returns a `SEXP` and takes `SEXP`s as parameters. Then, you can register it to your module by adding `RS_REGISTER_CALL_METHOD(<method name>);` to your `initialize` function. This macro is included from `r/RRoutines.hpp`.
 
 By convention, we prefix all `C++` functions that are intended to be called from `R` with `rs_`.
