@@ -538,7 +538,7 @@ If you're not sure who you should include as a reviewer for your PR, you can tak
 ## Continued Learning
 In addition to this article and the other pages in this wiki, the following are some useful documentation that can help you as you continue to learn about the RStudio IDE codebase.
 
-* [Ace editor documenation](#https://ace.c9.io/)
+* [Ace editor documenation](https://ace.c9.io/)
   * Ace provides the syntax highlighting functionality for RStudio.
 * [GWT javadocs](http://www.gwtproject.org/javadoc/latest/)
   * This is a link to the latest version of GWT. The version used in RStudio may change over time and may or may not be the latest. Check the current version in the `install-dependencies` scripts.
