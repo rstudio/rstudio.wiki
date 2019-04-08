@@ -14,7 +14,7 @@
     - [Understanding the Code Structure](#understanding-the-code-structure)
     - [Getting Started with Your Module](#getting-started-with-your-module)
     - [Using R in Your Module](#using-r-in-your-module)
-    - [Using C/C++ in Your R Code](#using-c/c++-in-your-r-code)
+    - [Using C/C++ in Your R Code](#using-cc-in-your-r-code)
     - [Adding an RPC](#adding-an-rpc)
   - [On the Frontend](#on-the-frontend)
     - [Where to Add Your New Code](#where-to-add-your-new-code)
