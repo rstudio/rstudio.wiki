@@ -542,5 +542,5 @@ In addition to this article and the other pages in this wiki, the following are 
   * Ace provides the syntax highlighting functionality for RStudio.
 * [GWT javadocs](http://www.gwtproject.org/javadoc/latest/)
   * This is a link to the latest version of GWT. The version used in RStudio may change over time and may or may not be the latest. Check the current version in the `install-dependencies` scripts.
-* [Advanced R, by Hadley Wickham](http://adv-r.had.co.nz/C-interface.html)
+* [Advanced R, by Hadley Wickham](http://adv-r.had.co.nz/)
 * [RStudio Debugging Techniques](#https://github.com/rstudio/support/wiki/RStudio-Debugging-Techniques)
