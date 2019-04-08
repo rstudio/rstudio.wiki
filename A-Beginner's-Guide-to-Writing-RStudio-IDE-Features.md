@@ -23,14 +23,14 @@
   - [Unit Testing](#unit-testing)
   - [Ad-Hoc Testing](#ad-hoc-testing)
 - [Fixing Your Feature](#fixing-your-feature)
-  - [Frontend or Backend?](#frontend-or-backend?)
+  - [Frontend or Backend?](#frontend-or-backend)
     - [Look at the Browser Development Tools](#look-at-the-browser-development-tools)
     - [Look at the Logs](#look-at-the-logs)
     - [Look at the RPC Request Log](#look-at-the-rpc-request-log)
     - [Add More Logging](#add-more-logging)
-  - [Which Backend Process?](#which-backend-process?)
+  - [Which Backend Process?](#which-backend-process)
   - [The Problem is in My R Code](#the-problem-is-in-my-r-code)
-  - [How do I Debug the Frontend?](#how-do-i-debug-the-frontend?)
+  - [How do I Debug the Frontend?](#how-do-i-debug-the-frontend)
 - [Preparing Your Feature for PR](#preparing-your-feature-for-pr)
   - [Cleaning Up Your Code](#cleaning-up-your-code)
   - [Writing a Good PR Comment](#writing-a-good-pr-comment)
@@ -498,7 +498,7 @@ If you are still having trouble determining where the bug is happening, it can b
 
 ### Which Backend Process?
 If you've determined that the issue is in the backend, there is an additional step: determining which backend process contains the bug. Whether you're running RStudio Server or RStudio Desktop, there are effectively two processes: `rserver` (or `rdesktop`), and `rsession`. There will always be exactly one `rserver` (or `rdesktop`) process. When running RStudio Server, there may be multiple `rsession` processes. For more information, see the
-["Understanding the Architecture"](#understanding-the-architecture) section. Try to use similar methods as described in the ["Frontend or Backend?"](#frontend-or-backend?) section to determine which process should be debugged.
+["Understanding the Architecture"](#understanding-the-architecture) section. Try to use similar methods as described in the ["Frontend or Backend?"](#frontend-or-backend) section to determine which process should be debugged.
 
 After you know which backend process you want to debug, you'll need to attach and start debugging. If the process is the `rsession`, it will be easier to find the right process if you only have one `rsession` running. If you do have multiple running, you can find the PID of the desired `rsession` by running `Sys.getpid()` from the R console of the same `rsession`.
 
