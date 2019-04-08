@@ -6,10 +6,10 @@
   - [The Frontend](#the-frontend)
 - [Before You Begin](#before-you-begin)
 - [Writing Your Feature](#writing-your-feature)
-  - [Communicating Between the Backend & Frontend](#communicating-between-the-backend-&-frontend)
-    -[From the Frontend to the Backend](#from-the-frontend-to-the-backend)
-    -[From the Backend to the Frontend](#from-the-backend-to-the-frontend)
-    -[Caveats](#caveats)
+  - [Communicating Between the Backend & Frontend](#communicating-between-the-backend---frontend)
+    - [From the Frontend to the Backend](#from-the-frontend-to-the-backend)
+    - [From the Backend to the Frontend](#from-the-backend-to-the-frontend)
+    - [Caveats](#caveats)
   - [On the Backend](#on-the-backend)
     - [Understanding the Code Structure](#understanding-the-code-structure)
     - [Getting Started with Your Module](#getting-started-with-your-module)
@@ -160,7 +160,8 @@ namespace my_module {
 }
 }
 }
-}```
+}
+```
 
 You may add other things to your header file as you find the need, but keep in mind that it is a good idea to keep your headers as minimal as possible and avoid including other headers wherever possible to avoid polluting translation units.
 
