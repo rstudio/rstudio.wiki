@@ -290,7 +290,7 @@ To call the function from your `R` code, simply use `result <- .Call("<method na
 In my example `aHelperFunc` has a return type of `void`, and there's no clear handling of the error that may get returned by the call to `myNewFunction`. Most likely, the proper handling of an error will be to simply return it to the client, and many of your helper functions will likely return `Error`.
 
 #### Adding an RPC
-Now that you know how to implement the guts of your feature, you probably need a way to get whatever it does back to the user. The most common way to do that is via an RPC. For now, we'll just consider how to add the RPC to the server and we'll look at how to call the RPC from the client in the [On the Frontend](#on_the_frontend) section.
+Now that you know how to implement the guts of your feature, you probably need a way to get whatever it does back to the user. The most common way to do that is via an RPC. For now, we'll just consider how to add the RPC to the server and we'll look at how to call the RPC from the client in the [On the Frontend](#on-the-frontend) section.
 
 When writing your RPC try to consider the flow of execution: the user initiates an action, the client needs the server to do all or some of the work for the action, the client sends an RPC request to the server, your module's RPC implementation is invoked, the response is returned to the client.
 
