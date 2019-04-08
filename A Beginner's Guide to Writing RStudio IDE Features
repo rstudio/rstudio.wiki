@@ -518,7 +518,7 @@ Alternatively, if you have access to an IDE that supports debugging web-based fr
 Once you're satisfied that your feature is complete and working correctly you're almost ready to submit a PR for your branch. Before you do, it's a good idea to review your code, clean it up, and craft a PR comment that will help any reviewers understand the intent of your feature.
 
 ### Cleaning Up Your Code
-There are a couple of things you can do to clean up your code that will help make your PR process smoother. A quick review of your code can help you find and remove leftover debugging code, spelling mistakes, and any cruft. Try not to leave commented out code - if the code isn't necessary for the feature it's better to remove it completely.
+There are a couple of things you can do to clean up your code that will help make your PR process smoother. A quick review of your code can help you find and remove leftover debugging code, spelling mistakes, and any cruft. Try not to leave commented out code - if the code isn't necessary for the feature it's better to remove it completely. If possible, try to match the style of your code to the style of the existing code.
 
 Additionally, comments aren't required by our coding standard but they can be useful to help reviewers understand what's going on in the code. Comments can also be extremely useful for maintaining the code later on when it hasn't been touched in a while, and everyone's forgotten what it's supposed to do. It's recommended to add explanatory comments to any part of your code that is counterintuitive or moderately complex.
 
