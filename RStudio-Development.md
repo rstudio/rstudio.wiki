@@ -24,7 +24,7 @@ RStudio includes a Vagrant configuration, which can automatically create a virtu
 vagrant up
 ```
 
-from within the `rstudio` directory to create the virtual. See [[Development with Vagrant]] for more information.
+from within the `rstudio` directory to create the virtual machine. See [[Development with Vagrant]] for more information.
 
 ## Prerequisites
 
