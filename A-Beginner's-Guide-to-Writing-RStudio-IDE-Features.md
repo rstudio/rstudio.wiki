@@ -41,7 +41,7 @@
 Learning a new codebase can be a daunting task, and trying to add a feature to a codebase that you're still trying to learn can be more daunting still. The purpose of this article is to help you understand the RStudio IDE codebase a little better and kick start your feature development.
 
 ## Understanding the Architecture
-At this point, you may be familiar with the fact that the RStudio IDE has two deployment models: Desktop and Server. Destkop is basically a simplified version of Server, so we'll start by understanding how Server works, and then come back and look at how that is modified for Desktop.
+At this point, you may be familiar with the fact that the RStudio IDE has two deployment models: Desktop and Server. Desktop is basically a simplified version of Server, so we'll start by understanding how Server works, and then come back and look at how that is modified for Desktop.
 
 ### Server
 RStudio Server has a multi-process architecture. It's composed of a single "Server" process and one or more "R Session" processes. The server process is responsible for acting as an HTTP server. The web browser sends HTTP requests and the server responds as any web server would - by supplying the requested resource (if available).
@@ -55,7 +55,7 @@ The R session processes, or R sessions, are responsible for executing any R code
 ### Desktop
 As you can see from the diagram below, the RStudio Desktop architecture, while still multi-process, is significantly simpler. The main differences between RStudio Server and RStudio Desktop are the apparent lack of a web browser and the existence of only one R session.
 
-The R session in RStudio Desktop has the same responsibilities as each R session in RStudio Server. Since there can only be one user, there is no need for more R sessions. The "Desktop" process, on the other hand, does have the same responsibilities as the "Server" process, but it also is responsible for acting as the web browser and displaying a GUI. This is achieved using QtWebEngine. [See here for more details](https://doc.qt.io/qt-5.11/qtwebengine-overview.html).
+The R session in RStudio Desktop has the same responsibilities as each R session in RStudio Server. Since there can only be one user, there is no need for more R sessions. The "Desktop" process, on the other hand, does have the same responsibilities as the "Server" process, but it also is responsible for acting as the web browser and displaying a GUI. This is achieved using QtWebEngine. [See here for more details](https://doc.qt.io/qt-5.12/qtwebengine-overview.html).
 
 ![RStudio Desktop Architecture](images/RStudioDesktopArch.png "RStudio Desktop Arch")
 
@@ -82,7 +82,7 @@ Generally when writing a feature for the RStudio IDE, your work will need to spa
 Because your feature probably spans the full stack of the RStudio IDE, you'll probably need a way for the frontend and the backend to talk to each other. Fortunately, so did we. This section covers how to communicate between the frontend and the backend. The later sections, ["On the Frontend"](#on-the-frontend) and ["On the Backend"](#on-the-backend), will discuss in more detail how to make these changes in the relevant locations.
 
 #### From the Frontend to the Backend
-There are two main ways to make a request of the server from the frontend: via a URI endpoint, or via an RPC. Most of the time, you'll probably want to use RPCs to manage your communication. URI endpoints are useful when you want the web browser to be able to treat the backend as a normal web server - e.g. asking for a resource such as css or an image.
+There are two main ways to make a request of the server from the frontend: via a URI endpoint, or via an RPC. Most of the time, you'll probably want to use RPCs to manage your communication. URI endpoints are useful when you want the web browser to be able to treat the backend as a normal web server - e.g. asking for a resource such as CSS or an image.
 
 To add an RPC or a URI endpoint, you'll need to add the relevant handling code on the server, as well as calling code on the client. For a URI endpoint, the calling code on the client may be as simple as adding a link element to the HTML document.
 
@@ -239,11 +239,20 @@ void aHelperFunc()
 {
    // Create an RFunction object and tell it to look for your function by name.
    r::exec::RFunction myNewFunction(".rs.myNewFunction");
+
    // Do this as many times as necessary to set all the parameters.
    myNewFunction.addParam(<param name>, <param value>);
 
-   // **Clarify** This is used to protect R calls.
+   // This is used to protect raw R objects (SEXPs) on the stack.
+   // When its destructor runs, all R objects protected by this object
+   // will then be unprotected and hence eligible for garbage collection.
+   //
+   // All of the RStudio APIs returning raw R objects will also require you
+   // to pass a Protect object, to ensure that all raw objects are protected
+   // from the garbage collector (as almost all R APIs can trigger a garbage
+   // collection)
    r::sexp::Protect protect;
+
    // This will hold the return value of your function. If you don't have a
    // return value, or you don't care about it, you can omit this as well as
    // "protect". A Protect object will still be used, but the parameter-less
@@ -285,7 +294,7 @@ You may find it necessary to call back into your C++ code from R. This can be do
 
 By convention, we prefix all `C++` functions that are intended to be called from `R` with `rs_`.
 
-To call the function from your `R` code, simply use `result <- .Call("<method name>", <param1>, <param2>, ..., PACKAGE="(embedding)")`. Setting `PACKAGE="(embedding)"` ensures that you will load the correct C++, and safely avoid any naming collisions.
+To call the function from your `R` code, simply use `result <- .Call("<method name>", <param1>, <param2>, ..., PACKAGE = "(embedding)")`. Setting `PACKAGE = "(embedding)"` ensures that you will load the correct C++, and safely avoid any naming collisions.
 
 `r/RSexp.hpp` provides many helpful functions for manipulating `SEXP` objects, including safely converting your parameters to `C++` objects and easily converting your return value from a `C++` object into a `SEXP`.
 
@@ -297,6 +306,7 @@ Now that you know how to implement the guts of your feature, you probably need a
 When writing your RPC try to consider the flow of execution: the user initiates an action, the client needs the server to do all or some of the work for the action, the client sends an RPC request to the server, your module's RPC implementation is invoked, the response is returned to the client.
 
 All RPCs have the following signature:
+
 ```C++
 Error myRpcFunction(const json::JsonRpcRequest& request,
                           json::JsonRpcResponse* pResponse)
@@ -545,4 +555,4 @@ In addition to this article and the other pages in this wiki, the following are 
 * [GWT javadocs](http://www.gwtproject.org/javadoc/latest/)
   * This is a link to the latest version of GWT. The version used in RStudio may change over time and may or may not be the latest. Check the current version in the `install-dependencies` scripts.
 * [Advanced R, by Hadley Wickham](http://adv-r.had.co.nz/)
-* [RStudio Debugging Techniques](#https://github.com/rstudio/support/wiki/RStudio-Debugging-Techniques)
+* [RStudio Debugging Techniques](https://github.com/rstudio/support/wiki/RStudio-Debugging-Techniques)
