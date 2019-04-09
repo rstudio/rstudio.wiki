@@ -98,7 +98,7 @@ When adding communication between the frontend and backend, try to avoid doing h
 Because the majority of the functionality of the server and desktop processes already exists and is fairly stable, it's most likely that the majority of any backend work required for your feature belongs in the R session process. Most of the interesting new features are tasks which will be done on a per user basis.
 
 #### Understanding the Code Structure
-Before delving into the internals of the codebase, it may be useful to have your project set up. If you haven't already, follow the instructions [found here](RStudio-Development.md) to get the code and set up your workspace.
+Before delving into the internals of the codebase, it may be useful to have your project set up. If you haven't already, follow the instructions [found here](https://github.com/rstudio/rstudio/wiki/RStudio-Development) to get the code and set up your workspace.
 
 Now that you have your project set up, you should see some folders that look something like this:
 
