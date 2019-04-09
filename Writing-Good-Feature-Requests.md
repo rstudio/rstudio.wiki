@@ -98,7 +98,9 @@ It's also not helpful to add comments such as "it's shameful that this request h
 
 ### Are you a developer?
 
-There's no better way to get your feature request implemented than to do so yourself. RStudio is primarily written by a core team, but we frequently take pull requests from the community; see our [CONTRIBUTING guide](https://github.com/rstudio/rstudio/blob/master/CONTRIBUTING.md) for details. This dev wiki should have all the info you need to get started building and testing RStudio yourself, and you'll find that we're happy to help if you get stuck.
+There's no better way to get your feature request implemented than to do so yourself. RStudio is primarily written by a core team, but we frequently take pull requests from the community; see our [CONTRIBUTING guide](https://github.com/rstudio/rstudio/blob/master/CONTRIBUTING.md) for details. 
+
+We also have an extensive [[Beginner's Guide to Writing RStudio IDE Features|A-Beginner's-Guide-to-Writing-RStudio-IDE-Features]] to get you started, and you'll find that we're happy to help if you get stuck.
 
 ### Need help?
 
