@@ -37,13 +37,13 @@ For Ubuntu 18:
     apt update
     apt install r-base
 
-### macOS
+### R for macOS
 
 - [Current version](http://cran.rstudio.com/bin/macosx/)
 - [Older versions](http://cran.rstudio.com/bin/macosx/old/)
 - [Development versions](http://http://r.research.att.com/)
 
-### Windows
+### R for Windows
 
 - [Current version](http://cran.rstudio.com/bin/windows/base/)
 - [Older versions](http://cran.rstudio.com/bin/windows/base/old/)
@@ -55,7 +55,7 @@ For Ubuntu 18:
 ### gcc version
 It is recommended that you build RStudio with GCC 4.8 or above. For Pro builds, this is required.
 
-Also, on Debian platforms you must manually select and install an OpenJDK, the Ubuntu/Debian script does not do it. For example, you could do `apt-get install openjdk-8-jdk`. 
+Also, on some platforms you must manually select and install an OpenJDK-8. Some of the dependency scripts mentioned below have been updated to install this for you, others have not. Please check the script to see if there is an openjdk reference in it. 
 
 ### Install Linux Dependencies
 
