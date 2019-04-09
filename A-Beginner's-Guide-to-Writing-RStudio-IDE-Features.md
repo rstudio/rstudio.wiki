@@ -108,13 +108,13 @@ Each folder corresponds to a component of RStudio. See the table below for descr
 
 | Component | Description |
 | :----: | ----------- |
-| _core_ | This component contains utility classes that are shared amongst multiple components of rstudio. |
+| _core_ | This component contains utility classes that are shared amongst multiple components of RStudio. |
 | _desktop_ | This component contains code specific to the RStudio Desktop deployment mode. This will be linked with _core_ and to create the `rdesktop` executable. |
 | _diagnostics_ | This component creates a diagnostic application which generates diagnostic reports. [See here for more details.](https://support.rstudio.com/hc/en-us/articles/200321257-Running-a-Diagnostics-Report) |
-| _ext_ | This component ontains external libraries. You may notice that this looks empty in your Qt Creator project because currently the only library it contains is header only. |
+| _ext_ | This component contains external libraries. You may notice that this looks empty in your Qt Creator project because currently the only library it contains is header only. |
 | _monitor_ | This component is responsible for collecting and recording metric information. |
 | *r* | This component is responsible for making calls into R code very easy. |
-| _server_ | This is code specific to the RStudio Server deployment mode. This will be linked with _core_ and *server_core* to make the `rserver` exectuable. |
+| _server_ | This is code specific to the RStudio Server deployment mode. This will be linked with _core_ and *server_core* to make the `rserver` executable. |
 | *server_core* | This component contains code which can be shared amongst server components. |
 | _session_ | This component contains code which will be executed in the R session. It links with _core_ and *r* to create the `rsession` executable. |
 
@@ -383,7 +383,7 @@ public interface MyModuleServerOperations
 }
 ```
 
-This example assumes that `my_rpc_function` takes no parameters and returns nothing. If your request returns a value, you can change the `Void` parameter in the `ServerRequestCallback` definition to an appropriate type. If your function takes paramters, you can add parameters to your function of an appropriate type after the `request` parameter. There are a lot of existing examples in the client code if you do need to do this.
+This example assumes that `my_rpc_function` takes no parameters and returns nothing. If your request returns a value, you can change the `Void` parameter in the `ServerRequestCallback` definition to an appropriate type. If your function takes parameters, you can add parameters to your function of an appropriate type after the `request` parameter. There are a lot of existing examples in the client code if you do need to do this.
 
 After you've created your interface, you need to have `RemoteServer` extend it; however, a direct extension may not be the right way. There are some `ServerOperations` interfaces which group other `ServerOperations` interfaces into logical groups. For example, if your feature is related to a specific part of the workbench, it would make more sense to have `WorkbenchServerOperations` extend from your interface. `RemoteServer` already indirectly extends from `WorkbenchServerOperations`, so after you've changed that you can go ahead and implement your interface's function on the `RemoteServer` class. Even if your feature is an isolated feature, it should still be grouped under the `Server` interface.
 
@@ -550,7 +550,7 @@ If you're not sure who you should include as a reviewer for your PR, you can tak
 ## Continued Learning
 In addition to this article and the other pages in this wiki, the following are some useful documentation that can help you as you continue to learn about the RStudio IDE codebase.
 
-* [Ace editor documenation](https://ace.c9.io/)
+* [Ace editor documentation](https://ace.c9.io/)
   * Ace provides the syntax highlighting functionality for RStudio.
 * [GWT javadocs](http://www.gwtproject.org/javadoc/latest/)
   * This is a link to the latest version of GWT. The version used in RStudio may change over time and may or may not be the latest. Check the current version in the `install-dependencies` scripts.
