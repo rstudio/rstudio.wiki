@@ -66,12 +66,14 @@ So far, everything that's been discussed, except the web browser, we refer to as
 
 If you examine the source code of RStudio, you'll find that there are no HTML files. There is also very little JavaScript code. This is because we use a framework called [GWT](http://www.gwtproject.org/overview.html) which we use to write Java code that gets transpiled into JavaScript. In turn, the HTML that the server returns is built by the JavaScript code.
 
- Note that there are small amounts of native JavaScript code embedded within the Java code, but generally we prefer to write anything of a reasonable magnitude in Java, due to the advantages that Java offers in terms of type safety, refactoring capabilities, widget libraries, and the ability to design scalable architectures.
+There are small amounts of native JavaScript code embedded within the Java code for circumstances in which we need to access raw objects and browser APIs. Generally, however, we prefer to write anything of a reasonable magnitude in Java, due to the advantages that Java offers in terms of type safety, refactoring capabilities, widget libraries, and the ability to design scalable architectures.
 
 The frontend is implemented roughly according to the [MVP architecture](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter), with an event loop that receives events from an input source and dispatches them to their handlers.
 
 ## Before You Begin
 Take a look at the other pages in this wiki. Many of them contain useful information that will help you get started. In particular, you should follow through the instructions in [[RStudio Development|RStudio-Development]] to get your development environment set up correctly.
+
+RStudio's code is licensed under the GNU Affero General Public License ("AGPL"). Before you begin, make sure you and your employer (if any) are aware of your responsibilities under the terms of this license, including the responsibility to release any derivative work under the same license. If you further intend to contribute your feature to RStudio for inclusion in a future release, please see our [CONTRIBUTING](https://github.com/rstudio/rstudio/blob/master/CONTRIBUTING.md) guide for details.
 
 ## Writing Your Feature
 Generally when writing a feature for the RStudio IDE, your work will need to span the frontend and the backend.
@@ -82,7 +84,7 @@ Because your feature probably spans the full stack of the RStudio IDE, you'll pr
 #### From the Frontend to the Backend
 There are two main ways to make a request of the server from the frontend: via a URI endpoint, or via an RPC. Most of the time, you'll probably want to use RPCs to manage your communication. URI endpoints are useful when you want the web browser to be able to treat the backend as a normal web server - e.g. asking for a resource such as css or an image.
 
-To add an RPC or a URI endpoint, you'll need to add the relevant handling code on the server, as well as calling code on the client. For a URI endpoint, the calling code on the client may be as simple as adding a link element to the html document.
+To add an RPC or a URI endpoint, you'll need to add the relevant handling code on the server, as well as calling code on the client. For a URI endpoint, the calling code on the client may be as simple as adding a link element to the HTML document.
 
 In reality, an RPC is just a special URI endpoint that the server handles differently, but there is a significant amount of scaffolding in place that makes RPCs easier to write.
 
@@ -134,7 +136,7 @@ To add a module to RStudio, you will need to create an initialization function f
 /*
  * SessionMyModule.hpp
  *
- * Copyright (C) 2018 by RStudio, Inc.
+ * Copyright (C) 2019 by RStudio, Inc.
  *
  * Unless you have received this program directly from RStudio pursuant
  * to the terms of a commercial license agreement with RStudio, then
@@ -163,9 +165,9 @@ namespace my_module {
 }
 ```
 
-You may add other things to your header file as you find the need, but keep in mind that it is a good idea to keep your headers as minimal as possible and avoid including other headers wherever possible to avoid polluting translation units.
+You may add other things to your header file as you find the need, but keep in mind that it is a good idea to keep your headers as minimal as possible and avoid including other headers wherever possible to avoid polluting translation units. You can find more guidance in the [[Coding Standards|Coding-Standards]] document.
 
-Later you'll want to add things to your `initialize` function, but for now it should be enough to just return `Success()` (inlcude from `"core/Error.hpp"`)
+Later you'll want to add things to your `initialize` function, but for now it should be enough to just return `Success()` (include from `"core/Error.hpp"`)
 
 #### Using R in Your Module
 Depending on what your feature should do, you may find it useful to write some of your routines in R. Before you start combining R and C++, you may find it useful to read through [this section of Hadley Wickham's Advanced R book](http://adv-r.had.co.nz/C-interface.html).
@@ -180,9 +182,9 @@ To help keep the global environment clean, it is best to add your R functions to
 })
 ```
 
-When calling R code from your C++ module, it is important to call it "safely" (i.e. no excpetions will be thrown to the top of the stack), because any errors that occur in R could cause the entire R Session process to stop. This is why you will find that RPC methods and other functions used in the R Session follow the much more C-like pattern of returning an Error class rather than throwing an exception.
+When calling R code from your C++ module, it is important to call it "safely" (i.e. no exceptions will be thrown to the top of the stack), because any errors that occur in R could cause the entire R Session process to stop. This is why you will find that RPC methods and other functions used in the R Session follow the much more C-like pattern of returning an `Error` class rather than throwing an exception.
 
-Helpfully, the RStudio IDE already has some utilities built in to help you with that. You can find most of the helpful functionality in the component called `r` ([See here for more details about components](#understanding_the_code_structure)). It's probably a good idea to take a look at some of the functions available in `r/RExec.hpp` and `r/RSexp.hpp` before you get started. If you find any of the function definitions confusing, it's always a good idea to use Qt Creators `Find Usages` feature, in the right click menu, to look for examples of how the function is used.
+Helpfully, the RStudio IDE already has some utilities built in to help you with that. You can find most of the helpful functionality in the component called `r` ([See here for more details about components](#understanding_the_code_structure)). It's probably a good idea to take a look at some of the functions available in `r/RExec.hpp` and `r/RSexp.hpp` before you get started. If you find any of the function definitions confusing, it's always a good idea to use Qt Creator's `Find Usages` feature, in the right click menu, to look for examples of how the function is used.
 
 Additionally, you will have to register your R file as a source file for your module inside your `initialize` function.
 
@@ -192,7 +194,7 @@ Below is an example of calling `myNewFunction` from inside a helper function in 
 /*
  * SessionMyModule.cpp
  *
- * Copyright (C) 2018 by RStudio, Inc.
+ * Copyright (C) 2019 by RStudio, Inc.
  *
  * Unless you have received this program directly from RStudio pursuant
  * to the terms of a commercial license agreement with RStudio, then
@@ -279,7 +281,7 @@ Error initialize()
 ```
 
 #### Using C/C++ in Your R Code
-You may find it necessary to call back into your C++ code from R. This can be done by creating a helper function that returns a `SEXP` and takes `SEXP`s as parameters. Then, you can register it to your module by adding `RS_REGISTER_CALL_METHOD(<method name>);` to your `initialize` function. This macro is included from `r/RRoutines.hpp`.
+You may find it necessary to call back into your C++ code from R. This can be done by creating a helper function that returns a `SEXP` (shorthand for a [pointer to an S-expression](http://adv-r.had.co.nz/C-interface.html)) and takes `SEXP`s as parameters. Then, you can register it to your module by adding `RS_REGISTER_CALL_METHOD(<method name>);` to your `initialize` function. This macro is included from `r/RRoutines.hpp`.
 
 By convention, we prefix all `C++` functions that are intended to be called from `R` with `rs_`.
 
@@ -348,7 +350,7 @@ Now suppose that you want to call the `my_rpc_function` that was defined in an e
 /*
  * MyModuleOperations.java
  *
- * Copyright (C) 2018 by RStudio, Inc.
+ * Copyright (C) 2019 by RStudio, Inc.
  *
  * Unless you have received this program directly from RStudio pursuant
  * to the terms of a commercial license agreement with RStudio, then
@@ -406,7 +408,7 @@ Then you just need to call `myRpcFunction` from the class that is called by the 
 /*
  * MyModule.java
  *
- * Copyright (C) 2018 by RStudio, Inc.
+ * Copyright (C) 2019 by RStudio, Inc.
  *
  * Unless you have received this program directly from RStudio pursuant
  * to the terms of a commercial license agreement with RStudio, then
