@@ -94,6 +94,17 @@ Occasionally, you may find the need to notify the frontend of a change in the ba
 #### Caveats
 When adding communication between the frontend and backend, try to avoid doing heavy operations during startup. If possible, reduce the scope of the operation occurring at startup to the bare minimum and postpone the heavy operation until absolutely necessary.
 
+#### Desktop-Specific Communication Channels
+In RStudio Desktop, the rstudio executable (rstudio.exe on Windows) and the transpiled GWT code hosted in QtWebEngine can directly communicate with each other.
+
+##### GWT to RStudio.exe
+`DesktopFrame.java` declares methods, such as `setWindowsTitle()`, callable from GWT code but implemented in the Qt C++ code of rstudio.exe. These methods are asynchronous and cannot directly return values. A callback pattern can be used if a return value is needed, such as in `getDisplayDpi()`.
+
+`DesktopGwtCallback.cpp` contains the C++ implementation of these methods for Linux and Windows. On Mac, some methods are implemented in `DesktopGwtCallbackMac.mm` in order to leverage Objective-C/Cocoa APIs.  The underlying technique is based on [QWebChannel](https://doc.qt.io/qt-5/qwebchannel.html) in Qt5.
+
+##### RStudio.exe to GWT
+The Qt C++ code can invoke functions implemented in `DesktopHooks.java`, using QtWebEngine's [runJavaScript](https://doc.qt.io/qt-5/qwebenginepage.html#runJavaScript) method. These methods show up under `window.desktopHooks`, and are always asynchromous; see existing usage for examples of how to get the return value. For example, search for `isCommandEnabled` in `DesktopGwtWindows.cpp`.
+
 ### On the Backend
 Because the majority of the functionality of the server and desktop processes already exists and is fairly stable, it's most likely that the majority of any backend work required for your feature belongs in the R session process. Most of the interesting new features are tasks which will be done on a per user basis.
 
