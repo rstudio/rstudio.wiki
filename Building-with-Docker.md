@@ -24,8 +24,16 @@ would produce an RStudio Server .deb installer from the Ubuntu Xenial container,
 
 This script has no prerequisites and takes care of all the Docker minutiae for you; it will build an image from the appropriate `Dockerfile`, configure RStudio, and compile it inside a container. 
 
+## Debug builds
+
+By default, `docker-compile` will produce a release build. If you want to produce a debug build, set the `CMAKE_BUILD_TYPE` environment variable to `Debug` prior to building. For example:
+
+    CMAKE_BUILD_TYPE=Debug ./docker-compile fedora28-x86_64 desktop 1.2.345
+
 ## Windows Specifics (Work in Progress, not in master yet)
+
 To build the Windows installer via Docker, you need:
+
 - Windows-10 Pro 64-bit or better
 - Hyper-V enabled
 - Docker for Windows, with Windows containers
