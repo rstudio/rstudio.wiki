@@ -15,8 +15,8 @@
 ### Construction
 
 - Declare all single-argument constructors explicit unless you need implicit conversion
-- Initialize members using member-initialization lists (listing members in the same order they are defined in the class
-- Use an Init method if construction can fail (consequence of no exceptions).
+- Initialize members using member-initialization lists (listing members in the same order they are defined in the class)
+- Use an Init method if construction can fail (consequence of no exceptions)
 
 ### Destruction
 
