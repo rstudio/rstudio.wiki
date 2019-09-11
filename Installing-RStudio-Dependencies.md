@@ -98,7 +98,7 @@ You should install the latest version of CMake from here:
 
 - [CMake Download](http://www.cmake.org/cmake/resources/software.html)
 
-Finally, you can install the remaining dependencies (including the Boost C++ libraries and Qt 5.10.1) using the script at:
+Finally, you can install the remaining dependencies (including the Boost C++ libraries and Qt) using the script at:
 
 ```text
 rstudio
@@ -202,7 +202,7 @@ installation). For Qt, you should ensure that the following
 additional directories are available on the path:
 
 ```text
-C:\Qt\Qt5.11.1\Tools\QtCreator\bin
+C:\Qt\Qt<version>\Tools\QtCreator\bin
 ```
 
 Finally, you should also ensure that your R installation's bin directory is on the system path. For example:
@@ -211,7 +211,7 @@ Finally, you should also ensure that your R installation's bin directory is on t
 C:\Program Files\R\R-3.0.1\bin\i386
 ```
 
-### Building from QT Creator
+### Building from Qt Creator
 
 - Open Qt Creator, `Projects` then  `Manage Kits`.
 - Make sure the `MSVC 2017` kit is the default.
