@@ -53,6 +53,7 @@ For Ubuntu 18:
 ## Additional Dependencies (Linux)
 
 ### gcc version
+
 It is recommended that you build RStudio with GCC 4.8 or above. For Pro builds, this is required.
 
 Also, on some platforms you must manually select and install an OpenJDK-8. Some of the dependency scripts mentioned below have been updated to install this for you, others have not. Please check the script to see if there is an openjdk reference in it. 
@@ -160,11 +161,6 @@ RStudio uses `Microsoft Build Tools 2017` for compilation on Windows. These can 
 You should install the latest version of CMake from here: [CMake Download](http://www.cmake.org/cmake/resources/software.html)
 
 **NOTE**: You should choose the "Add to system path" option during the installation.
-**NOTE**: On Windows, the build servers use [CMake 2.8.12.2](http://www.cmake.org/files/v2.8/cmake-2.8.12.2-win32-x86.exe); if you encounter problems when using the latest version of CMake when attempting to build RStudio, you should fall back to this version.
-**NOTE**: This version is NOT compatible with the latest version of Qt/Qt Creator. Last tested dev versions as of the edit of the wiki are:
-- Qt Creator 4.7.0
-- Qt 5.11.1
-- CMake 3.12.1
 
 ### Java Tools
 
@@ -174,7 +170,7 @@ In order to build the RStudio client GWT code, you need a JDK as well as the Ant
 
 Next, you can install Ant from one of the following URLs:
 
-- https://ant.apache.org/bindownload.cgi
+- <https://ant.apache.org/bindownload.cgi>
 - <http://code.google.com/p/winant>
 
 ### Installer Tools
