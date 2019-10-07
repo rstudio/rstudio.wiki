@@ -111,7 +111,8 @@
 
 - Use spaces, not tabs, for indentation
 - 3 space indent
-- Beginning brace goes on newline for types, functions, and blocks
+- Beginning brace goes on newline for types, functions, lambdas, and blocks
+   - Exception: simple lambdas are allowed to be on one line
 
 ### Line width
 
@@ -159,7 +160,13 @@ Although it's unintuitive, a regular expression like `---\s*$` can lead to exces
 Once the `\s*` section hits `b`, the regular expression will attempt to backtrack and, in effect, keep looking for the end of the line (even though it's obvious that we can't find the end of the line by backtracking!). This leads to quadratic behavior in the regular expression engine, effectively backtracking 0.5 * n2 times, where n is the length of the greedy match. In situations like this, we likely want to use a possessive / non-backtracking class, e.g. `---\s*+$`.
 
 Tools like [Regex101](https://regex101.com) can be useful when diagnosing the performance of a particular regular expression.
- 
+
+## JavaScript / TypeScript
+
+Same as C++, except:
+
+- no line break before opening braces (types, functions, lambdas, etc)
+
 ## Philosophy
 
 We prefer using functions and closures (`boost::function()` and `boost::bind()`) to classes.
