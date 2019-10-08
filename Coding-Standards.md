@@ -171,11 +171,11 @@ Same as C++, except:
 
 We prefer using functions and closures (`boost::function()` and `boost::bind()`) to classes.
  
-We use a rich error object (Error) rather than exceptions. This is to force reflection about what to do with each error (end the world, log silently, take another code path, warn the user, etc.). This sometimes results in extra code but it makes the overall system much easier to understand (no parallel code path which you can't see when reading the code for a function). More rationale is found in the [Google C++ Style Guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml?showone=Exceptions#Exceptions).
+We use a rich error object (Error) rather than exceptions. This is to force reflection about what to do with each error (end the world, log silently, take another code path, warn the user, etc.). This sometimes results in extra code but it makes the overall system much easier to understand (no parallel code path which you can't see when reading the code for a function). More rationale is found in the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html#Exceptions).
  
 Pointers are always managed using `boost::shared_ptr` or `boost::scoped_ptr`. The only exception to this is occasionally we'll use a naked pointer for static data to work around problems with C++ order of static construction/destruction.
  
 When passing arguments by reference to functions, we always put them at the end of the signature and use a "naked" pointer (e.g. `std::string*`). This might seem counter to #3, but having established that memory is never managed with explicit new and delete there's no semantic ambiguity to std::string* (i.e. no uncertainty about who deletes it). Whenever you see a naked pointer in our code it is always owned by someone else so you never delete it.
  
-The major benefit to this is that it's very clear when reading code at the call site that a side effect of the function is to modify an input parameter. If we were were just passing by C++ reference then there's no way to "see" that there is a  side effect at the call site. This idea also came from the [Google Style Guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml?showone=Reference_Arguments#Reference_Arguments).
+The major benefit to this is that it's very clear when reading code at the call site that a side effect of the function is to modify an input parameter. If we were were just passing by C++ reference then there's no way to "see" that there is a  side effect at the call site. This idea also came from the [Google Style Guide](https://google.github.io/styleguide/cppguide.html#Reference_Arguments).
 
