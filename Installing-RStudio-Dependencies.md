@@ -50,6 +50,8 @@ For Ubuntu 18:
 - [Development version (patched)](http://cran.rstudio.com/bin/windows/base/rpatched.html)
 - [Development version (future)](http://cran.rstudio.com/bin/windows/base/rdevel.html)
 
+Make sure to install R to `C:\R`, not `C:\Program Files\R` as is the default, since RStudio's build process needs to write additional symbol information into R's installation directory, and will not have permission to write to Program Files.
+
 ## Additional Dependencies (Linux)
 
 ### gcc version
