@@ -9,7 +9,7 @@
 
 ### Naming
 
-A branch name should have one of two prefixes, `bugfix/` or `/feature`.
+A branch name should have one of two prefixes, `bugfix/` or `feature/`.
 
 * `bugfix/fix-the-thing` for changes that fix a bug.
 * `feature/add-the-thing` for all other changes.
@@ -18,7 +18,7 @@ A branch name should have one of two prefixes, `bugfix/` or `/feature`.
 
 Merge commits are fine, and we don't typically squash a branch before merging. 
 
-The exception is when we know we'll need to cherry-pick a change to another branch.
+The exception is when we know we'll need to cherry-pick a change to another branch. In that case, we typically squash before merging so that the change can be cherry-picked quickly and cleanly.
 
 ## Commits
 
@@ -26,7 +26,7 @@ The exception is when we know we'll need to cherry-pick a change to another bran
 
 Commit frequently, at least several times a day while you're doing active development work. Keeping commits small helps you get back to a working state more quickly if you misstep, and helps group work more atomically. It also makes it easier to isolate the change that caused a problem/introduced a behavior when using tools like `git bisect` and `git blame`.
 
-Every commit should move leave the repro in a state where it builds (and, ideally, boots and runs). If you need to form temporary commits (e.g. as a way of saving and pushing your work before it's done), do the following:
+Every commit should leave the repro in a state where it builds and, ideally, boots and runs. If you need to form temporary commits that violate this constraint (e.g. as a way of saving and pushing your work before it's done), do the following:
 
 1. End your commit subject with `(WIP)` (Work In Progress) to let anyone reading the commit know that it represents unfinished work and may not compile or run correctly.
 2. Consider squashing your commit with an interactive rebase (`rebase -i`) when you have everything working so that it's not possible to bisect onto the WIP commit.
