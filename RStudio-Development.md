@@ -60,7 +60,7 @@ rstudio
 
 The `gwt` directory includes project files for both Eclipse and IntelliJ. If you are using Eclipse then two additional steps are highly recommended:
 
-1. Install the [Google Web Toolkit Eclipse Plugin](https://developers.google.com/eclipse/docs/getting_started)
+1. Install the [Google Web Toolkit Eclipse Plugin](http://gwt-plugins.github.io/documentation/gwt-eclipse-plugin/Download.html)
 2. Go to **Preferences -> Google -> Web Toolkit** and add the appropriate version of GWT located at `rstudio/src/gwt/lib/gwt`.
 
 Once the plugin is installed, open the project:
