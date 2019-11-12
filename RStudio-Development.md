@@ -110,6 +110,8 @@ ant devmode
 
 You can then make incremental changes to Java code and they'll be recompiled automatically whenever you reload the browser. 
 
+Note that compilation errors are often inscrutable in devmode, since the incremental compiler is very noisy and doesn't tell you the root cause of an error. If you're having trouble with compilation errors in dev mode, try quitting devmode and running `ant clean && ant devmode` or `ant draft`. 
+
 When running in SuperDevMode and using the Chrome browser, it's possible to set debug breakpoints and step through the GWT Java code rather than the generated JavaScript using source mapping. SuperDevMode emits source maps by default, but you need to turn on source map debugging in Chrome to pick them up. Do this (it's one-time setup):
 
 1. Open the Chrome dev tools (F12)
