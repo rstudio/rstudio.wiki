@@ -117,6 +117,29 @@
 ### Line width
 
 Maximum line width of 100 characters.
+
+### Comment headers
+
+All C++ and Java source files should start with the following comment header (adapt comment style for other file types).
+
+```cpp
+/*
+ * NameOfFile.cpp
+ *
+ * Copyright (C) 2009-19 by RStudio, Inc.
+ *
+ * Unless you have received this program directly from RStudio pursuant
+ * to the terms of a commercial license agreement with RStudio, then
+ * this program is licensed to you under the terms of version 3 of the
+ * GNU Affero General Public License. This program is distributed WITHOUT
+ * ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING THOSE OF NON-INFRINGEMENT,
+ * MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. Please refer to the
+ * AGPL (http://www.gnu.org/licenses/agpl-3.0.txt) for more details.
+ *
+ */
+```
+
+The year range, `2009-19` in the example above, represents the date the file was created and the date it was last edited. When you make an nontrivial edit to a file, update the latter half of the copyright date, too. This gives us a way to quickly assess the vintage of a particular module.
  
 ## Java
 
