@@ -111,6 +111,7 @@
 
 - Use spaces, not tabs, for indentation
 - 3 space indent
+- Double (6 space) indent when continuing long lines
 - Beginning brace goes on newline for types, functions, lambdas, and blocks
    - Exception: simple lambdas are allowed to be on one line
 
@@ -189,6 +190,21 @@ Tools like [Regex101](https://regex101.com) can be useful when diagnosing the pe
 Same as C++, except:
 
 - no line break before opening braces (types, functions, lambdas, etc)
+
+
+## Logging
+
+When logging messages, use the following levels:
+
+* `DEBUG` level for diagnostics and information.
+* `WARNING` level when recovering from an unexpected state and continuing execution.
+* `ERROR` level when an unexpected state is unrecoverable and will result in an operation failing to complete.
+
+## TODOs
+
+Use `TODO` comments as a tool to track work that needs to be done prior to merging a development branch. 
+
+We generally avoid leaving `TODO` comments on building/shipping branches so that it's possible to use a TODO search effectively on development branches.
 
 ## Philosophy
 
