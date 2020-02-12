@@ -4,7 +4,7 @@ This page is intended to help you configure your own machine for RStudio develop
 
 ## Windows Bootstrapper
 
-On a **clean** Windows-10 system, you can bootstrap RStudio development by following the instructions [here](https://github.com/rstudio/rstudio/blob/master/dependencies/windows/README.md). Otherwise, configure manually per the following instructions.
+On a **clean** Windows-10 64-bit system, you can bootstrap RStudio development by following the instructions [here](https://github.com/rstudio/rstudio/blob/master/dependencies/windows/README.md). Otherwise, configure manually per the following instructions.
 
 ## Installing R
 
@@ -62,7 +62,7 @@ Also, on some platforms you must manually select and install an OpenJDK-8. Some 
 
 ### Install Linux Dependencies
 
-On Linux all dependencies can be installed installed using the scripts in:
+On Linux all dependencies for RStudio Server can be installed installed using the scripts in:
 
 ```text
 rstudio/
@@ -75,6 +75,8 @@ There is a separate script for systems with debian, yum, or zypper based package
 ```text
 ./install-dependencies-debian
 ```
+
+To build RStudio Desktop, the Qt 5.12.6 SDK must be installed from https://qt.io.
 
 ## Additional Dependencies (macOS)
 
@@ -144,9 +146,9 @@ You will also want to be sure that the R executable is in your system or user `%
 
 ### Qt SDK
 
-Currently, we build against Qt 5.12.1 -- you can download this from the Qt website at:
+Currently, we build against Qt 5.12.6 -- you can download this from the Qt website at:
 
-- <https://blog.qt.io/blog/2019/02/01/qt-5-12-1-released/>
+- <https://qt.io/>
 
 You should download and install this to the default location on your system (`C:/Qt`). The following components **must** be included to build RStudio on Windows:
 
@@ -237,7 +239,5 @@ Windows SDK for Desktop C++ amd64 Apps
 ```
 
 ### Miscellaneous
-
-- On launching `rstudio.exe`, you may be met with a blank screen. If this happens, first launch `rstudio.exe` by CTRL-clicking on it, and then select a 32-bit flavor of R. After this, the invocation `desktop\rstudio.exe` should successfully launch RStudio.
 
 - RStudio uses git during the build + install phases with `cmake`. On Windows, you can use the the Git installer provided [here](https://git-scm.com/download/win) -- after installing to the default location, you can put `C:\Program Files\Git\cmd` on the `PATH` (_not_ `C:\Program Files\Git\bin`)
