@@ -1,40 +1,96 @@
-<!-- -*- mode: gfm -*- -->
-
 ## Overview
 
-Goals/what it's for
+RStudio v1.4 includes an experimental visual markdown editing mode. Users of R Markdown that write longer-form documents often use tools like [Typora](https://typora.io/) (or sometimes even Google Docs) for composition. Visual editing mode provides an alternative that is tightly integrated with RStudio and which natively reads and writes Pandoc markdown.
+
+You can switch back and forth between source and visual editing modes, using whichever mode works best for the different stages of work on an R Markdown document.
+
+This mode is currently only useful for composition (code chunks are not executable). We expect this to change in future versions of RStudio.
 
 ## Getting Started
 
-Enabling
+Visual markdown editing is only available within daily builds of RStudio v1.4. You can download and install a daily build here:
 
-Toggling between modes
+<https://dailies.rstudio.com/>
 
-## Markdown Conversion
+Visual markdown editing is not available by default. To enable it, use the **R Markdown** tab of RStudio preferences:
+
+<img src="images/visual-editing-pref.png" width="80%" />
+
+Once you\'ve enabled visual editing, you can switch between source and visual mode using the button at the top-right of the document toolbar:
+
+<img src="images/visual-editing-toggle.png" width="80%" />
+
+Once you\'ve done this, the editor will switch to visual mode and an editing toolbar with various formatting commands will appear:
+
+<img src="images/visual-editing-toolbar.png" width="80%" />
 
 ## Editing Shortcuts
 
-Note that you can use backspace to escape from shortcut.
+While visual editing mode includes conventional word-processor style gestures for headings, formatting, etc., you can also use markdown syntax directly. When the editor sees markdown shortcuts it automatically applies the associated formatting. Note that if you didn\'t intend this, you can use backspace to revert the applied formatting.
 
-| Formatting      | Markdown Shortcut |
-| --------------- | ----------------- |
-| Bold            | \*\*bold\*\*      |
-| Italic          | \*italic\*        |
-| Code            | \`code\`          |
-| Strikeout       | \~\~strike\~\~    |
-| Subscript       | \~sub\~           |
-| Superscript     | ^super^           |
-| Heading         | \#\#              |
-| Blockquote      | \>                |
-| Code Block      | \`\`\`            |
-| Link            | \<link\>          |
-| Horizontal Rule | \*\*\*            |
-| Footnote        | ^\[               |
-| Bullet List     | \-                |
-| Ordered List    | 1\.               |
-| List Check      | \[x\]             |
-| Definition Term | :                 |
+In addition to markdown shortcuts, there are also keyboard shortcuts available for several commands. Here are the markdown and keyboard shortcuts currently supported (note that you should substitute Cmd for Ctrl on Mac systems):
 
-## Line Wrapping
+| Formatting      | Markdown Shortcut                       | Keyboard Shortcut |
+|-----------------|-----------------------------------------|-------------------|
+| Bold            | \*\*bold\*\*                            | Ctrl+B            |
+| Italic          | \*italic\*                              | Ctrl+I            |
+| Code            | \`code\`                                | Ctrl+D            |
+| Strikeout       | \~\~strike\~\~                          |                   |
+| Subscript       | \~sub\~                                 |                   |
+| Superscript     | \^super\^                               |                   |
+| Heading         | \#\#                                    |                   |
+| Blockquote      | \>                                      | Ctrl+\>           |
+| Code Block      | \`\`\`                                  |                   |
+| Link            | <link> | Ctrl+Shift+V      |
+| Horizontal Rule | \*\*\*                                  | Ctrl+\_           |
+| Footnote        | \^\[                                    | Ctrl+\^           |
+| Bullet List     | \-                                      |                   |
+| Ordered List    | 1.                                      |                   |
+| List Check      | \[x\]                                   |                   |
+| Definition Term | :                                       |                   |
+| Image           |                                         | Ctrl+Shift+I      |
+| R Code Chunk    |                                         | Ctrl+Shift+U      |
 
-## Find/Outline
+## Markdown Conversion
+
+Visual editing mode generates markdown using Pandoc. This means that in some cases your markdown will be *rewritten* to conform to standard Pandoc idioms. For example, Pandoc writes 3 spaces after list bullets, and automatically escapes characters that might be used for markdown syntax. This markdown might look a bit different than your own, and could (especially the first time you use visual editing mode) generate a significant number of these sorts of changes.
+
+While this might be bothersome at first, if you decide that visual editing mode is useful for your workflow it\'s probably best to just adapt to writing your own markdown the same way that Pandoc does. If any of Pandoc's idioms are particularly troublesome, [let us know](https://github.com/rstudio/rstudio/issues/new) and we'll see if we can add an option to override the default behavior.
+
+### Markdown Variants
+
+Visual editing mode supports authoring all of the markdown variants supported by Pandoc. By default, features associated with standard Pandoc markdown are enabled. You can change this behavior by including an Emacs-style magic comment in your markdown document. For example, to specify that you\'d like to create GitHub Flavored Markdown (Pandoc\'s \"gfm\" variant), add this comment:
+
+    <!-- -*- mode: gfm -*- --> 
+
+You can also specify that particular extensions be enabled or disabled. For example, to specify GitHub Flavored Markdown with additional support for TeX math and raw Tex, you would use this comment:
+
+    <!-- -*- mode: gfm; extensions: +tex_math_dollars+raw_tex -*- --> 
+
+Alternatively, to specify standard Pandoc markdown *without* TeX math and raw TeX, you would use this comment:
+
+    <!-- -*- mode: markdown; extensions: -tex_math_dollars-raw_tex -*- --> 
+
+You can read more about Pandoc variants and extensions in the [Pandoc Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown) documentation.
+
+### Line Wrapping
+
+By default, the visual editor writes Markdown with no line wrapping (paragraphs all occupy a single line). This matches the behavior of markdown source editing mode within RStudio.
+
+If however you prefer to have paragraphs wrapped at a particular column (e.g. 72 or 80). you can set an option to this effect within the **R Markdown** preferences pane where visual mode is enabled. You can also set this behavior on a per-document basis by including a `fill-column` variable within an Emacs-style magic comment. For example:
+
+    <!-- -*- mode: markdown; fill-column: 72 -*- --> 
+
+## Other Features
+
+### Document Outline
+
+The document outline enables you to more easily navigate between the sections of larger documents. An outline item is included for each heading within the document. You can make the outline visible using the outline button next to the visual mode button:
+
+<img src="images/visual-editing-outline.png" width="80%" />
+
+### Find/Replace
+
+You can find and replace text within visual mode using the Find button located at the far right of the visual editing toolbar:
+
+<img src="images/visual-editing-find.png" width="80%" />
