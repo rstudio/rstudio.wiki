@@ -1,3 +1,5 @@
+<!-- -*- mode: gfm -*- -->
+
 ## Overview
 
 RStudio v1.4 includes an experimental visual markdown editing mode. Users of R Markdown that write longer-form documents often use tools like [Typora](https://typora.io/) (or sometimes even Google Docs) for composition. Visual editing mode provides an alternative that is tightly integrated with RStudio and which natively reads and writes Pandoc markdown.
@@ -28,7 +30,7 @@ Once you\'ve done this, the editor will switch to visual mode and an editing too
 
 ## Editing Shortcuts
 
-While visual editing mode includes conventional word-processor style gestures for headings, formatting, etc., you can also use markdown syntax directly. When the editor sees markdown[^1] shortcuts it automatically applies the associated formatting. Note that if you didn\'t intend this, you can use backspace to revert the applied formatting.
+While visual editing mode includes conventional word-processor style gestures for headings, formatting, etc., you can also use markdown syntax directly. When the editor sees markdown shortcuts it automatically applies the associated formatting. Note that if you didn\'t intend this, you can use backspace to revert the applied formatting.
 
 In addition to markdown shortcuts, there are also keyboard shortcuts available for several commands. Here are the markdown and keyboard shortcuts currently supported (note that you should substitute Cmd for Ctrl on Mac systems):
 
@@ -57,7 +59,7 @@ In addition to markdown shortcuts, there are also keyboard shortcuts available f
 
 Visual editing mode generates markdown using Pandoc. This means that in some cases your markdown will be *rewritten* to conform to standard Pandoc idioms. For example, Pandoc writes 3 spaces after list bullets, and automatically escapes characters that might be used for markdown syntax. This markdown might look a bit different than your own, and could (especially the first time you use visual editing mode) generate a significant number of these sorts of changes.
 
-While this might be bothersome at first, if you decide that visual editing mode is useful for your workflow it\'s probably best to just adapt to writing your own markdown the same way that Pandoc does. If any of Pandoc's idioms are particularly troublesome, [let us know](https://github.com/rstudio/rstudio/issues/new) and we'll see if we can add an option to override the default behavior.
+While this might be bothersome at first, if you decide that visual editing mode is useful for your workflow it\'s probably best to just adapt to writing your own markdown the same way that Pandoc does. If any of Pandoc\'s idioms are particularly troublesome, [let us know](https://github.com/rstudio/rstudio/issues/new) and we\'ll see if we can add an option to override the default behavior.
 
 ### Markdown Variants
 
@@ -96,5 +98,3 @@ The document outline enables you to more easily navigate between the sections of
 You can find and replace text within visual mode using the Find button located at the far right of the visual editing toolbar:
 
 <img src="images/visual-editing-find.png" width="80%" />
-
-[^1]: The editor supports all of pandoc markdown, including tables, footnotes, citations, and definition lists.
