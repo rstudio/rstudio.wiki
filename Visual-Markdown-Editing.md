@@ -2,6 +2,8 @@
 
 RStudio v1.4 includes an experimental visual markdown editing mode. Users of R Markdown that write longer-form documents often use tools like [Typora](https://typora.io/) (or sometimes even Google Docs) for composition. Visual editing mode provides an alternative that is tightly integrated with RStudio and which natively reads and writes Pandoc markdown.
 
+<img src="images/visual-editing.png" width="80%" />
+
 You can switch back and forth between source and visual editing modes, using whichever mode works best for the different stages of work on an R Markdown document.
 
 This mode is currently only useful for composition (code chunks are not executable). We expect this to change in future versions of RStudio.
@@ -26,7 +28,7 @@ Once you\'ve done this, the editor will switch to visual mode and an editing too
 
 ## Editing Shortcuts
 
-While visual editing mode includes conventional word-processor style gestures for headings, formatting, etc., you can also use markdown syntax directly. When the editor sees markdown shortcuts it automatically applies the associated formatting. Note that if you didn\'t intend this, you can use backspace to revert the applied formatting.
+While visual editing mode includes conventional word-processor style gestures for headings, formatting, etc., you can also use markdown syntax directly. When the editor sees markdown[^1] shortcuts it automatically applies the associated formatting. Note that if you didn\'t intend this, you can use backspace to revert the applied formatting.
 
 In addition to markdown shortcuts, there are also keyboard shortcuts available for several commands. Here are the markdown and keyboard shortcuts currently supported (note that you should substitute Cmd for Ctrl on Mac systems):
 
@@ -94,3 +96,5 @@ The document outline enables you to more easily navigate between the sections of
 You can find and replace text within visual mode using the Find button located at the far right of the visual editing toolbar:
 
 <img src="images/visual-editing-find.png" width="80%" />
+
+[^1]: The editor supports all of pandoc markdown, including tables, footnotes, citations, and definition lists.
