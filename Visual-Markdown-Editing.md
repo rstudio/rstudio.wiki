@@ -65,21 +65,15 @@ While this might be bothersome at first, if you decide that visual editing mode 
 
 Visual editing mode supports authoring all of the markdown variants supported by Pandoc. By default, features associated with standard Pandoc markdown are enabled. You can change this behavior by including an Emacs-style magic comment in your markdown document. For example, to specify that you'd like to create GitHub Flavored Markdown (Pandoc's "gfm" variant), add this comment:
 
-``` 
-<!-- -*- mode: gfm -*- --> 
-```
+    <!-- -*- mode: gfm -*- --> 
 
 You can also specify that particular extensions be enabled or disabled. For example, to specify GitHub Flavored Markdown with additional support for TeX math and raw Tex, you would use this comment:
 
-``` 
-<!-- -*- mode: gfm; extensions: +tex_math_dollars+raw_tex -*- --> 
-```
+    <!-- -*- mode: gfm; extensions: +tex_math_dollars+raw_tex -*- --> 
 
 Alternatively, to specify standard Pandoc markdown *without* TeX math and raw TeX, you would use this comment:
 
-``` 
-<!-- -*- mode: markdown; extensions: -tex_math_dollars-raw_tex -*- --> 
-```
+    <!-- -*- mode: markdown; extensions: -tex_math_dollars-raw_tex -*- --> 
 
 You can read more about Pandoc variants and extensions in the [Pandoc Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown) documentation.
 
@@ -89,9 +83,7 @@ By default, the visual editor writes Markdown with no line wrapping (paragraphs 
 
 If however you prefer to have paragraphs wrapped at a particular column (e.g. 72 or 80). you can set an option to this effect within the **R Markdown** preferences pane where visual mode is enabled. You can also set this behavior on a per-document basis by including a `fill-column` variable within an Emacs-style magic comment. For example:
 
-``` 
-<!-- -*- mode: markdown; fill-column: 72 -*- --> 
-```
+    <!-- -*- mode: markdown; fill-column: 72 -*- --> 
 
 ## Other Features
 
