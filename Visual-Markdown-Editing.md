@@ -6,6 +6,8 @@ RStudio v1.4 includes an experimental visual markdown editing mode. Users of R M
 
 <img src="images/visual-editing.png" width="80%" />
 
+The editor supports all constructs of Pandoc markdown, including tables, footnotes, citations, definition lists, divs & spans, TeX math, inline LaTeX/HTML, etc.
+
 You can switch back and forth between source and visual editing modes, using whichever mode works best for the different stages of work on an R Markdown document.
 
 This mode is currently only useful for composition (code chunks are not executable). We expect this to change in future versions of RStudio.
@@ -24,15 +26,17 @@ Once you've enabled visual editing, you can switch between source and visual mod
 
 <img src="images/visual-editing-toggle.png" width="80%" />
 
-Once you've done this, the editor will switch to visual mode and an editing toolbar with various formatting commands will appear:
+Once you've done this, the editor will switch to visual mode and an editing toolbar with various formatting commands will appear.
+
+## Editing Commands
+
+Visual editing mode includes conventional word-processor style gestures for headings, formatting, etc. on the editing toolbar:
 
 <img src="images/visual-editing-toolbar.png" width="80%" />
 
-## Editing Shortcuts
+In addition to using the editing toolbar, you can also use markdown syntax directly. When the editor sees markdown shortcuts it automatically applies the associated formatting. Note that if you didn't intend this, you can use backspace to revert the applied formatting.
 
-While visual editing mode includes conventional word-processor style gestures for headings, formatting, etc., you can also use markdown syntax directly. When the editor sees markdown shortcuts it automatically applies the associated formatting. Note that if you didn't intend this, you can use backspace to revert the applied formatting.
-
-In addition to markdown shortcuts, there are also keyboard shortcuts available for several commands. Here are the markdown and keyboard shortcuts currently supported (note that you should substitute Cmd for Ctrl on Mac systems):
+There are also keyboard shortcuts available for several commands. Here are the markdown and keyboard shortcuts currently supported (note that you should substitute Cmd for Ctrl on Mac systems):
 
 | Formatting      | Markdown Shortcut | Keyboard Shortcut |
 | --------------- | ----------------- | ----------------- |
@@ -54,6 +58,24 @@ In addition to markdown shortcuts, there are also keyboard shortcuts available f
 | Link            |                   | Ctrl+K            |
 | Image           |                   | Ctrl+Shift+I      |
 | R Code Chunk    |                   | Ctrl+Shift+U      |
+
+## Math and Citations
+
+TeX math and citations are authored using standard Pandoc markdown syntax (the editor will automatically recognize the syntax and create the appropriate constructs). For example, here's some inline and display math:
+
+\[Screenshot\]
+
+Here are some citations:
+
+\[Screenshot\]
+
+## Raw Markup
+
+You can also include raw TeX and/or raw HTML when authoring in visual mode. The raw markup will be automatically recognized and handled appropriately. For example:
+
+\[Screenshot\]
+
+You can also include blocks of raw content of any output format supported by Pandoc (e.g. rtf or openxml) using the **Raw Block** and **Raw Inline** commands on the **Insert** menu.
 
 ## Markdown Conversion
 
@@ -85,11 +107,11 @@ If however you prefer to have paragraphs wrapped at a particular column (e.g. 7
 
     <!-- -*- mode: markdown; fill-column: 72 -*- --> 
 
-## Other Features
+## Navigation
 
 ### Document Outline
 
-The document outline enables you to more easily navigate between the sections of larger documents. An outline item is included for each heading within the document. You can make the outline visible using the outline button next to the visual mode button:
+The document outline enables you to quickly navigate between sections of larger documents. An outline item is included for each heading within the document. You can make the outline visible using the outline button next to the visual mode button:
 
 <img src="images/visual-editing-outline.png" width="80%" />
 
