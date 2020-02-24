@@ -34,26 +34,26 @@ While visual editing mode includes conventional word-processor style gestures fo
 
 In addition to markdown shortcuts, there are also keyboard shortcuts available for several commands. Here are the markdown and keyboard shortcuts currently supported (note that you should substitute Cmd for Ctrl on Mac systems):
 
-| Formatting      | Markdown Shortcut                       | Keyboard Shortcut |
-| --------------- | --------------------------------------- | ----------------- |
-| Bold            | \*\*bold\*\*                            | Ctrl+B            |
-| Italic          | \*italic\*                              | Ctrl+I            |
-| Code            | \`code\`                                | Ctrl+D            |
-| Strikeout       | \~\~strike\~\~                          |                   |
-| Subscript       | \~sub\~                                 |                   |
-| Superscript     | ^super^                                 |                   |
-| Heading         | \#\#                                    |                   |
-| Blockquote      | \>                                      | Ctrl+\>           |
-| Code Block      | \`\`\`                                  |                   |
-| Link            | <link> | Ctrl+Shift+V      |
-| Horizontal Rule | \*\*\*                                  | Ctrl+\_           |
-| Footnote        | ^\[                                     | Ctrl+^            |
-| Bullet List     | \-                                      |                   |
-| Ordered List    | 1\.                                     |                   |
-| List Check      | \[x\]                                   |                   |
-| Definition Term | :                                       |                   |
-| Image           |                                         | Ctrl+Shift+I      |
-| R Code Chunk    |                                         | Ctrl+Shift+U      |
+| Formatting      | Markdown Shortcut | Keyboard Shortcut |
+| --------------- | ----------------- | ----------------- |
+| Bold            | \*\*bold\*\*      | Ctrl+B            |
+| Italic          | \*italic\*        | Ctrl+I            |
+| Code            | \`code\`          | Ctrl+D            |
+| Strikeout       | \~\~strike\~\~    |                   |
+| Subscript       | \~sub\~           |                   |
+| Superscript     | ^super^           |                   |
+| Heading         | \#\#              |                   |
+| Blockquote      | \>                | Ctrl+\>           |
+| Code Block      | \`\`\`            |                   |
+| Horizontal Rule | \*\*\*            | Ctrl+\_           |
+| Footnote        | ^\[               | Ctrl+^            |
+| Bullet List     | \-                |                   |
+| Ordered List    | 1\.               |                   |
+| List Check      | \[x\]             |                   |
+| Definition Term | :                 |                   |
+| Link            |                   | Ctrl+K            |
+| Image           |                   | Ctrl+Shift+I      |
+| R Code Chunk    |                   | Ctrl+Shift+U      |
 
 ## Markdown Conversion
 
