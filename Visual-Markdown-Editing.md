@@ -71,7 +71,7 @@ Here are some citations:
 
 You can also include raw TeX and/or raw HTML when authoring in visual mode. The raw markup will be automatically recognized and handled appropriately. For example:
 
-\[Screenshot\]
+<img src="images/visual-editing-raw.png" width="70%" />
 
 You can also include blocks of raw content of any output format supported by Pandoc (e.g. rtf or openxml) using the **Raw Block** and **Raw Inline** commands on the **Insert** menu.
 
