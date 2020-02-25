@@ -4,7 +4,7 @@
 
 RStudio v1.4 includes an experimental visual markdown editing mode. Users of R Markdown that write longer-form documents often use tools like [Typora](https://typora.io/) (or sometimes even Google Docs) for composition. Visual editing mode provides an alternative that is tightly integrated with RStudio and which natively reads and writes Pandoc markdown.
 
-<kbd><img src="images/visual-editing.png" width="90%" /></kbd>
+![](images/visual-editing.png)
 
 You can switch back and forth between source and visual editing modes, using whichever mode works best for the different stages of work on an R Markdown document.
 
