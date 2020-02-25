@@ -16,11 +16,11 @@ Visual markdown editing is currently only available in a development branch of R
 
 Visual markdown editing is not available by default. To enable it, use the **R Markdown** tab of RStudio preferences:
 
-<img src="images/visual-editing-pref.png" width="90%" />
+![](images/visual-editing-pref.png)
 
 Once you've enabled visual editing, you can switch between source and visual mode using the button at the top-right of the document toolbar:
 
-<img src="images/visual-editing-toggle.png" width="90%" />
+![](images/visual-editing-toggle.png)
 
 Once you've done this, the editor will switch to visual mode and an editing toolbar with various formatting commands will appear.
 
@@ -28,7 +28,7 @@ Once you've done this, the editor will switch to visual mode and an editing tool
 
 Visual editing mode includes conventional word-processor style gestures for headings, formatting, etc. on the editing toolbar:
 
-<img src="images/visual-editing-toolbar.png" width="90%" />
+![](images/visual-editing-toolbar.png)
 
 In addition to using the editing toolbar, you can also use markdown syntax directly. When the editor sees markdown shortcuts it automatically applies the associated formatting. Note that if you didn't intend this, you can use backspace to revert the applied formatting.
 
@@ -59,17 +59,17 @@ There are also keyboard shortcuts available for several commands. Here are the m
 
 TeX math and citations are authored using standard Pandoc markdown syntax (the editor will automatically recognize the syntax and create the appropriate constructs). For example, here's some inline and display math:
 
-<img src="images/visual-editing-math.png" width="90%" />
+![](images/visual-editing-math.png)
 
 Here are some citations:
 
-<img src="images/visual-editing-citations.png" width="90%" />
+![](images/visual-editing-citations.png)
 
 ## Raw Markup
 
 You can also include raw TeX and/or raw HTML when authoring in visual mode. The raw markup will be automatically recognized and handled appropriately. For example:
 
-<img src="images/visual-editing-raw.png" width="90%" />
+![](images/visual-editing-raw.png)
 
 You can also include blocks of raw content of any output format supported by Pandoc (e.g. rtf or openxml) using the **Raw Block** and **Raw Inline** commands on the **Insert** menu.
 
@@ -109,10 +109,10 @@ If however you prefer to have paragraphs wrapped at a particular column (e.g. 7
 
 The document outline enables you to quickly navigate between sections of larger documents. An outline item is included for each heading within the document. You can make the outline visible using the outline button next to the visual mode button:
 
-<img src="images/visual-editing-outline.png" width="90%" />
+![](images/visual-editing-outline.png)
 
 ### Find/Replace
 
 You can find and replace text within visual mode using the Find button located at the far right of the visual editing toolbar:
 
-<img src="images/visual-editing-find.png" width="90%" />
+![](images/visual-editing-find.png)
