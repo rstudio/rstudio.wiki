@@ -6,7 +6,7 @@ RStudio v1.4 includes an experimental visual markdown editing mode. Users of R M
 
 <img src="images/visual-editing.png" width="85%" />
 
-You can switch back and forth between source and visual editing modes, using whichever mode works best for the different stages of work on an R Markdown document.
+You can easily switch between source and visual editing modes, using whichever mode works best for the different stages of work on an R Markdown document.
 
 This mode is currently only useful for composition (code chunks are not executable). We expect this to change in future versions of RStudio.
 
@@ -22,7 +22,9 @@ Once you've enabled visual editing, you can switch between source and visual mod
 
 <img src="images/visual-editing-toggle.png" width="85%" />
 
-Once you've done this, the editor will switch to visual mode and an editing toolbar with various formatting commands will appear.
+Once you've done this, the editor will switch to visual mode and an editing toolbar with various formatting commands will appear. 
+
+Note that your cursor position is preserved when switching between modes, and that you can also use the **Ctrl+Shift+F8** keyboard shortcut to to make the switch.
 
 ## Editing Commands
 
