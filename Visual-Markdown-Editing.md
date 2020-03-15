@@ -22,9 +22,7 @@ Once you've enabled visual editing, you can switch between source and visual mod
 
 <img src="images/visual-editing-toggle.png" width="85%" />
 
-Once you've done this, the editor will switch to visual mode and an editing toolbar with various formatting commands will appear. 
-
-Note that your cursor position is preserved when switching between modes, and that you can also use the **Ctrl+Shift+F8** keyboard shortcut to to make the switch.
+Once you've done this, the editor will switch to visual mode and an editing toolbar with various formatting commands will appear. There is also a keyboard shortcut (**Ctrl+Shift+F8**) that can be used to switch modes.
 
 ## Editing Commands
 
