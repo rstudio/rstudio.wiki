@@ -6,7 +6,7 @@ RStudio v1.4 includes an experimental visual markdown editing mode. Users of R M
 
 <img src="images/visual-editing.png" width="85%" />
 
-You can easily switch between source and visual editing modes, using whichever mode works best for the different stages of work on an R Markdown document. You can also use the [[Document Outline]] to navigate between sections of the document.
+You can easily switch between source and visual editing modes, using whichever mode works best for the different stages of work on an R Markdown document. You can also use the [Document Outline] to navigate between sections of the document.
 
 This mode is currently only useful for composition (code chunks are not executable). We expect this to change in future versions of RStudio.
 
