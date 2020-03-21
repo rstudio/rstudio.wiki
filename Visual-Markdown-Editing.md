@@ -12,7 +12,7 @@ This mode is currently only useful for composition (code chunks are not executab
 
 ## Getting Started
 
-Visual markdown editing is currently only available in a development branch of RStudio v1.4. You can find the branch here: <https://github.com/rstudio/rstudio/tree/feature/panmirror>.
+Visual markdown editing is currently only available in the daily build of RStudio v1.4. You can download the most recent daily build here: <https://dailies.rstudio.com>.
 
 Visual markdown editing is not available by default. To enable it, use the **R Markdown** tab of RStudio preferences:
 
