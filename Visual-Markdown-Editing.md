@@ -32,6 +32,8 @@ Visual editing mode includes conventional word-processor style gestures for head
 
 In addition to using the editing toolbar, you can also use markdown syntax directly. When the editor sees markdown shortcuts it automatically applies the associated formatting. Note that if you didn't intend this, you can use backspace to revert the applied formatting.
 
+### Keyboard Shortcuts
+
 There are also keyboard shortcuts available for several commands. Here are the markdown and keyboard shortcuts currently supported (note that you should substitute Cmd for Ctrl on Mac systems):
 
 | Formatting      | Markdown Shortcut | Keyboard Shortcut |
@@ -54,6 +56,10 @@ There are also keyboard shortcuts available for several commands. Here are the m
 | Link            |                   | Ctrl+K            |
 | Image           |                   | Ctrl+Shift+I      |
 | R Code Chunk    |                   | Ctrl+Shift+U      |
+
+### Smart Typography
+
+Most markdown formats support smart typography, which causes straight quotes to be interpreted as curly quotes, --- as em-dashes, and ... as ellipses. Visual mode supports these same transformations (so when you type --- it becomes an em-dash). If you didn't intend for this transformation to occur just hit backspace and it will be undone.
 
 ## Math and Citations
 
