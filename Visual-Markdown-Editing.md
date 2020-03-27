@@ -59,7 +59,7 @@ There are also keyboard shortcuts available for several commands. Here are the m
 
 ### Smart Typography
 
-Most markdown formats support smart typography, which causes straight quotes to be interpreted as curly quotes, --- as em-dashes, and ... as ellipses. Visual mode supports these same transformations (so when you type --- it becomes an em-dash). If you didn't intend for this transformation to occur just hit backspace and it will be undone.
+Most markdown formats support smart typography, which causes straight quotes to be interpreted as curly quotes, -- as en-dashes, --- as em-dashes, and ... as ellipses. Visual mode supports these same transformations (so when you type --- it becomes an em-dash). If you didn't intend for this transformation to occur just hit backspace and it will be undone.
 
 ## Math and Citations
 
