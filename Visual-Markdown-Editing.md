@@ -45,7 +45,7 @@ There are also keyboard shortcuts available for several commands. Here are the m
 | Subscript       | \~sub\~           |                   |
 | Superscript     | ^super^           |                   |
 | Heading         | \#\#              |                   |
-| Blockquote      | \>                | Ctrl+\>           |
+| Blockquote      | \>                |                   |
 | Code Block      | \`\`\`            |                   |
 | Horizontal Rule | \*\*\*            | Ctrl+\_           |
 | Footnote        | ^[                | Ctrl+^            |
