@@ -99,6 +99,8 @@ Alternatively, to specify standard Pandoc markdown *without* TeX math and raw Te
 
     <!-- -*- mode: markdown; extensions: -tex_math_dollars-raw_tex -*- --> 
 
+Note that for R Markdown (Rmd) files this comment should be located after the YAML metadata at the top of the document. 
+
 You can read more about Pandoc variants and extensions in the [Pandoc Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown) documentation.
 
 ### Line Wrapping
