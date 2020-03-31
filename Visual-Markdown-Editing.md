@@ -99,7 +99,7 @@ Alternatively, to specify standard Pandoc markdown *without* TeX math and raw Te
 
     <!-- -*- mode: markdown; extensions: -tex_math_dollars-raw_tex -*- --> 
 
-Note that for R Markdown (Rmd) files this comment should be located after the YAML metadata at the top of the document. 
+Note that for R Markdown (Rmd) files this comment should be located after the YAML metadata at the top of the document.
 
 You can read more about Pandoc variants and extensions in the [Pandoc Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown) documentation.
 
@@ -124,3 +124,51 @@ The document outline enables you to quickly navigate between sections of larger 
 You can find and replace text within visual mode using the Find button located at the far right of the visual editing toolbar:
 
 <img src="images/visual-editing-find.png" width="85%"/>
+
+## Known Limitations
+
+There are a handful of Pandoc markdown extensions not currently supported by visual editing. These are infrequently used extensions so in all likelihood won't affect documents you edit, but are still worth noting.
+
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 29%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Extension</p></th>
+<th><p>Example</p></th>
+<th><p>Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>Example lists</p></td>
+<td><p>(@) First example<br />
+(@) Second example</p></td>
+<td><p>Example lists are read/written as ordinary numbered lists.</p></td>
+</tr>
+<tr class="even">
+<td><p>Auto-list numbers</p></td>
+<td><p>#. First item<br />
+#. Second item</p></td>
+<td><p>Auto-numbered lists read/written as ordinary numbered lists.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Reference links</p></td>
+<td><p>This is a link<br />
+link: https://example.com</p></td>
+<td><p>Reference links are converted to ordinary links (and the link declaration is dropped).</p></td>
+</tr>
+<tr class="even">
+<td><p>Pandoc title block</p></td>
+<td><p>% My Article<br />
+% Jane Doe<br />
+% June 15, 2006</p></td>
+<td><p>Pandoc title blocks are ignored (and dropped) when reading markdown. Note that this is a deprecated Pandoc feature (replaced by YAML metadata).</p></td>
+</tr>
+</tbody>
+</table>
+
+In addition, the various MultiMarkdown extensions to Pandoc are not supported (note that these extensions are disabled by default in Pandoc markdown). MultiMarkdown title blocks are ignored and dropped, and MultiMarkdown link attributes and header identifiers are read and converted to Pandoc markdown equivalents.
