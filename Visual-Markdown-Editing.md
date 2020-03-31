@@ -129,11 +129,11 @@ You can find and replace text within visual mode using the Find button located a
 
 There are a handful of Pandoc markdown extensions not currently supported by visual editing. These are infrequently used extensions so in all likelihood won't affect documents you edit, but are still worth noting.
 
-| Extension          | Example           | Behavior                                                                                                           |
-| ------------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Example lists      | (@) First example | Example lists are read/written as ordinary numbered lists.                                                         |
-| Auto-list numbers  | \#. First item    | Auto-numbered lists are read/written as ordinary numbered lists.                                                   |
-| Reference links    | This is a [link]  | Reference links are converted to ordinary links (and the link declaration is dropped).                             |
-| Pandoc title block | % My Title        | Pandoc title blocks are ignored (and dropped). Note that this is a deprecated feature (replaced by YAML metadata). |
+| Extension          | Example           | Behavior                                 |
+| ------------------ | ----------------- | ---------------------------------------- |
+| Example lists      | (@) First example | Read/written as ordinary numbered lists. |
+| Auto-list numbers  | \#. First item    | Read/written as ordinary numbered lists. |
+| Reference links    | This is a [link]  | Converted to ordinary links.             |
+| Pandoc title block | % My Title        | Ignored (and dropped from document).     |
 
 In addition, the various MultiMarkdown extensions to Pandoc are not supported (note that these extensions are disabled by default in Pandoc markdown). MultiMarkdown title blocks are ignored and dropped, and MultiMarkdown link attributes and header identifiers are read and converted to Pandoc markdown equivalents.
