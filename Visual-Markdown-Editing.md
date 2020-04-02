@@ -2,7 +2,7 @@
 
 ## Overview
 
-RStudio v1.4 includes an experimental visual markdown editing mode. Users of R Markdown that write longer-form documents often use tools like [Typora](https://typora.io/) (or sometimes even Google Docs) for composition. Visual editing mode provides an alternative that is tightly integrated with RStudio and which natively reads and writes Pandoc markdown.
+RStudio v1.4 includes an \\ experimental visual markdown editing mode. Users of R Markdown that write longer-form documents often use tools like [Typora](https://typora.io/) (or sometimes even Google Docs) for composition. Visual editing mode provides an alternative that is tightly integrated with RStudio and which natively reads and writes Pandoc markdown.
 
 <img src="images/visual-editing.png" width="85%"/>
 
@@ -73,11 +73,11 @@ Here are some citations:
 
 ## Raw Markup
 
-You can also include raw TeX and/or raw HTML when authoring in visual mode. The raw markup will be automatically recognized and handled appropriately. For example:
+You can also include raw TeX when authoring in visual mode. The raw markup will be automatically recognized and handled appropriately. For example:
 
 <img src="images/visual-editing-raw.png" width="85%"/>
 
-You can also include blocks of raw content of any output format supported by Pandoc (e.g. rtf or openxml) using the **Raw Block** and **Raw Inline** commands on the **Insert** menu.
+You can also include inline and block raw content of any output format supported by Pandoc (e.g. html, rtf or openxml) using the commands on the **Format -\> Raw** menu.
 
 ## Markdown Conversion
 
