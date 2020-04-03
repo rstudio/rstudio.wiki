@@ -71,6 +71,8 @@ Here are some citations:
 
 <img src="images/visual-editing-citations.png" width="85%"/>
 
+You can also insert math, citations, and footnotes using commands on the **Insert** menu.
+
 ## Raw Markup
 
 You can also include raw TeX when authoring in visual mode. The raw markup will be automatically recognized and handled appropriately. For example:
@@ -91,6 +93,8 @@ Visual editing mode supports authoring all of the markdown variants supported by
 
     <!-- -*- mode: gfm -*- --> 
 
+Note that for R Markdown (Rmd) files this comment should be located after the YAML metadata at the top of the document.
+
 You can also specify that particular extensions be enabled or disabled. For example, to specify GitHub Flavored Markdown with additional support for TeX math and raw Tex, you would use this comment:
 
     <!-- -*- mode: gfm; extensions: +tex_math_dollars+raw_tex -*- --> 
@@ -98,8 +102,6 @@ You can also specify that particular extensions be enabled or disabled. For exam
 Alternatively, to specify standard Pandoc markdown *without* TeX math and raw TeX, you would use this comment:
 
     <!-- -*- mode: markdown; extensions: -tex_math_dollars-raw_tex -*- --> 
-
-Note that for R Markdown (Rmd) files this comment should be located after the YAML metadata at the top of the document.
 
 You can read more about Pandoc variants and extensions in the [Pandoc Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown) documentation.
 
