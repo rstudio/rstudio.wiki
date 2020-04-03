@@ -48,7 +48,7 @@ There are also keyboard shortcuts available for several commands. Here are the m
 | Blockquote      | \>                |                   |
 | Code Block      | \`\`\`            |                   |
 | Horizontal Rule | \*\*\*            | Ctrl+\_           |
-| Footnote        | ^[                | Ctrl+^            |
+| Footnote        |                   | Ctrl+^            |
 | Bullet List     | \-                |                   |
 | Ordered List    | 1\.               |                   |
 | List Check      | [x]               |                   |
