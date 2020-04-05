@@ -28,7 +28,7 @@ Once you've done this, the editor will switch to visual mode and an editing tool
 
 Visual editing mode includes conventional word-processor style gestures for headings, formatting, etc. on the editing toolbar:
 
-<img src="images/visual-editing-toolbar.png" width="700/>
+<img src="images/visual-editing-toolbar.png" width="700"/>
 
 In addition to using the editing toolbar, you can also use markdown syntax directly. When the editor sees markdown shortcuts it automatically applies the associated formatting. Note that if you didn't intend this, you can use backspace to revert the applied formatting.
 
