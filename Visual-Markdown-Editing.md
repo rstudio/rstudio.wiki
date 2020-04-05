@@ -4,7 +4,7 @@
 
 RStudio v1.4 includes an experimental visual markdown editing mode. Users of R Markdown that write longer-form documents often use tools like Typora (or sometimes even Google Docs) for composition. Visual editing mode provides an alternative that is tightly integrated with RStudio and which natively reads and writes Pandoc markdown.
 
-<img src="images/visual-editing.png" width="750"/>
+<img src="images/visual-editing.png" width="700"/>
 
 You can easily switch between source and visual editing modes, using whichever mode works best for the different stages of work on an R Markdown document.
 
@@ -20,7 +20,7 @@ Visual markdown editing is not available by default. To enable it, use the **R M
 
 Once you've enabled visual editing, you can switch between source and visual mode using the button at the top-right of the document toolbar:
 
-<img src="images/visual-editing-toggle.png" width="750" height="50"/>
+<img src="images/visual-editing-toggle.png" width="700"/>
 
 Once you've done this, the editor will switch to visual mode and an editing toolbar with various formatting commands will appear. There is also a keyboard shortcut (**Ctrl+Shift+F8**) that can be used to switch modes.
 
@@ -28,7 +28,7 @@ Once you've done this, the editor will switch to visual mode and an editing tool
 
 Visual editing mode includes conventional word-processor style gestures for headings, formatting, etc. on the editing toolbar:
 
-<img src="images/visual-editing-toolbar.png" width="750" height="74"/>
+<img src="images/visual-editing-toolbar.png" width="700/>
 
 In addition to using the editing toolbar, you can also use markdown syntax directly. When the editor sees markdown shortcuts it automatically applies the associated formatting. Note that if you didn't intend this, you can use backspace to revert the applied formatting.
 
@@ -65,11 +65,11 @@ Most markdown formats support smart typography, which causes straight quotes to 
 
 TeX math and citations are authored using standard Pandoc markdown syntax (the editor will automatically recognize the syntax and create the appropriate constructs). For example, here's some inline and display math:
 
-<img src="images/visual-editing-math.png" width="750"/>
+<img src="images/visual-editing-math.png" width="700"/>
 
 Here are some citations:
 
-<img src="images/visual-editing-citations.png" width="750"/>
+<img src="images/visual-editing-citations.png" width="700"/>
 
 You can also insert math, citations, and footnotes using commands on the **Insert** menu.
 
@@ -77,7 +77,7 @@ You can also insert math, citations, and footnotes using commands on the **Inser
 
 You can include raw TeX when authoring in visual mode. The raw markup will be automatically recognized and syntax highlighted For example:
 
-<img src="images/visual-editing-raw.png" width="750"/>
+<img src="images/visual-editing-raw.png" width="700"/>
 
 You can also include inline and block raw content of any output format supported by Pandoc (e.g. html, rtf or openxml) using the commands on the **Format -\> Raw** menu.
 
@@ -111,13 +111,13 @@ You can read more about Pandoc variants and extensions in the [Pandoc Markdown](
 
 The document outline enables you to quickly navigate between sections of larger documents. An outline item is included for each heading within the document. You can make the outline visible using the outline button next to the visual mode button:
 
-<img src="images/visual-editing-outline.png" width="750"/>
+<img src="images/visual-editing-outline.png" width="700"/>
 
 ### Find/Replace
 
 You can find and replace text within visual mode using the Find button located at the far right of the visual editing toolbar:
 
-<img src="images/visual-editing-find.png" width="750"/>
+<img src="images/visual-editing-find.png" width="700"/>
 
 ## Line Wrapping
 
