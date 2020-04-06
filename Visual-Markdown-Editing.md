@@ -119,6 +119,8 @@ You can find and replace text within visual mode using the Find button located a
 
 <img src="images/visual-editing-find.png" width="700"/>
 
+Note that Find/Replace will only locate matches within normal text (code blocks are not searched).
+
 ## Line Wrapping
 
 By default, the visual editor writes Markdown with no line wrapping (paragraphs all occupy a single line). This matches the behavior of markdown source editing mode within RStudio.
