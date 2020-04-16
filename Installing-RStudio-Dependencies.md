@@ -76,7 +76,7 @@ There is a separate script for systems with debian, yum, or zypper based package
 ./install-dependencies-debian
 ```
 
-To build RStudio Desktop, the Qt 5.12.6 SDK must be installed from https://qt.io.
+To build RStudio Desktop, the Qt 5.12.8 SDK must be installed from https://qt.io.
 
 ## Additional Dependencies (macOS)
 
