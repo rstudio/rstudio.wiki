@@ -30,11 +30,11 @@ By default, `docker-compile` will produce a release build. If you want to produc
 
     CMAKE_BUILD_TYPE=Debug ./docker-compile fedora28-x86_64 desktop 1.2.345
 
-## Windows Specifics (Work in Progress, not in master yet)
+## Windows Specifics
 
 To build the Windows installer via Docker, you need:
 
 - Windows-10 Pro 64-bit or better
 - Hyper-V enabled
 - Docker for Windows, with Windows containers
-- use `win-docker-compile.cmd` with no arguments to start the build
+- use `win-docker-compile.cmd` from command-prompt, with no arguments to start the build
