@@ -127,7 +127,7 @@ All C++ and Java source files should start with the following comment header (ad
 /*
  * NameOfFile.cpp
  *
- * Copyright (C) 2009-19 by RStudio, Inc.
+ * Copyright (C) 2020 by RStudio, Inc.
  *
  * Unless you have received this program directly from RStudio pursuant
  * to the terms of a commercial license agreement with RStudio, then
@@ -139,9 +139,9 @@ All C++ and Java source files should start with the following comment header (ad
  *
  */
 ```
-
-The year range, `2009-19` in the example above, represents the date the file was created and the date it was last edited. When you make an nontrivial edit to a file, update the latter half of the copyright date, too. This gives us a way to quickly assess the vintage of a particular module.
  
+Set the copyright date to the current year. We update it once a year with a script so that the copyright dates are the same on all files.
+
 ## Java
 
 Unless otherwise specified based on all of the above C++ standards
