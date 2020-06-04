@@ -148,15 +148,14 @@ You will also want to be sure that the R executable is in your system or user `%
 
 ### Qt SDK
 
-Currently, we build against Qt 5.12.6 -- you can download this from the Qt website at:
+Currently, we build against Qt 5.12.8 -- you can download this from the Qt website at:
 
 - <https://qt.io/>
 
 You should download and install this to the default location on your system (`C:/Qt`). The following components **must** be included to build RStudio on Windows:
 
-- MSVC 2017 32-bit
 - MSVC 2017 64-bit
-- Qt WebEngine (for both components)
+- Qt WebEngine
 
 ### Microsoft Build Tools
 
