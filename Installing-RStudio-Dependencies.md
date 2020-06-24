@@ -78,6 +78,8 @@ There is a separate script for systems with debian, yum, or zypper based package
 
 To build RStudio Desktop, the Qt 5.12.8 SDK must be installed from https://qt.io.
 
+If this version isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include older versions.
+
 ## Additional Dependencies (macOS)
 
 ### C/C++ Tools
@@ -102,7 +104,7 @@ You should install the latest version of CMake from here:
 
 - [CMake Download](http://www.cmake.org/cmake/resources/software.html)
 
-Finally, you can install the remaining dependencies (including the Boost C++ libraries and Qt) using the script at:
+Finally, you can install the remaining dependencies (including the Boost C++ libraries) using the script at:
 
 ```text
 rstudio
@@ -152,7 +154,11 @@ Currently, we build against Qt 5.12.8 -- you can download this from the Qt websi
 
 - <https://qt.io/>
 
-You should download and install this to the default location on your system (`C:/Qt`). The following components **must** be included to build RStudio on Windows:
+If this version isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include older versions.
+
+You should download and install this to the default location on your system (`C:/Qt`).
+
+The following components **must** be included to build RStudio on Windows:
 
 - MSVC 2017 64-bit
 - Qt WebEngine
