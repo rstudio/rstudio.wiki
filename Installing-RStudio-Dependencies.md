@@ -83,7 +83,7 @@ If 5.12.8 isn't showing up when installing via the Qt online installer click the
 
 You should download and install this to the default location on your system (`~/Qt`).
 
-The following components **must** be included to build RStudio on Linux:
+The following components **must** be included to build RStudio Desktop on Linux:
 
 - Desktop gcc 64-bit
 - Qt WebEngine 
@@ -155,7 +155,7 @@ If 5.12.8 isn't showing up when installing via the Qt online installer click the
 
 You should download and install this to the default location on your system (`~/Qt`).
 
-The following components **must** be included to build RStudio on macOS:
+The following components **must** be included to build RStudio Desktop on macOS:
 
 - Qt WebEngine
 - macOS 
@@ -175,7 +175,7 @@ If 5.12.8 isn't showing up when installing via the Qt online installer click the
 
 You should download and install this to the default location on your system (`C:/Qt`).
 
-The following components **must** be included to build RStudio on Windows:
+The following components **must** be included to build RStudio Desktop on Windows:
 
 - MSVC 2017 64-bit
 - Qt WebEngine
