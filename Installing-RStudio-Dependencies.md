@@ -79,8 +79,7 @@ There is a separate script for systems with debian, yum, or zypper based package
 ### Qt SDK for Linux
 To build RStudio Desktop, the Qt 5.12.8 SDK must be installed from https://qt.io.
 
-If 5.12.8 isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include older versions.
-
+If 5.12.8 isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include all versions.
 
 You should download and install this to the default location on your system (`~/Qt`).
 
@@ -152,7 +151,7 @@ Next, you can install Ant from one of the following URLs:
 ### Qt SDK for macOS
 To build RStudio Desktop, the Qt 5.12.8 SDK must be installed from https://qt.io.
 
-If 5.12.8 isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include older versions.
+If 5.12.8 isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include all versions.
 
 You should download and install this to the default location on your system (`~/Qt`).
 
@@ -172,7 +171,7 @@ You will also want to be sure that the R executable is in your system or user `%
 ### Qt SDK for Windows
 To build RStudio Desktop, the Qt 5.12.8 SDK must be installed from https://qt.io.
 
-If 5.12.8 isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include older versions.
+If 5.12.8 isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include all versions.
 
 You should download and install this to the default location on your system (`C:/Qt`).
 
