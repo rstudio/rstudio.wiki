@@ -76,9 +76,18 @@ There is a separate script for systems with debian, yum, or zypper based package
 ./install-dependencies-debian
 ```
 
+### Qt SDK for Linux
 To build RStudio Desktop, the Qt 5.12.8 SDK must be installed from https://qt.io.
 
-If this version isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include older versions.
+If 5.12.8 isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include older versions.
+
+
+You should download and install this to the default location on your system (`~/Qt`).
+
+The following components **must** be included to build RStudio on Linux:
+
+- Desktop gcc 64-bit
+- Qt WebEngine 
 
 ## Additional Dependencies (macOS)
 
@@ -140,6 +149,18 @@ Next, you can install Ant from one of the following URLs:
 
 - https://ant.apache.org/bindownload.cgi
 
+### Qt SDK for macOS
+To build RStudio Desktop, the Qt 5.12.8 SDK must be installed from https://qt.io.
+
+If 5.12.8 isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include older versions.
+
+You should download and install this to the default location on your system (`~/Qt`).
+
+The following components **must** be included to build RStudio on macOS:
+
+- Qt WebEngine
+- macOS 
+
 ## Additional Dependencies (Windows)
 
 ### R
@@ -148,13 +169,10 @@ On Windows, prefer installing R into a location where your user account has writ
 
 You will also want to be sure that the R executable is in your system or user `%PATH%`, such that typing `R` in `cmd.exe` starts the R interpreter. This is required by several RStudio dependency installation scripts.
 
-### Qt SDK
+### Qt SDK for Windows
+To build RStudio Desktop, the Qt 5.12.8 SDK must be installed from https://qt.io.
 
-Currently, we build against Qt 5.12.8 -- you can download this from the Qt website at:
-
-- <https://qt.io/>
-
-If this version isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include older versions.
+If 5.12.8 isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include older versions.
 
 You should download and install this to the default location on your system (`C:/Qt`).
 
