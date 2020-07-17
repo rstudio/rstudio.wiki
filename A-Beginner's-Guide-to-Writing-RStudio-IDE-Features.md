@@ -110,7 +110,7 @@ Similarly, `DesktopMenuCallback.java` declares methods such as `setCommandEnable
 The underlying technique for GWT to C++ communication is based on [QWebChannel](https://doc.qt.io/qt-5/qwebchannel.html) in Qt5.
 
 ##### RStudio.exe to GWT
-The Qt C++ code can invoke functions implemented in `DesktopHooks.java`, using QtWebEngine's [runJavaScript](https://doc.qt.io/qt-5/qwebenginepage.html#runJavaScript) method. These methods show up under `window.desktopHooks`, and are always asynchromous; see existing usage for examples of how to get the return value. For example, search for `isCommandEnabled` in `DesktopGwtWindows.cpp`.
+The Qt C++ code can invoke functions implemented in `DesktopHooks.java`, using QtWebEngine's [runJavaScript](https://doc.qt.io/qt-5/qwebenginepage.html#runJavaScript) method. These methods show up under `window.desktopHooks`, and are always asynchronous; see existing usage for examples of how to get the return value. For example, search for `isCommandEnabled` in `DesktopGwtWindows.cpp`.
 
 ### On the Backend
 Because the majority of the functionality of the server and desktop processes already exists and is fairly stable, it's most likely that the majority of any backend work required for your feature belongs in the R session process. Most of the interesting new features are tasks which will be done on a per user basis.
