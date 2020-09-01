@@ -49,6 +49,24 @@ Publisher: Microsoft
 ```
 VS Marketplace Link: https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh-edit
 
+### Tips
+
+Use a SSH Agent locally for GitHub SSH key forwarding to remote:
+- `ssh-add -k`
+- `eval "$(ssh-agent -s)"`
+- Add to you shell
+
+Confirm it works on a remote terminal in VSCode: `ssh -T git@github.com`
+
+Beware: _No hosts with ports numbers_, configure your local SSH for forwarding alias
+Example `~/.ssh/config` alias:
+```
+Host ide
+    HostName localhost
+    Port 2222
+    ForwardAgent yes
+```
+
 ## Windows
 
 On Windows we use Ninja as our make program. This requires some custom configuration.
@@ -82,24 +100,6 @@ Next, it is necessary to set the path to both `ninja.exe` and `cl.exe` by doing 
 5. Save and close this file.
 
 Next, delete any pre-existing build folder and restart VS Code. Then from the kit selection menu, choose the new `Ninja` kit and configure CMake.
-
-### Tips
-
-Use a SSH Agent locally for GitHub SSH key forwarding to remote:
-- `ssh-add -k`
-- `eval "$(ssh-agent -s)"`
-- Add to you shell
-
-Confirm it works on a remote terminal in VSCode: `ssh -T git@github.com`
-
-Beware: _No hosts with ports numbers_, configure your local SSH for forwarding alias
-Example `~/.ssh/config` alias:
-```
-Host ide
-    HostName localhost
-    Port 2222
-    ForwardAgent yes
-```
 
 # Extensions:
 ```
