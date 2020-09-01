@@ -49,6 +49,40 @@ Publisher: Microsoft
 ```
 VS Marketplace Link: https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh-edit
 
+## Windows
+
+On Windows we use Ninja as our make program. This requires some custom configuration.
+
+First add a new CMake toolkit for Ninja by modifying the `cmake-tools-kits.json` file as follows:
+
+1. Use `ctrl-shift-p` to open the command pallet.
+2. Select `CMake: Edit User-Local CMake Kits` to open `cmake-tools-kits.json` in the VS Code editor pane.
+3. Make a copy of the Visual Studio Build Tools kit with the correct architecture:
+
+![image](https://user-images.githubusercontent.com/37987486/91913118-b2943500-ec69-11ea-848f-2746b8628bc6.png)
+
+4. Change the following fields
+   * `"name"` from `"Visual Studio Build Tools 2017 Release - amd64"` to something else, e.g. `"Ninja"`
+   * the `"name"` field in the `"preferredGenereator"` object to `"Ninja"` (case matters)
+   * remove the `"platform"` and `"toolset"` fields from the `"preferredGenereator"` object
+
+![image](https://user-images.githubusercontent.com/37987486/91913347-3fd78980-ec6a-11ea-9242-e1aa6df6d191.png)
+
+5. Save and close this file.
+
+Next, it is necessary to set the path to both `ninja.exe` and `cl.exe` by doing the following:
+
+1. Use `ctrl-,` to open the preferences pane.
+2. Under `Extensions` select `CMake Tools configuration`.
+3. Scroll down to find the `Cmake: Configure Settings` entry and select `Edit in settings.json` to open the `settings.json` file.
+4. In the `"cmake.configurationSettings"` object that has been created, add the following three values:
+  * `"CMAKE_MAKE_PROGRAM": "<drive>:/Path/To/ninja.exe"`
+  * `"CMAKE_C_COMPILER": "<drive>:/Path/To/cl.exe"`
+  * `"CMAKE_CXX_COMPILER": "<drive>:/Path/To/cl.exe"`
+5. Save and close this file.
+
+Next, delete any pre-existing build folder and restart VS Code. Then from the kit selection menu, choose the new `Ninja` kit and configure CMake.
+
 ### Tips
 
 Use a SSH Agent locally for GitHub SSH key forwarding to remote:
