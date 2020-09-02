@@ -54,7 +54,7 @@ VS Marketplace Link: https://marketplace.visualstudio.com/items?itemName=ms-vsco
 Use a SSH Agent locally for GitHub SSH key forwarding to remote:
 - `ssh-add -k`
 - `eval "$(ssh-agent -s)"`
-- Add to you shell
+- Add to your shell
 
 Confirm it works on a remote terminal in VSCode: `ssh -T git@github.com`
 
@@ -66,6 +66,8 @@ Host ide
     Port 2222
     ForwardAgent yes
 ```
+
+Beware: Remote SSH extension won't work unless your shell on the remote host is bash. Change your login shell to bash if you experience a timeout when connecting. See https://github.com/microsoft/vscode-remote-release/issues/2509 for details.
 
 ## Windows
 
