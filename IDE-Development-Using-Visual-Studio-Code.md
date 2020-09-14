@@ -153,7 +153,7 @@ Publisher: Microsoft
 ```
 VS Marketplace Link: https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools
 
-## GTW:
+## GWT:
 ```
 Id: vscjava.vscode-java-pack
 Description: Popular extensions for Java development and more.
