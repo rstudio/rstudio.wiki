@@ -58,7 +58,7 @@ These tags are only applied to issues that have already been closed.
 | `won't fix`        | Will not be fixed. Usually a minor issue in a fragile area of the product.                                      |
 | `not reproducible` | Cannot be reproduced after several attempts. |
 | `duplicate`        | Has already been reported. Duplicate issues should always be closed, and a link to the original issue provided. |
-| `verified`         | Changes which have been verified by QA. |
+| `verified`         | Changes which have been verified by QA. As of 1.4-Juliet-Rose, this label is no longer used, as issues are no longer closed until they are verified. |
 | `external`         | A real bug, but not in RStudio—most likely in base R or a contributed R package. Suggested resources: the [Stack Overflow R discussion](https://stackoverflow.com/questions/tagged/r) or the package repository page. |
 
 
