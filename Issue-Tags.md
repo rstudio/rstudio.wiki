@@ -23,6 +23,7 @@ Everything else that is posted as an issue -- questions, etc. -- should be close
 | tag            | meaning                                                                               |
 | ---            | ---                                                                                   |
 | `in progress`  | Is actively being worked on by a developer.                                           |
+| `test`         | Developer work is complete; issue is being verified.                                  |
 | `repro needed` | Cannot be reproduced, but hope exists; waiting for additional info or repro attempts. |
 | `high`         | Is high priority.                                                                     |
 | `medium`       | Is medium priority.                                                                   |
