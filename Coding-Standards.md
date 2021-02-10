@@ -185,13 +185,6 @@ Once the `\s*` section hits `b`, the regular expression will attempt to backtrac
 
 Tools like [Regex101](https://regex101.com) can be useful when diagnosing the performance of a particular regular expression.
 
-## JavaScript / TypeScript
-
-Same as C++, except:
-
-- no line break before opening braces (types, functions, lambdas, etc)
-
-
 ## Logging
 
 When logging messages, use the following levels:
