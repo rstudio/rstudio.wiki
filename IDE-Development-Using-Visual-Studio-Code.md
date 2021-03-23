@@ -12,7 +12,7 @@ https://code.visualstudio.com/download
 ## Keyboard Shortcuts
 
 - Cmd+P: Search for files
-- F1/Cmd+Shit+P: List all available VSCode commands
+- F1/Cmd+Shift+P: List all available VSCode commands
   - Reload window
 - Cmd+F: Search
 - Shift+Cmd+F: Global search
