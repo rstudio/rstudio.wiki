@@ -7,6 +7,8 @@ Unit tests are dev-authored and checked into the product repo. They are run by d
 
 Failed unit tests do not fail the build; they mark it as "(unstable)".
 
+![screenshot of slack message showing unstable build](images/unstable-build.png)
+
 ### Back end
 
 Unit tests for the C++ and R code in the core libraries and session executables are described in [[CPP Unit Tests]]. 
