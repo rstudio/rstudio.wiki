@@ -1,4 +1,3 @@
-
 ## Introduction
 
 RStudio has several different varieties of unit tests, corresponding to the different kinds of code in the product; each of them are authored and run differently.
@@ -8,6 +7,8 @@ Unit tests are dev-authored and checked into the product repo. They are run by d
 Failed unit tests do not fail the build; they mark it as "(unstable)".
 
 ![screenshot of slack message showing unstable build](images/unstable-build.png)
+
+For integration testing (testing entire scenarios via Selenium) see the [IDE Automation README](https://github.com/rstudio/rstudio-ide-automation#readme).
 
 ### Back end
 
