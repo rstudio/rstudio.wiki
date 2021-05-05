@@ -4,6 +4,8 @@ GWT unit tests allow you to test GWT components both from the commandline and in
 
 Because Java is Java, it can take a little bit of elbow grease to get these working smoothly. The purpose of this page is to show you how to get started.
 
+> The tests, although authored in Java, are being transpiled to Javascript and run in a hidden browser.
+
 ## Writing GWT Unit tests
 
 The GWT unit tests live in the folder `src/gwt/test/org`. This folder mirrors the structure of `src/gwt/src/org`, and uses the same package names. To write a new test, do the following:
