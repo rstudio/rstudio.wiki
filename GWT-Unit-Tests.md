@@ -40,6 +40,9 @@ Tests can be run at the commandline using the `ant unittest` command. For instan
 
 This ant target uses the `RStudioUnitTestSuite` configuration, so it will only run tests that have been added to that suite. You may wish to keep tests out of the suite until they are stable enough for all developers to run; see below for instructions on running individual tests.
 
+## Slow tests
+Running `ant unittest` (warmed up) should take about 20 seconds. If it suddenly starts taking a lot longer, the most likely suspect is dependency injection. More background here: https://github.com/rstudio/rstudio/pull/4460
+
 ## Eclipse
 
 If you use Eclipse, you can write and run tests inside Eclipse. This shortens the feedback look when debugging failures and reduces context switches. Here's how to do it:
