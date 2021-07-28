@@ -10,6 +10,13 @@ The Electron desktop (under development) replaces QtWebEngine with Electron. The
 
 The majority of the user interface (the JavaScript-based single-page application shown inside the window frame) is built from the exact same sources (Java/GWT transpiled to JavaScript) as existing RStudio Desktop and RStudio Server. The same is true for the `rsession.exe` code (C++/R).
 
+# Dependencies
+To build the Electron desktop from the ground up, a full RStudio development environment is needed (Qt is not needed, though), and you need to have built the native components such as "rsession" and run the GWT compiler (or have `ant desktop` running).
+
+The Electron components only require that you have `yarn` and `node.js` installed and on the path. The version of `yarn` installed by the dependency scripts is fine. Recommend using the current LTS version of [node.js](https://nodejs.org/en/), currently 14.x. This isn't strictly necessary but it does match the version bundled with Electron. Consider using a [node version manager](https://github.com/nvm-sh/nvm) if you need to maintain multiple versions.
+
+To install the npm packages, go into `src/node/desktop` and run `./scripts/update-yarn`. You can also just run `yarn` but this will pull down a larger set of components (via Playwright) that necessary. Harmless, but takes a bit longer.
+
 # Source Code Organization
 
 ```
@@ -42,6 +49,18 @@ To run all unit tests, use `yarn test`. To run a subset of tests, prefix the tes
 
 To see test coverage, use `yarn testcover`.
 
+## Integration Tests
+
+Integration tests run the full application, driving the UI using the [Playwright framework](https://playwright.dev/). Run via `yarn testint`, or use `yarn testintwip` to run tests prefixed with "WIP". Mocha and Chai are also used when writing integration tests, and for reporting test results.
+
+## Command Summary
+
+Consult `package.json` for the full list of available `yarn` commands. Most commonly used are:
+
+* `yarn start` -- build and start the desktop application (TypeScript components only)
+* `yarn lint` -- run eslint against all sources; we maintain zero errors and warnings at all times
+* `yarn test` -- run unit tests
+* `yarn int` -- run integration tests
 
 ## References
 
