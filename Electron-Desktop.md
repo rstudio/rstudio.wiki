@@ -98,7 +98,7 @@ Consult `package.json` for the full list of available `yarn` commands. Most comm
 * `yarn start` -- build and start the desktop application (TypeScript components only)
 * `yarn lint` -- run eslint against all sources; we maintain zero errors and warnings at all times
 * `yarn test` -- run unit tests
-* `yarn int` -- run integration tests
+* `yarn testint` -- run integration tests
 * `yarn clean` -- delete build output and package output
 
 You can pass command-line arguments to the IDE via `yarn start`, for example: `yarn start --log-level=debug` to see more logging.
