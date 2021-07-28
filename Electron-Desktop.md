@@ -11,7 +11,10 @@ The Electron desktop (under development) replaces QtWebEngine with Electron. The
 The majority of the user interface (the JavaScript-based single-page application shown inside the window frame) is built from the exact same sources (Java/GWT transpiled to JavaScript) as existing RStudio Desktop and RStudio Server. The same is true for the `rsession.exe` code (C++/R).
 
 # Dependencies
+
 To build the Electron desktop from the ground up, a full RStudio development environment is needed (Qt is not needed, though), and you need to have built the native components such as "rsession" and run the GWT compiler (or have `ant desktop` running).
+
+There is a way to create a runnable build of the Electron Desktop without the full dev stack, see 'TODO'.
 
 The Electron components only require that you have `yarn` and `node.js` installed and on the path. The version of `yarn` installed by the dependency scripts is fine. Recommend using the current LTS version of [node.js](https://nodejs.org/en/), currently 14.x. This isn't strictly necessary but it does match the version bundled with Electron. Consider using a [node version manager](https://github.com/nvm-sh/nvm) if you need to maintain multiple versions.
 
@@ -42,7 +45,7 @@ The `renderer` folder contains a relatively small amount of code that runs in th
 
 More on Electron process model and preload scripts here: https://www.electronjs.org/docs/latest/tutorial/process-model
 
-## Unit Tests
+# Unit Tests
 
 Unit tests are written using [Mocha](https://mochajs.org/) with the [Chai Assertion Library](https://www.chaijs.com/) and the [SinonJS mocking library](https://sinonjs.org/).
 
@@ -50,11 +53,11 @@ To run all unit tests, use `yarn test`. To run a subset of tests, prefix the tes
 
 To see test coverage, use `yarn testcover`.
 
-## Integration Tests
+# Integration Tests
 
 Integration tests run the full application, driving the UI using the [Playwright framework](https://playwright.dev/). Run via `yarn testint`, or use `yarn testintwip` to run tests prefixed with "WIP". Mocha and Chai are also used when writing integration tests, and for reporting test results.
 
-## Command Summary
+# Command Summary
 
 Consult `package.json` for the full list of available `yarn` commands. Most commonly used are:
 
@@ -62,7 +65,15 @@ Consult `package.json` for the full list of available `yarn` commands. Most comm
 * `yarn lint` -- run eslint against all sources; we maintain zero errors and warnings at all times
 * `yarn test` -- run unit tests
 * `yarn int` -- run integration tests
+* `yarn clean` -- delete build output and package output
 
-## References
+# Running Without Full Dev Environment (Mac-only)
 
-* https://www.electronjs.org
+You still need `yarn` and `node.js` as described earlier, and `git` and `R` itself, but not the C++ or Java tools.
+
+* clone the rstudio repo (for this example, assuming to `~/rstudio`)
+* install a recent daily build of `RStudio.app` to `/Applications`
+* in the `~/rstudio/src/node/desktop` folder, run `./scripts/update-yarn`
+* then `./scripts/mac-package`
+
+This will build and package RStudio.app, pulling in the non-Electron bits from the RStudio.app in /Applications. When done, it will display a Finder window where you can run RStudio.app. You can also run via `./scripts/mac-package --start`.
