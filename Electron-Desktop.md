@@ -7,7 +7,7 @@
 * [Integration Tests](#integration-tests)
 * [Command Summary](#command-summary)
 * [Running Without Full Dev Environment](#running-without-full-dev-environment)
-* [Build](#builds)
+* [Builds](#builds)
 
 # Background
 
