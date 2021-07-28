@@ -1,5 +1,7 @@
 * [Background](#background)
 * [Dependencies](#dependencies)
+* [Source Code Organization](#source-code-organization)
+* [Coding Conventions](#coding-conventions)
 
 # Background
 
