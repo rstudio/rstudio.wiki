@@ -97,7 +97,7 @@ You can pass command-line arguments to the IDE via `yarn start`, for example: `y
 
 # Running Without Full Dev Environment
 
-Current Mac-only (will be support others soon)
+(Currently Mac-only)
 
 You still need `yarn` and `node.js` as described earlier, and `git` and `R` itself, but not the C++ or Java tools.
 
