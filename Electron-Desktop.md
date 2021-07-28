@@ -15,7 +15,7 @@ To build the Electron desktop from the ground up, a full RStudio development env
 
 The Electron components only require that you have `yarn` and `node.js` installed and on the path. The version of `yarn` installed by the dependency scripts is fine. Recommend using the current LTS version of [node.js](https://nodejs.org/en/), currently 14.x. This isn't strictly necessary but it does match the version bundled with Electron. Consider using a [node version manager](https://github.com/nvm-sh/nvm) if you need to maintain multiple versions.
 
-To install the npm packages, go into `src/node/desktop` and run `./scripts/update-yarn`. You can also just run `yarn` but this will pull down a larger set of components (via Playwright) that necessary. Harmless, but takes a bit longer.
+To install the npm packages, go into `src/node/desktop` and run `./scripts/update-yarn`. You can also just run `yarn` but this will pull down a larger set of components (via Playwright) than necessary. Harmless, but takes a bit longer.
 
 # Source Code Organization
 
