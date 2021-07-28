@@ -83,7 +83,7 @@ General guidance:
 
 Unit tests are written using [Mocha](https://mochajs.org/) with the [Chai Assertion Library](https://www.chaijs.com/) and the [SinonJS mocking library](https://sinonjs.org/).
 
-To run all unit tests, use `yarn test`. To run a subset of tests, prefix the test's description (or test group description) with "WIP " and run with `yarn testwip` and only those tests with be run.
+To run all unit tests, use `yarn test`. To run a subset of tests, prefix the test's description (or test group description) with "WIP" and run with `yarn testwip` and only those tests with be run.
 
 To see test coverage, use `yarn testcover`.
 
