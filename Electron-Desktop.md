@@ -37,7 +37,11 @@ src/node/desktop
     yarn.lock
 ```
    
-The Electron code mirrors the structure of the C++ version. Code needed from the shared `core` C++ project has been rewritten, and lives under `core`. The bulk of the desktop code is in `main`, named for fact it runs in the `main` Electron process and can leverage the node.js runtime (bundled with Electron).
+The Electron code mirrors the structure of the C++ version.
+
+Code needed from the shared `core` C++ project has been rewritten, and lives under `core`. Nothing in `core` should depend on Electron, but can depend on node.js. This will make it easier to reuse this core code in other node.js-based projects in the future.
+
+The bulk of the desktop code is in `main`, named for fact it runs in the `main` Electron process and can leverage the node.js runtime (bundled with Electron).
 
 The `renderer` folder contains a relatively small amount of code that runs in the Electron renderer process (same process where Chromium runs) via a `preload` script and facilitates communication between the single-page app (aka RStudio's GWT code) and the desktop code running in the `main` process. The Electron app is locked down as recommended by latest Electron security guidance, with Context Isolation enabled, Remote Module disabled, and node integration disabled for the renderer process. 
 
