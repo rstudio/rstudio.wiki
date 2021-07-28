@@ -1,5 +1,3 @@
-DRAFT: Work in progress (Gary)
-
 # Background
 
 As discussed in [Understanding the Architecture](https://github.com/rstudio/rstudio/wiki/A-Beginner's-Guide-to-Writing-RStudio-IDE-Features#understanding-the-architecture), the RStudio IDE is a single-page web application.
@@ -45,6 +43,19 @@ The `renderer` folder contains a relatively small amount of code that runs in th
 
 More on Electron process model and preload scripts here: https://www.electronjs.org/docs/latest/tutorial/process-model
 
+# Coding Conventions
+
+The coding style is defined via an ESLint configuration, and we require a clean `yarn lint` result for all commits. If using an editor such as VSCode, you should configure it to use ESLint as the code linter and formatter.
+
+For error handling, the general guidance is:
+
+* exported functions/methods should not throw exceptions as a way to indicate potential runtime errors; an exception should generally mean there's a code issue that needs to be fixed
+* code internal to modules can use exceptions and try/catch if desired, but they should not "escape" from the module
+* when throwing, always throw an `Error` or subclass of `Error`
+* for a function that returns success/failure (where something interesting may be returned for the error case) define the function as returning the type `Err` (from `err.ts`), and either return an `Error` or `success()`
+* for a function that returns a result, but could return an error, use the `Expected<>` pattern in `expected.ts`
+* use async code if it makes sense; be aware of the differences in style needed when using `Promises` directly via `.then.catch` versus the `await` keyword
+
 # Unit Tests
 
 Unit tests are written using [Mocha](https://mochajs.org/) with the [Chai Assertion Library](https://www.chaijs.com/) and the [SinonJS mocking library](https://sinonjs.org/).
@@ -66,6 +77,8 @@ Consult `package.json` for the full list of available `yarn` commands. Most comm
 * `yarn test` -- run unit tests
 * `yarn int` -- run integration tests
 * `yarn clean` -- delete build output and package output
+
+You can pass command-line arguments to the IDE via `yarn start`, for example: `yarn start --log-level=debug` to see more logging.
 
 # Running Without Full Dev Environment (Mac-only)
 
