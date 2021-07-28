@@ -2,6 +2,7 @@
 * [Dependencies](#dependencies)
 * [Source Code Organization](#source-code-organization)
 * [Coding Conventions](#coding-conventions)
+* [Error Handling[(#error-handling)
 * [Unit Tests](#unit-tests)
 * [Integration Tests](#integration-tests)
 * [Command Summary](#command-summary)
@@ -60,7 +61,9 @@ More on Electron process model and preload scripts here: https://www.electronjs.
 
 The coding style is defined via an ESLint configuration, and we require a clean `yarn lint` result for all commits. If using an editor such as VSCode, you should configure it to use ESLint as the code linter and formatter.
 
-For error handling, the general guidance is:
+# Error Handling
+
+General guidance:
 
 * exported functions/methods should not throw exceptions as a way to indicate potential runtime errors; an exception should generally mean there's a code issue that needs to be fixed
 * code internal to modules can use exceptions and try/catch if desired, but they should not "escape" from the module
