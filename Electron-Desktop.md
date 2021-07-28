@@ -51,6 +51,7 @@ For error handling, the general guidance is:
 
 * exported functions/methods should not throw exceptions as a way to indicate potential runtime errors; an exception should generally mean there's a code issue that needs to be fixed
 * code internal to modules can use exceptions and try/catch if desired, but they should not "escape" from the module
+* be aware that third-party APIs may use exceptions to indicate errors; any synchronous node.js API that talks to the system (e.g. filesystem or child_process) should be assumed to throw; async APIs generally use callbacks instead, but read the docs (or the source code) to be sure
 * when throwing, always throw an `Error` or subclass of `Error`
 * for a function that returns success/failure (where something interesting may be returned for the error case) define the function as returning the type `Err` (from `err.ts`), and either return an `Error` or `success()`
 * for a function that returns a result, but could return an error, use the `Expected<>` pattern in `expected.ts`
