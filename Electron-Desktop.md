@@ -7,6 +7,7 @@
 * [Integration Tests](#integration-tests)
 * [Command Summary](#command-summary)
 * [Running Without Full Dev Environment](#running-without-full-dev-environment)
+* [Build](#builds)
 
 # Background
 
@@ -116,3 +117,7 @@ You still need `yarn` and `node.js` as described earlier, and `git` and `R` itse
 This will build and package RStudio.app, pulling in the non-Electron bits from the RStudio.app in /Applications. When done, it will display a Finder window where you can run RStudio.app. You can also run via `./scripts/mac-package --start`.
 
 Once done, you can run the integration tests via `yarn testint` and it will use the package build.
+
+# Builds
+
+Not yet producing official builds. Soon!
