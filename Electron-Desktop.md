@@ -1,3 +1,5 @@
+* [Background](#background)
+
 # Background
 
 As discussed in [Understanding the Architecture](https://github.com/rstudio/rstudio/wiki/A-Beginner's-Guide-to-Writing-RStudio-IDE-Features#understanding-the-architecture), the RStudio IDE is a single-page web application.
