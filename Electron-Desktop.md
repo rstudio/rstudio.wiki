@@ -2,7 +2,7 @@
 * [Dependencies](#dependencies)
 * [Source Code Organization](#source-code-organization)
 * [Coding Conventions](#coding-conventions)
-* [Error Handling[(#error-handling)
+* [Error Handling](#error-handling)
 * [Unit Tests](#unit-tests)
 * [Integration Tests](#integration-tests)
 * [Command Summary](#command-summary)
