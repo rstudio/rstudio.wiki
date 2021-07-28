@@ -5,7 +5,7 @@
 * [Unit Tests](#unit-tests)
 * [Integration Tests](#integration-tests)
 * [Command Summary](#command-summary)
-* [Running Without Full Dev Environment]()
+* [Running Without Full Dev Environment](#running-without-full-dev-environment)
 
 # Background
 
@@ -95,7 +95,9 @@ Consult `package.json` for the full list of available `yarn` commands. Most comm
 
 You can pass command-line arguments to the IDE via `yarn start`, for example: `yarn start --log-level=debug` to see more logging.
 
-# Running Without Full Dev Environment (Mac-only)
+# Running Without Full Dev Environment
+
+Current Mac-only (will be support others soon)
 
 You still need `yarn` and `node.js` as described earlier, and `git` and `R` itself, but not the C++ or Java tools.
 
