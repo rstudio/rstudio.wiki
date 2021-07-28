@@ -14,7 +14,7 @@ The majority of the user interface (the JavaScript-based single-page application
 
 To build the Electron desktop from the ground up, a full RStudio development environment is needed (Qt is not needed, though), and you need to have built the native components such as "rsession" and run the GWT compiler (or have `ant desktop` running).
 
-There is a way to create a runnable build of the Electron Desktop without the full dev stack, see 'TODO'.
+There is a way to create a runnable build of the Electron Desktop without the full dev stack, see [here](https://github.com/rstudio/rstudio/wiki/Electron-Desktop#running-without-full-dev-environment-mac-only).
 
 The Electron components only require that you have `yarn` and `node.js` installed and on the path. The version of `yarn` installed by the dependency scripts is fine. Recommend using the current LTS version of [node.js](https://nodejs.org/en/), currently 14.x. This isn't strictly necessary but it does match the version bundled with Electron. Consider using a [node version manager](https://github.com/nvm-sh/nvm) if you need to maintain multiple versions.
 
