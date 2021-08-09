@@ -105,10 +105,9 @@ You can pass command-line arguments to the IDE via `yarn start`, for example: `y
 
 # Running Without Full Dev Environment
 
-(Currently Mac-only)
-
 You still need `yarn` and `node.js` as described earlier, and `git` and `R` itself, but not the C++ or Java tools.
 
+## Mac
 * clone the rstudio repo (for this example, assuming to `~/rstudio`)
 * install a recent daily build of `RStudio.app` to `/Applications`
 * in the `~/rstudio/src/node/desktop` folder, run `./scripts/update-yarn`
@@ -117,6 +116,16 @@ You still need `yarn` and `node.js` as described earlier, and `git` and `R` itse
 This will build and package RStudio.app, pulling in the non-Electron bits from the RStudio.app in /Applications. When done, it will display a Finder window where you can run RStudio.app. You can also run via `./scripts/mac-package --start`.
 
 Once done, you can run the integration tests via `yarn testint` and it will use the package build.
+
+## Windows
+* clone the rstudio repo (for this example, assuming to `~/rstudio`)
+* install a recent daily build of `RStudio.exe` to default location in `Program Files`
+* in the `~/rstudio/src/node/desktop` folder, run `./scripts/update-yarn`
+* then `yarn win-package`
+
+This will build and package RStudio for Windows, pulling in the non-Electron bits from the installed daily build. The result is in:
+
+`~rstudio\src\node\desktop\package\RStudio-win32-x64\RStudio.exe`
 
 # Builds
 
