@@ -9,7 +9,7 @@ This is a introductory/resource page for developers working on the RStudio GWT c
   - Widget toolkit for creating desktop application-like user interfaces
   - RPC, internationalization, UI templates, code-generation, obfuscation, minification, resource bundling, etc.
 - Originally released by Google in 2006, open-sourced in 2013
-- Docs, tutorials: http://www.gwtproject.org/
+- Docs, tutorials: https://github.com/gwtproject/gwt
 - Source code: https://github.com/gwtproject
 
 In the early 2000s, building large-scale AJAX web applications in JavaScript was tough. The language was immature, and the tooling even more so. Google created GWT so developers could leverage existing Java tooling to build large scale applications.
