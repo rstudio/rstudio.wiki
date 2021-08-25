@@ -70,7 +70,33 @@ Build using `ant` from the src/gwt folder. Ant is configured with `build.xml`.
 - Provides a proxy which which you can later invoke `.get()` to create/fetch the actual dependency, breaking the loop
 
 ### Dependency Injection and Pro Features
+
 - RStudio Pro/Workbench-only GWT UI uses dependency injection to inject a stub for open-source, and an implementation for Pro. Files to watch out for are those ending in `*Overlay.java` and `*Pro.java
 - Compare `RStudioGinModuleOverlay.java` in the open-source and pro repos
 
+## EventBus Pattern
 
+- EventBus allows one part of code to fire strongly typed events, and other code to subscribe to receiving those events
+- The sender and receiver are unaware of each other's actual identity; the EventBus acts as an intermediary
+- The EventBus is a singleton available via dependency injector
+- To define an event, create a class that extends `GwtEvent<>`; lots of examples in the code
+
+### EventBus: sending
+- Given an event such as: `public class ShowErrorMessageEvent extends GwtEvent<ShowErrorMessageEvent.Handler>`
+- `eventBus_.dispatchEvent(new ShowErrorMessageEvent(errorMessage));`
+
+### EventBus: receiving
+
+```
+public class Foo implements ShowErrorMessageEvent.Handler {
+   @Inject public Foo(GlobalDisplay globalDisplay) {
+      this.disp_ = globalDisplay;
+      eventBus.addHandler(ShowErrorMessageEvent.TYPE, this);
+   }
+   public void onShowErrorMessage(ShowErrorMessageEvent event) {
+      ErrorMessage errorMessage = event.getErrorMessage();
+      disp_.showErrorMessage(errorMessage.getTitle(), errorMessage.getMessage());
+   }
+   private final GlobalDisplay disp_;
+}
+```
