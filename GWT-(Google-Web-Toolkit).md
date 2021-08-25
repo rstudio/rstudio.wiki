@@ -123,7 +123,7 @@ void onShowAboutDialog() { … }
 
 - Note, the class implementing the handler must contain: `public interface Binder extends CommandBinder<Commands, SomeClass> {}`
 
-### Making RPC Calls
+## Making RPC Calls
 
 - The webpage can send messages to the rsession process, and receive an async response
 - Messages are defined in `RemoteServer.java`:
@@ -140,3 +140,12 @@ void onShowAboutDialog() { … }
 - Inspect these messages via the "Show Internal Request Log" command and/or the browser devtools network tab
 - Search for the name (e.g. "list_get") in the rsession C++ code to find implementation on that side
 
+## Receiving Messages from RSession
+- The rsession can send messages to the page; this is done via long-polling by the page via the `get_events` RPC call
+- The list of client events is in: `ClientEvent.java`
+- Handlers and dispatching happen in: `ClientEventDispatcher.java; typically by emitting an event via the EventBus.
+
+## Desktop Specific
+
+- The web page and the desktop process (e.g. RStudio.exe) can communicate with each other
+- [Discussed here](https://github.com/rstudio/rstudio/wiki/A-Beginner's-Guide-to-Writing-RStudio-IDE-Features#desktop-specific-communication-channels)
