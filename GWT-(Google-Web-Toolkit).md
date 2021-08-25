@@ -69,3 +69,8 @@ Build using `ant` from the src/gwt folder. Ant is configured with `build.xml`.
 - When encountered, defer actual creation of dependency until needed using the `Provider<>` helper
 - Provides a proxy which which you can later invoke `.get()` to create/fetch the actual dependency, breaking the loop
 
+### Dependency Injection and Pro Features
+- RStudio Pro/Workbench-only GWT UI uses dependency injection to inject a stub for open-source, and an implementation for Pro. Files to watch out for are those ending in `*Overlay.java` and `*Pro.java
+- Compare `RStudioGinModuleOverlay.java` in the open-source and pro repos
+
+
