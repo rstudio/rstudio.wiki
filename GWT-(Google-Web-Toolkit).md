@@ -4,7 +4,7 @@ This is a introductory/resource page for developers working on the RStudio GWT c
 
 - GWT aka "Google Web Toolkit", pronounced "gwit"
 - A toolkit for writing web applications
-  - A compiler to create optimizing JavaScript from Java sources
+  - A compiler to create optimized JavaScript from Java sources
   - A "dev-mode" watcher for "refresh the browser" incremental recompilation
   - Widget toolkit for creating desktop application-like user interfaces
   - RPC, internationalization, UI templates, code-generation, obfuscation, minification, resource bundling, etc.
