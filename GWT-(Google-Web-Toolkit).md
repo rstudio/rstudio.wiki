@@ -100,3 +100,25 @@ public class Foo implements ShowErrorMessageEvent.Handler {
    private final GlobalDisplay disp_;
 }
 ```
+
+## Command Handling
+
+- Commands are events triggered by the user, typically by clicking on a button or menu item, or hitting a keyboard shortcut
+- Defined in `Commands.cmd.xml`, for example:
+```
+   <cmd id="showAboutDialog"
+        label="About RStudio..."
+        menuLabel="A_bout RStudio"
+        rebindable="false"
+        windowMode="main"/>
+```
+- Must also create a corresponding entry in Commands.java: `public abstract AppCommand showAboutDialog();`
+
+- Handling a command is simple, add "on" to the command name and use `@Handler`:
+
+```
+@Handler
+void onShowAboutDialog() { … }
+```
+
+- Note, the class implementing the handler must contain: `public interface Binder extends CommandBinder<Commands, SomeClass> {}`
