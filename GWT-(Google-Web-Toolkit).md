@@ -58,7 +58,14 @@ Build using `ant` from the src/gwt folder. Ant is configured with `build.xml`.
   - `RStudioGinModule.java`
   - `RStudioGinModuleOverlay.java` (Pro-only)
   - `RStudioGinjector.java`
-- Hints that dependency injection is happening:
+- Clues that dependency injection is involved:
   - @Inject
   - @Singleton
   - RStudioGinjector.INSTANCE.getFoo()
+
+### Dependency Injection Circular References
+
+- A circular dependency between injected objects will hang RStudio
+- When encountered, defer actual creation of dependency until needed using the `Provider<>` helper
+- Provides a proxy which which you can later invoke `.get()` to create/fetch the actual dependency, breaking the loop
+
