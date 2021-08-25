@@ -149,3 +149,14 @@ void onShowAboutDialog() { … }
 
 - The web page and the desktop process (e.g. RStudio.exe) can communicate with each other
 - [Discussed here](https://github.com/rstudio/rstudio/wiki/A-Beginner's-Guide-to-Writing-RStudio-IDE-Features#desktop-specific-communication-channels)
+
+## UI Templates
+- GWT UI can be constructed programmatically, by allocating and connecting various Widget subclasses
+- Alternatively, the `.ui.xml` template format can be used to declaratively construct UI
+- For example, see `AskSecretDialog.ui.xml` and `AskSecretDialog.java`
+- http://www.gwtproject.org/doc/latest/DevGuideUiBinder.html
+
+## Unit Tests
+
+- https://github.com/rstudio/rstudio/wiki/GWT-Unit-Tests
+
