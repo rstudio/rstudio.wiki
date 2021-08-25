@@ -48,3 +48,17 @@ Build using `ant` from the src/gwt folder. Ant is configured with `build.xml`.
 - This simple bootstrap page loads the GWT Javascript, invoking the entrypoint `RStudio.onModuleLoad()` in `RStudio.java`
 - From here it determines which type of window this is in `RStudio.onDelayLoadApplication()`
 - For the main window, this ends up creating an `Application` object and invoking `Application.get()`
+
+## Dependency Injection (GIN)
+
+- Code makes extensive use of dependency injection via the GIN framework (a GWT-specific implementation of the Guice framework for Java)
+  - Repo: https://github.com/gwtplus/google-gin
+  - Tutorial: https://code.google.com/archive/p/google-gin/wikis/GinTutorial.wiki
+- Relevant files:
+  - `RStudioGinModule.java`
+  - `RStudioGinModuleOverlay.java` (Pro-only)
+  - `RStudioGinjector.java`
+- Hints that dependency injection is happening:
+  - @Inject
+  - @Singleton
+  - RStudioGinjector.INSTANCE.getFoo()
