@@ -42,3 +42,9 @@ Build using `ant` from the src/gwt folder. Ant is configured with `build.xml`.
   - `RStudioSuperDevMove.gwt.xml`
   - `RStudioTests.gwt.xml`
 
+## RStudio Startup
+
+- RStudio loads `src/gwt/www/index.htm`
+- This simple bootstrap page loads the GWT Javascript, invoking the entrypoint `RStudio.onModuleLoad()` in `RStudio.java`
+- From here it determines which type of window this is in `RStudio.onDelayLoadApplication()`
+- For the main window, this ends up creating an `Application` object and invoking `Application.get()`
