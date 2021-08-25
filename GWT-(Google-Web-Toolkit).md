@@ -1,1 +1,44 @@
-# Coming Soon!
+# GWT
+
+This is a introductory/resource page for developers working on the RStudio GWT code.
+
+- GWT aka "Google Web Toolkit", pronounced "gwit"
+- A toolkit for writing web applications
+  - A compiler to create optimizing JavaScript from Java sources
+  - A "dev-mode" watcher for "refresh the browser" incremental recompilation
+  - Widget toolkit for creating desktop application-like user interfaces
+  - RPC, internationalization, UI templates, code-generation, obfuscation, minification, resource bundling, etc.
+- Originally released by Google in 2006, open-sourced in 2013
+- Docs, tutorials: http://www.gwtproject.org/
+- Source code: https://github.com/gwtproject
+
+In the early 2000s, building large-scale AJAX web applications in JavaScript was tough. The language was immature, and the tooling even more so. Google created GWT so developers could leverage existing Java tooling to build large scale applications.
+
+## Tools Needed
+
+- JDK 8, 11, or 14
+  - `javac -version` to see version; set JAVA_HOME env variable if necessary to target a particular JDK
+- A Java editor such as Eclipse or VSCode
+- ant (https://ant.apache.org/)
+
+## Building
+
+Build using `ant` from the src/gwt folder. Ant is configured with `build.xml`.
+
+- `ant` (full optimized build, takes a long time)
+- `ant draft` (full build without most optimizations, significantly faster, though still slow)
+- `ant devmode` (RStudio Server dev mode <-- best way to work, only available on Mac and Linux)
+- `ant desktop` (RStudio Desktop dev mode)
+- `ant unittest`
+
+## GWT Modules
+
+- A named set of instructions to the GWT compiler
+- Defined in files with `.gwt.xml` extension
+- Definitions corresponding to the ant targets found at `rstudio/src/org/rstudio/studio`:
+  - `RStudio.gwt.xml`
+  - `RStudioDesktopSuperDevMode.gwt.xml`
+  - `RStudioDraft.gwt.xml`
+  - `RStudioSuperDevMove.gwt.xml`
+  - `RStudioTests.gwt.xml`
+
