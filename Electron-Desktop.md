@@ -1,14 +1,3 @@
-* [Background](#background)
-* [Dependencies](#dependencies)
-* [Source Code Organization](#source-code-organization)
-* [Coding Conventions](#coding-conventions)
-* [Error Handling](#error-handling)
-* [Unit Tests](#unit-tests)
-* [Integration Tests](#integration-tests)
-* [Command Summary](#command-summary)
-* [Running Without Full Dev Environment](#running-without-full-dev-environment)
-* [Builds](#builds)
-
 # Background
 
 As discussed in [Understanding the Architecture](https://github.com/rstudio/rstudio/wiki/A-Beginner's-Guide-to-Writing-RStudio-IDE-Features#understanding-the-architecture), the RStudio IDE is a single-page web application.
