@@ -122,3 +122,21 @@ void onShowAboutDialog() { … }
 ```
 
 - Note, the class implementing the handler must contain: `public interface Binder extends CommandBinder<Commands, SomeClass> {}`
+
+### Making RPC Calls
+
+- The webpage can send messages to the rsession process, and receive an async response
+- Messages are defined in `RemoteServer.java`:
+
+```
+ private static final String LIST_GET = "list_get";
+ @Override
+ public void listGet(String listName,
+       ServerRequestCallback<JsArrayString> requestCallback) {
+    sendRequest(RPC_SCOPE, LIST_GET, listName, requestCallback);
+ }
+```
+
+- Inspect these messages via the "Show Internal Request Log" command and/or the browser devtools network tab
+- Search for the name (e.g. "list_get") in the rsession C++ code to find implementation on that side
+
