@@ -160,3 +160,15 @@ void onShowAboutDialog() { … }
 
 - https://github.com/rstudio/rstudio/wiki/GWT-Unit-Tests
 
+## JavaScript Interop
+
+- RStudio consumes several JavaScript libraries, including Ace (text editor) and xterm.js (terminal emulator)
+- Integration with JavaScript either with JSNI (JavaScript Native Interface; the older technique) or JSInterop
+- Most of RStudio uses JSNI
+- JSNI: http://www.gwtproject.org/doc/latest/DevGuideCodingBasicsJSNI.html
+- JSInterop: http://www.gwtproject.org/doc/latest/DevGuideCodingBasicsJsInterop.html
+
+## RStudio GWT Patches
+
+- We maintain a fork of GWT 2.9, primarily containing accessibility fixes and a few other small tweaks
+- See this README for details: https://github.com/rstudio/rstudio/blob/main/src/gwt/tools/build-gwt-README.md
