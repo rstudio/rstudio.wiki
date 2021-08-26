@@ -91,8 +91,6 @@ Consult `package.json` for the full list of available `yarn` commands. Most comm
 * `yarn testint` -- run integration tests
 * `yarn clean` -- delete build output and package output
 
-You can pass command-line arguments to the IDE via `yarn start`, for example: `yarn start --log-level=debug` to see more logging.
-
 # Running Without Full Dev Environment
 
 You still need `yarn` and `node.js` as described earlier, and `git` and `R` itself, but not the C++ or Java tools.
