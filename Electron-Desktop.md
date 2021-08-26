@@ -16,6 +16,8 @@ There is a way to create a runnable build of the Electron Desktop without the fu
 
 The Electron components only require that you have `yarn` and `node.js` installed and on the path. The version of `yarn` installed by the dependency scripts is fine. Recommend using the current LTS version of [node.js](https://nodejs.org/en/), currently 14.x. This isn't strictly necessary but it does match the version bundled with Electron. Consider using a [node version manager](https://github.com/nvm-sh/nvm) if you need to maintain multiple versions.
 
+As with any Electron/node project, just go into the `src/node/desktop` folder and run `yarn` to install dependencies.
+
 # Source Code Organization
 
 ```
