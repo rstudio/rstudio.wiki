@@ -26,7 +26,8 @@ src/node/desktop
     src/
         core/     (utilities ported from C++ src/cpp/core and shared_core)
         main/     (main process code ported from src/desktop)
-        renderer/ (renderer process bridge code, see below)
+        renderer/ (main window renderer process code)
+        ui/       (other renderer process entrypoints)
     test/
         int/      (integration tests using Playwright and mocha.js)
         unit/     (unit tests using mocha.js)
@@ -37,7 +38,7 @@ src/node/desktop
     yarn.lock
 ```
    
-The Electron code mirrors the structure of the C++ version.
+The Electron code roughly mirrors the structure of the C++ version.
 
 Code needed from the shared `core` C++ project has been rewritten, and lives under `core`. Nothing in `core` should depend on Electron, but can depend on node.js. This will make it easier to reuse this core code in other node.js-based projects in the future.
 
