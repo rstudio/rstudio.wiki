@@ -146,16 +146,56 @@ Set the copyright date to the current year. We update it once a year with a scri
 
 Unless otherwise specified based on all of the above C++ standards
 
-- Use all caps for constants (rather than k prefix with mixed case)
-- Use get prefix for instance accessors for consistency with Java libraries and GWT
-- Private members should appear at the bottom of the class declaration
-- Anonymous inner classes should start on their own line (indented 1 indent level from line above)
-- Avoid using wildcard imports
-- Where possible, compare objects for equality using their equals method rather than the == operator. The latter delegates to JavaScript’s == operator, which for non-intrinsic types checks whether two objects are the same instance rather than the same value.
+- Use `ALL_CAPS` for constants (rather than k prefix with mixed case)
+  ```java
+   public static final RWebContentFileType RMARKDOWN =
+         new RWebContentFileType("r_markdown", "R Markdown", EditorLanguage.LANG_RMARKDOWN,
+                              ".Rmd", new ImageResource2x(ICONS.iconRmarkdown2x()), true, true, true);
+  ```
+- Use `get` prefix for instance accessors for consistency with Java libraries and GWT
+  ```java
+   private String path;
+   public String getPath()
+   {
+      return path;
+   }
+  ```
+- `private` members should appear at the bottom of the class declaration
+- Anonymous inner classes should start on their own line
+  ```java
+   openCommands.addCommand(new SerializedCommand()
+   {
+      @Override
+      public void onExecute(final Command continuation)
+      {
+         paneManager_.openFileInNewColumn(item, continuation);
+      }
+   });
+  ```
+- Avoid using wildcard (`org.path.to.package.*`) imports
+- Where possible, compare objects for equality using their `equals` method rather than the `==` operator. The latter delegates to JavaScript’s `==` operator, which for non-intrinsic types checks whether two objects are the same instance rather than the same value.
+  ```java
+   if (ext.equals(".htm") || ext.equals(".html") || ext.equals(".nb.html"))
+   {
+      ...
+   }
+  ```
+- ```java 
+   // Non-block style comments are preferred. 
+
+   // In multi-line comments, each line 
+   // should be commented without using a block.
+  ```
+- If commenting a function, then prefer [javadoc-style](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html) blocks.
 
 ### Iterating
 When iterating over a collection that implements the Iterable interface it is preferred to use Java 8's foreach syntax.
-`for (Object obj : Collection c) {...}`
+```java
+   for (Object obj : Collection c) 
+   {
+      ...
+   }
+```
 
 ## Regular Expressions
 
