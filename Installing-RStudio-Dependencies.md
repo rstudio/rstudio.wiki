@@ -128,11 +128,14 @@ You should switch to this directory and then execute:
 
 Note that this script requires [Homebrew](http://brew.sh/).
 
+Also Note: As part of the `install-dependencies-osx` script, `brew` will install both `ant` and `openjdk@11`. As of 10/20/2021, `ant v1.10.11` will install `openjdk@17` as a dependency, which is incompatible with GWT. If you run into GWT compile issues, make sure `JAVA_HOME` is set to use JDK 8 or 11, for example you can set it to 11 by running ``export JAVA_HOME=`/usr/libexec/java_home -v 11` `` (or adding it to your `.zshrc`)
+
 ### Java Tools
 
-In order to build the RStudio client GWT code, you need a JDK as well as the Ant build tool. You can install Java 8 from the following URL (note that Java 9 and 10 are currently unsupported):
+In order to build the RStudio client GWT code, you need a JDK as well as the Ant build tool. You can install Java 8 or 11 from the following URL (note that Java 9, 10, and 17 are currently unsupported):
 
 - <http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html>
+- <https://www.oracle.com/java/technologies/downloads/#java11>
 
 Next, you can install Ant from one of the following URLs:
 
