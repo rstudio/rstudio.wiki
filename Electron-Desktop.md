@@ -12,10 +12,6 @@ The majority of the user interface (the JavaScript-based single-page application
 
 To build and run the Electron desktop from the ground up, a full RStudio development environment is needed (Qt is not needed, though), and you need to have built the native components such as "rsession" and run the GWT compiler (or have `ant desktop` running).
 
-There is a way to create a runnable build of the Electron Desktop without the full dev stack, see [Running Without Full Dev Environment](https://github.com/rstudio/rstudio/wiki/Electron-Desktop#running-without-full-dev-environment-mac-only). This can be used for authoring [integration tests](https://github.com/rstudio/rstudio/wiki/Electron-Desktop#integration-tests).
-
-The Electron components only require that you have `yarn` and `node.js` installed and on the path. The version of `yarn` installed by the dependency scripts is fine. Recommend using the current LTS version of [node.js](https://nodejs.org/en/), currently 14.x. This isn't strictly necessary but it does match the version bundled with Electron. Consider using a [node version manager](https://github.com/nvm-sh/nvm) if you need to maintain multiple versions.
-
 As with any Electron/node project, just go into the `src/node/desktop` folder and run `yarn` to install dependencies.
 
 # Source Code Organization
@@ -90,30 +86,6 @@ Consult `package.json` for the full list of available `yarn` commands. Most comm
 * `yarn test` -- run unit tests
 * `yarn testint` -- run integration tests
 * `yarn clean` -- delete build output and package output
-
-# Running Without Full Dev Environment
-
-You still need `yarn` and `node.js` as described earlier, and `git` and `R` itself, but not the C++ or Java tools.
-
-## Mac
-* clone the rstudio repo (for this example, assuming to `~/rstudio`)
-* install a recent daily build of `RStudio.app` to `/Applications`
-* in the `~/rstudio/src/node/desktop` folder, run `./scripts/update-yarn`
-* then `./scripts/mac-package`
-
-This will build and package RStudio.app, pulling in the non-Electron bits from the RStudio.app in /Applications. When done, it will display a Finder window where you can run RStudio.app. You can also run via `./scripts/mac-package --start`.
-
-Once done, you can run the integration tests via `yarn testint` and it will use the package build.
-
-## Windows
-* clone the rstudio repo (for this example, assuming to `~/rstudio`)
-* install a recent daily build of `RStudio.exe` to default location in `Program Files`
-* in the `~/rstudio/src/node/desktop` folder, run `./scripts/update-yarn`
-* then `yarn win-package`
-
-This will build and package RStudio for Windows, pulling in the non-Electron bits from the installed daily build. The result is in:
-
-`~rstudio\src\node\desktop\package\RStudio-win32-x64\RStudio.exe`
 
 # Builds
 
