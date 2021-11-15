@@ -16,7 +16,7 @@ If you're comfortable setting up an Intel Mac for RStudio development, here are 
 ## Preliminaries
 
 - (terminal): `/usr/sbin/softwareupdate --install-rosetta --agree-to-license`
-- Install XCode from the Mac App Store (Qt SDK won't install without this)
+- Install XCode from the Mac App Store (Qt SDK won't install without this, and installing only the command-line tools isn't sufficient)
 - Launch XCode once and accept license, wait for it to install components
 - Install Qt 5.12.8 via "Download the Qt Online Installer" near bottom of https://www.qt.io/download-open-source
     - Use the default installation folder (~/Qt)
