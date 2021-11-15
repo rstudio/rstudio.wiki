@@ -8,12 +8,13 @@ How to go from a clean M1 Mac to an RStudio IDE development machine.
 
 - (terminal): `/usr/sbin/softwareupdate --install-rosetta --agree-to-license`
 - Install XCode from the Mac App Store (Qt SDK won't install without this)
-- Launch XCode once and accept license
+- Launch XCode once and accept license, wait for it to install components
 - (terminal): `xcode-select --install`
-- Install preferred browser if not using Safari
-- Install Qt 5.12.8 via the open-source online installer at https://qt.io
-    - When you reach the "Select Components" screen, you won't see version 5.12.8 until you check "LTS" and click Refresh
-    - Select the MacOS and QtWebEngine components
+- Install Qt 5.12.8 via "Download the Qt Online Installer" near bottom of https://www.qt.io/download-open-source
+    - Use the default installation folder (~/Qt)
+    - Select "Custom installation"
+    - On "Select Components" screen, select Archive then click Filter button, otherwise you won't see version 5.12.8
+    - Find Qt 5.12.8, expand it, and select the `macOS` and `Qt WebEngine` components
 
 ## Summary of Differences from Intel Machine Setup
 
