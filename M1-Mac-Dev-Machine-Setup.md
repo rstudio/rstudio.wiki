@@ -2,7 +2,7 @@
 
 # M1 Mac Dev Machine Setup
 
-How to go from a clean M1 Mac to an RStudio IDE development machine. This will enable building and debugging RStudio Server and RStudio Desktop.
+How to go from a clean M1 Mac to an RStudio IDE development machine. This will enable building and debugging RStudio Server and RStudio Desktop (both QtWebEngine and Electron flavors).
 
 ## Preliminaries
 
