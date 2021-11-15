@@ -8,8 +8,8 @@ How to go from a clean M1 Mac to an RStudio IDE development machine. This will e
 
 If you're comfortable setting up an Intel Mac for RStudio development, here are the differences:
 
-- Homebrew package manager (https://brew.sh/) must be installed twice; once for M1, once for Intel (works but presumably slower)
-- Native M1 JDK 11 not available via Homebrew, must install manually unless you just want to use Intel Java via Rosetta2
+- Homebrew package manager (https://brew.sh/) must be installed twice; once for M1, once for Intel
+- Native M1 JDK 11 not available via Homebrew, must install manually unless you just want to use Intel Java via Rosetta2 (works but presumably slower)
 - RStudio Server can be built and executed entirely M1 native
 - RStudio Desktop can only be built for Intel (Qt limitation)
 
