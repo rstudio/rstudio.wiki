@@ -2,7 +2,7 @@
 
 # M1 Mac Dev Machine Setup
 
-How to go from a clean M1 Mac to an RStudio IDE development machine.
+How to go from a clean M1 Mac to an RStudio IDE development machine. This will enable building and debugging RStudio Server and RStudio Desktop.
 
 ## Preliminaries
 
@@ -15,7 +15,72 @@ How to go from a clean M1 Mac to an RStudio IDE development machine.
     - On "Select Components" screen, select Archive then click Filter button, otherwise you won't see version 5.12.8
     - Find Qt 5.12.8, expand it, and select the `macOS` and `Qt WebEngine` components
 
+## Homebrew
+
+- Install using command shown at https://brew.sh; when it completes, execute the two suggested commands to ensure "brew" is on the path
+- Run the install command again, prefixed with `arch -x86_64` to force it to install the Intel flavor
+- At this point confirm (in terminal) that `which brew` points to `/opt/homebrew/bin/brew`; this is the native M1 brew and is what you normally want to use
+
+## Clone Repo
+
+- configure "git" the way you like it
+- go to https://github.com/rstudio/rstudio and clone the repo (steps below assume you cloned to ~/rstudio but that's not required)
+
+## Install dependencies
+
+- (one time), create folder `/opt/rstudio-tools` and chown it to your own account
+- `cd ~/rstudio/dependencies/osx`
+- `install-dependencies-osx`
+
+## Install JDK11 (native M1)
+
+- M1 native JDK11 is not currently available via Homebrew; must install manually; you _can_ use an Intel JDK11, but GWT builds will take longer
+- https://www.azul.com/downloads/?package=jdk
+- find JDK-11 for macOS ARM 64-bit, download the `.dmg` and install it
+
+## Building and running the Dev Server
+
+- This is normally how you want to work; only build RStudio Desktop if you are making desktop-specific changes (fairly rare)
+
+### RServer and RSession (native C++ components)
+
+- `cd ~/rstudio/src`
+- `mkdir build`
+- `cd build`
+- `cmake ../cpp -DRSTUDIO_TARGET=Server -GNinja`
+- `ninja`
+- `./rserver-dev` and leave it running
+- code changes to the rserver process (src/cpp/server) require you to stop it, recompile with `ninja`, and run it again
+- changes to the rsession process (src/cpp/session) require you to stop existing session(s), recompile, and start a new session (no need to stop the rserver)
+
+### GWT UI (Java sources transpiled to JavaScript)
+
+- In another terminal...
+- `cd ~/rstudio/src/gwt`
+- `./ant devmode`
+- Once the "GWT Development Mode" window appears, and the button "Launch Default Browser" is available, load http://localhost:8787 in web browser
+- You can now sign-in and run RStudio Server
+- GWT code changes (src/gwt/...) will recompile on demand when you refresh the web browser
+
+## Building RStudio Desktop (QtWebEngine)
+
+- this can only be built for Intel; Qt itself is only available for Intel Mac
+- `mkdir ~/rstudio/src/build-desktop`
+- `cd ~/rstudio/src/build-desktop`
+- `/usr/local/bin/cmake ../cpp -DRSTUDIO_TARGET=Desktop`
+- `ninja`
+
+### Running RStudio Desktop
+
+- cd `~/rstudio/src/gwt`
+- `./ant desktop`
+- Once the "GWT Development Mode" window appears...
+- `cd ~/rstudio/src/build-desktop`
+- `./rstudio-dev`
+
 ## Summary of Differences from Intel Machine Setup
 
 - Homebrew package manager (https://brew.sh/) must be installed twice; once for M1, once for Intel
-- M1 native JDK11 is not currently available via Homebrew; must install manually; you _can_ use an Intel JDK11, but GWT builds will take longer
+- Native M1 JDK 11 not available via Homebrew, must install manually
+- RStudio Server can be built and executed entirely M1 native
+- RStudio Desktop can only be built for Intel (Qt limitation)
