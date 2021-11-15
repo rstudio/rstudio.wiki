@@ -4,6 +4,15 @@
 
 How to go from a clean M1 Mac to an RStudio IDE development machine. This will enable building and debugging RStudio Server and RStudio Desktop (both QtWebEngine and Electron flavors).
 
+## Summary of Differences from Intel Machine Setup
+
+If you're comfortable setting up an Intel Mac for RStudio development, here are the differences:
+
+- Homebrew package manager (https://brew.sh/) must be installed twice; once for M1, once for Intel (works but presumably slower)
+- Native M1 JDK 11 not available via Homebrew, must install manually unless you just want to use Intel Java via Rosetta2
+- RStudio Server can be built and executed entirely M1 native
+- RStudio Desktop can only be built for Intel (Qt limitation)
+
 ## Preliminaries
 
 - (terminal): `/usr/sbin/softwareupdate --install-rosetta --agree-to-license`
@@ -31,6 +40,7 @@ How to go from a clean M1 Mac to an RStudio IDE development machine. This will e
 - (one time), create folder `/opt/rstudio-tools` and chown it to your own account
 - `cd ~/rstudio/dependencies/osx`
 - `install-dependencies-osx`
+- Good idea to re-run that script after each git pull (it doesn't take nearly as long on subsequent runs)
 
 ## Install JDK11 (native M1)
 
@@ -81,10 +91,3 @@ How to go from a clean M1 Mac to an RStudio IDE development machine. This will e
 ## Building and running Electron Desktop
 
 - work in progress
-
-## Summary of Differences from Intel Machine Setup
-
-- Homebrew package manager (https://brew.sh/) must be installed twice; once for M1, once for Intel
-- Native M1 JDK 11 not available via Homebrew, must install manually
-- RStudio Server can be built and executed entirely M1 native
-- RStudio Desktop can only be built for Intel (Qt limitation)
