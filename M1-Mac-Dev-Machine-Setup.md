@@ -91,3 +91,9 @@ If you're comfortable setting up an Intel Mac for RStudio development, here are 
 ## Building and running Electron Desktop
 
 - work in progress
+
+## Package Build
+
+A "package build" is what is produced by the official build. On Mac it creates a DMG containing the Intel version of desktop, and both the Intel and M1 versions of the rsession binary.
+
+- TODO document doing this on an M1 dev machine (for debugging the package build process itself)
