@@ -78,6 +78,10 @@ How to go from a clean M1 Mac to an RStudio IDE development machine. This will e
 - `cd ~/rstudio/src/build-desktop`
 - `./rstudio-dev`
 
+## Building and running Electron Desktop
+
+- work in progress
+
 ## Summary of Differences from Intel Machine Setup
 
 - Homebrew package manager (https://brew.sh/) must be installed twice; once for M1, once for Intel
