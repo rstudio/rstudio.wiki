@@ -37,7 +37,6 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 
 ## Install dependencies
 
-- (one time), create folder `/opt/rstudio-tools` and chown it to your own account
 - `cd ~/rstudio/dependencies/osx`
 - `install-dependencies-osx`
 - Good idea to re-run that script after each git pull (it doesn't take nearly as long on subsequent runs)
