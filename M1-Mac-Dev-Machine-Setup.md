@@ -114,8 +114,8 @@ For GWT, either use `ant desktop` or the results of `ant` or `ant draft`.
 A "package build" is what is produced by the official build. On Mac, by default, it creates a DMG containing the Intel version of desktop, and both the Intel and M1 versions of the rsession binary.
 
 - `cd ~/rstudio/package/osx`
-- ./make-package
+- `./make-package`
 
 To produce the Electron package:
 
-- ./make-package --rstudio-target=Electron
+- `./make-package --rstudio-target=Electron`
