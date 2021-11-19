@@ -6,12 +6,12 @@ How to go from a clean M1 Mac to an RStudio IDE development machine. This will e
 
 ## Summary of Differences from Intel Machine Setup
 
-If you're comfortable setting up an Intel Mac for RStudio development, here are the differences:
+If you're familiar with setting up an Intel Mac for RStudio development, here are the differences:
 
 - Homebrew package manager (https://brew.sh/) must be installed twice; once for M1, once for Intel
-- Native M1 JDK 11 [not available via Homebrew](https://github.com/AdoptOpenJDK/homebrew-openjdk/issues/530), must install manually unless you just want to use Intel Java via Rosetta2 (works but presumably slower)
-- RStudio Server can be built and executed entirely M1 native
-- RStudio Desktop can only be built for Intel (Qt limitation)
+- Native M1 JDK 11 [not available via Homebrew](https://github.com/AdoptOpenJDK/homebrew-openjdk/issues/530), so must install manually unless you just want to use Intel Java via Rosetta2 (works but significantly slower)
+- RStudio Server and Electron desktop can be built and executed entirely M1 native
+- RStudio Desktop (Qt) can only be built for Intel (Qt limitation)
 
 ## Preliminaries
 
@@ -75,9 +75,10 @@ If you're comfortable setting up an Intel Mac for RStudio development, here are 
 ## Building RStudio Desktop (QtWebEngine)
 
 - this can only be built for Intel; Qt itself is only available for Intel Mac
-- `mkdir ~/rstudio/src/build-desktop`
-- `cd ~/rstudio/src/build-desktop`
-- `/usr/local/bin/cmake ../cpp -DRSTUDIO_TARGET=Desktop`
+- the trick is to run the Intel version of cmake when generating the build
+- `mkdir ~/rstudio/src/qt-desktop`
+- `cd ~/rstudio/src/qt-desktop`
+- `/usr/local/bin/cmake ../cpp -DRSTUDIO_TARGET=Desktop -GNinja`
 - `ninja`
 
 ### Running RStudio Desktop
@@ -85,15 +86,36 @@ If you're comfortable setting up an Intel Mac for RStudio development, here are 
 - cd `~/rstudio/src/gwt`
 - `./ant desktop`
 - Once the "GWT Development Mode" window appears...
-- `cd ~/rstudio/src/build-desktop`
+- `cd ~/rstudio/src/qt-desktop`
 - `./rstudio-dev`
 
-## Building and running Electron Desktop
+## Building Electron Desktop
 
-- work in progress
+The Electron desktop can be built entirely M1 native (unlike Qt desktop).
+
+Any generated build of the native code should be sufficient (RSTUDIO_TARGET=Server, Desktop, Electron, or the default), but "officially":
+
+- `cd ~/rstudio/src`
+- `mkdir build`
+- `cd build`
+- `cmake ../cpp -DRSTUDIO_TARGET=Electron -GNinja`
+- `ninja`
+
+For GWT, either use `ant desktop` or the results of `ant` or `ant draft`.
+
+### Running Electron desktop
+
+- `cd ~/rstudio/src/node/desktop`
+- `yarn`
+- `yarn start`
 
 ## Package Build
 
-A "package build" is what is produced by the official build. On Mac it creates a DMG containing the Intel version of desktop, and both the Intel and M1 versions of the rsession binary.
+A "package build" is what is produced by the official build. On Mac, by default, it creates a DMG containing the Intel version of desktop, and both the Intel and M1 versions of the rsession binary.
 
-- TODO document doing this on an M1 dev machine (for debugging the package build process itself)
+- `cd ~/rstudio/package/osx`
+- ./make-package
+
+To produce the Electron package:
+
+- ./make-package --rstudio-target=Electron
