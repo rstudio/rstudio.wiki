@@ -4,6 +4,8 @@
 
 How to go from a clean M1 Mac to an RStudio IDE development machine. This will enable building and debugging RStudio Server and RStudio Desktop (both QtWebEngine and Electron flavors).
 
+These steps can also be used on an Intel Mac; just leave out the parts annotated with (M1 Only).
+
 ## Summary of Differences from Intel Machine Setup
 
 If you're familiar with setting up an Intel Mac for RStudio development, here are the differences:
@@ -15,7 +17,7 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 
 ## Preliminaries
 
-- Install Rosetta2 so Intel binaries will work. You will be prompted to do this when necessary, but I like to get it out of the way up front. From the terminal: `/usr/sbin/softwareupdate --install-rosetta --agree-to-license`
+- (M1 Only) Install Rosetta2 so Intel binaries will work. You will be prompted to do this when necessary, but I like to get it out of the way up front. From the terminal: `/usr/sbin/softwareupdate --install-rosetta --agree-to-license`
 - Install the XCode command-line tools (C++ compiler and friends), from the terminal: `xcode-select --install`
 - Install Qt 5.12.8 via "Download the Qt Online Installer" near bottom of https://www.qt.io/download-open-source
     - As of this writing, the installer warns that you need to install XCode and the command-line tools. You already installed the command-line tools and can ignore this erroneous warning.
@@ -26,9 +28,11 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 
 ## Homebrew
 
-- Install using command shown at https://brew.sh; when it completes, execute the two suggested commands to ensure "brew" is on the path
-- Run the install command again, prefixed with `arch -x86_64` to force it to install the Intel flavor
-- At this point confirm (in terminal) that `which brew` points to `/opt/homebrew/bin/brew`; this is the native M1 brew and is what you normally want to use
+- Install using command shown at https://brew.sh; when it completes
+    - (M1 Only) execute the two suggested commands at end of setup to ensure "brew" is on the path
+- (M1 Only) Run the install command again, prefixed with `arch -x86_64` to force it to install the Intel flavor
+- (M1 Only) At this point confirm (in terminal) that `which brew` points to `/opt/homebrew/bin/brew`; this is the native M1 brew and is what you normally want to use
+    - (M1 Only) If /usr/local/bin is first on the path you will need to adjust your path to put /opt/homebrew/bin first
 
 ## Clone Repo
 
