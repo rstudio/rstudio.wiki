@@ -15,7 +15,7 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 
 ## Preliminaries
 
-- (terminal): `/usr/sbin/softwareupdate --install-rosetta --agree-to-license`
+- Install Rosetta2 so Intel binaries will work. You will be prompted to do this when necessary, but I like to get it out of the way up front. From the terminal: `/usr/sbin/softwareupdate --install-rosetta --agree-to-license`
 - Install XCode from the Mac App Store (Qt SDK won't install without this, and installing only the command-line tools isn't sufficient)
 - Launch XCode once and accept license, wait for it to install components
 - Install Qt 5.12.8 via "Download the Qt Online Installer" near bottom of https://www.qt.io/download-open-source
