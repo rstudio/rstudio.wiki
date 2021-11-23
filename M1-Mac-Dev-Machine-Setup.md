@@ -43,6 +43,7 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 
 - `cd ~/rstudio/dependencies/osx`
 - `install-dependencies-osx`
+- The initial run takes a long time and may prompt you for credentials along the way
 - Good idea to re-run that script after each git pull (it doesn't take nearly as long on subsequent runs)
 
 ## Building and running the Dev Server
