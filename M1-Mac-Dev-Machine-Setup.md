@@ -11,7 +11,6 @@ These steps can also be used on an Intel Mac; just leave out the parts annotated
 If you're familiar with setting up an Intel Mac for RStudio development, here are the differences:
 
 - Homebrew package manager (https://brew.sh/) must be installed twice; once for M1, once for Intel
-- Homebrew currently [doesn't install a native M1 JDK11](https://github.com/AdoptOpenJDK/homebrew-openjdk/issues/530), only an Intel JDK. This works fine, but is significantly slower in building GWT. If you want better performance for this step you can manually install an M1 JDK.
 - RStudio Server and Electron desktop can be built and executed entirely M1 native
 - RStudio Desktop (Qt) can only be built for Intel (Qt limitation)
 
@@ -45,12 +44,6 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 - `cd ~/rstudio/dependencies/osx`
 - `install-dependencies-osx`
 - Good idea to re-run that script after each git pull (it doesn't take nearly as long on subsequent runs)
-
-## Install JDK11 (native M1)
-
-- M1 native JDK11 is not currently available via Homebrew; must install manually; you _can_ use an Intel JDK11, but GWT builds will take longer
-- https://www.azul.com/downloads/?package=jdk
-- find JDK-11 for macOS ARM 64-bit, download the `.dmg` and install it
 
 ## Building and running the Dev Server
 
