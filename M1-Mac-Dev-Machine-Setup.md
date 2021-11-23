@@ -103,7 +103,9 @@ To build and execute RStudio Electron, you must have node.js and yarn installed 
 
 ### Building Electron Desktop
 
-Any generated build of the native code should be sufficient (RSTUDIO_TARGET=Server, Desktop, Electron, or the default), but "officially":
+In developer mode, the Electron Desktop requires you have a native build of the C++ code. So, M1 on an M1 machine, Intel on an Intel machine. Thus a Qt desktop build as described above does not meet this requirement on an M1 machine.
+
+The most direct way is:
 
 - `cd ~/rstudio/src`
 - `mkdir build`
