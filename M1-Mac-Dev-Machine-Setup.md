@@ -55,6 +55,7 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 - `cd ~/rstudio/src`
 - `mkdir build-server`
 - `cd build-server`
+- Note: important that you name this folder `build` or `build-*`
 - `cmake ../cpp -DRSTUDIO_TARGET=Server -GNinja`
 - `ninja`
 - `./rserver-dev` and leave it running
