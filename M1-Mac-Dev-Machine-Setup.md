@@ -58,8 +58,8 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 ### RServer and RSession (native C++ components)
 
 - `cd ~/rstudio/src`
-- `mkdir build`
-- `cd build`
+- `mkdir build-server`
+- `cd build-server`
 - `cmake ../cpp -DRSTUDIO_TARGET=Server -GNinja`
 - `ninja`
 - `./rserver-dev` and leave it running
@@ -79,8 +79,8 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 
 - this can only be built for Intel; Qt itself is only available for Intel Mac
 - the trick is to run the Intel version of cmake when generating the build
-- `mkdir ~/rstudio/src/qt-desktop`
-- `cd ~/rstudio/src/qt-desktop`
+- `mkdir ~/rstudio/src/build-desktop`
+- `cd ~/rstudio/src/build-desktop`
 - `/usr/local/bin/cmake ../cpp -DRSTUDIO_TARGET=Desktop -GNinja`
 - `ninja`
 
@@ -89,7 +89,7 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 - cd `~/rstudio/src/gwt`
 - `./ant desktop`
 - Once the "GWT Development Mode" window appears...
-- `cd ~/rstudio/src/qt-desktop`
+- `cd ~/rstudio/src/build-desktop`
 - `./rstudio-dev`
 
 ## Building Electron Desktop
