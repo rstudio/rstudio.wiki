@@ -68,7 +68,7 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 - `cd ~/rstudio/src/gwt`
 - `./ant devmode`
 - Once the "GWT Development Mode" window appears, and the button "Launch Default Browser" is available, load http://localhost:8787 in web browser
-- You can now sign-in and run RStudio Server
+- You can now sign-in and run RStudio Server (use the same credentials you use to login to the Mac)
 - GWT code changes (src/gwt/...) will recompile on demand when you refresh the web browser
 
 ## Building RStudio Desktop (QtWebEngine)
