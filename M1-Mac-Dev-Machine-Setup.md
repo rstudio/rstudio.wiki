@@ -74,7 +74,7 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 ## Building RStudio Desktop (QtWebEngine)
 
 - this can only be built for Intel; Qt itself is only available for Intel Mac
-- the trick is to run the Intel version of cmake when generating the build
+- the trick is to run the Intel version of cmake when generating the build (done below by using `/usr/local/bin/cmake`)
 - `mkdir ~/rstudio/src/build-desktop`
 - `cd ~/rstudio/src/build-desktop`
 - `/usr/local/bin/cmake ../cpp -DRSTUDIO_TARGET=Desktop -GNinja`
