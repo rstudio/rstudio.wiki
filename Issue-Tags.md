@@ -7,6 +7,7 @@ Every issue should fall into one of these categories.
 | ---           | ---                                                                        
 | `bug`         | Is a bug (something broken). Mutually exclusive with `enhancement`.           |
 | `enhancement` | Is a request for a new feature or improvement. Mutually exclusive with `bug`. |
+| 'developer'   | An internal tech-debt task that has no impact on the user.                    |
 
 Everything else that is posted as an issue -- questions, etc. -- should be closed, with a polite comment indicating the correct forum.
 
@@ -20,18 +21,21 @@ Everything else that is posted as an issue -- questions, etc. -- should be close
 
 ## Workflow
 
+Most of these tags are managed by Codetree for its columns.  For example, when moving an issue from 'in progress' to test, if you do that within Codetree, Codetree will automatically set the labels for you.  If you do it in Github, you'll need to add the 'test' label and remove the 'in progress' label.
+
 | tag            | meaning                                                                               |
 | ---            | ---                                                                                   |
+| `backlog`      | part of the release (milestone) but not part of the current sprint                    |
+| `current`      | Has been selected by the team for the current sprint, but not yet actively worked on. |
 | `in progress`  | Is actively being worked on by a developer.                                           |
 | `test`         | Developer work is complete; issue is being verified.                                  |
 | `repro needed` | Cannot be reproduced, but hope exists; waiting for additional info or repro attempts. |
-| `high`         | Is high priority.                                                                     |
-| `medium`       | Is medium priority.                                                                   |
-| `low`          | Is low priority.                                                                      |
+
 
 ## Platforms and Areas
 
 These tags should be used to indicate where the issue (or request) lies in the product. They are mutually exclusive in most cases.
+**This is out of date.**
 
 | tag              | meaning                                                                                  |
 | ---              | ---                                                                                      |
