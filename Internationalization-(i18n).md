@@ -39,6 +39,11 @@ Internationalization (on this page) refers to code techniques to make the IDE's 
 ## Electron UI Code
 
 * The new Electron-based RStudio desktop has some UI strings, and needs to be made localizable [tracked here(https://github.com/rstudio/rstudio/issues/10143)
-## R Code
 
-* TBD
+## Desktop Installer (Windows)
+
+* The RStudio installer for Windows is currently English-only
+
+## UI strings in R Code
+
+* NYI
