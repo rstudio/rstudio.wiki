@@ -8,7 +8,7 @@ Internationalization (on this page) refers to code techniques to make the IDE's 
 * Strings must not be composed in the code by string concatenation, even if those strings themselves are localizable; the order of a sentence or phrase is often quite different in various languages; use a numbered or named placeholder substitution technique appropriate to the source code languages / frameworks
 * Don't code runtime assumptions that UI text will have a certain hardcoded value (e.g. in "if" statements); either match against the localized string, or (better) have a different way to handle such things using non-visible attributes (CSS classes, element IDs, etc.)
 * Ideally, UI will automatically adapt to different UI text length and not be hardcoded to only fit the English text and/or localizers are provided a way to localize the actual layout (neither of these are currently implemented in much of the UI)
-* We are not localizing logging / diagnostics messages, nor our command-line utilities such as `rstudio-server`
+* We are not localizing logging / diagnostics messages, our command-line utilities such as `rstudio-server`, or our documentation
 
 ## GWT Code
 
