@@ -32,3 +32,13 @@ Internationalization (on this page) refers to code techniques to make the IDE's 
 * When you build GWT (e.g. `ant`), scripts will generate/update the English property and constants files (only if Commands.cmd.xml has been modified since those files were last generated)
 * Developers modifying Commands.cmd.xml are responsible for ensuring they have done a GWT build, and must commit the modified property and constants files along with Commands.cmd.xml; failure to do so will break the build (by design)
 
+## UI strings in C++ Code
+
+* There are strings surfaced in the UI that come from the rserver, rstudio desktop, and rsession; these are all C++ and currently we haven't enabled string localization for them
+
+## Electron UI Code
+
+* The new Electron-based RStudio desktop has some UI strings, and needs to be made localizable [tracked here(https://github.com/rstudio/rstudio/issues/10143)
+## R Code
+
+* TBD
