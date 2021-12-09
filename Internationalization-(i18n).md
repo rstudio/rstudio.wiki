@@ -1,0 +1,25 @@
+# Overview
+
+Internationalization (on this page) refers to code techniques to make the IDE's user-visible strings localizable into other languages. Other aspects of i18n such as date/time formats, currency symbols, sorting orders, icons and images containing "text", are not explicitly discussed here at this time.
+
+## General Concepts
+
+* User-visible strings must not be hardcoded in the source code; they must be stored in separate files (one set of such files per-language), and loaded at runtime from the appropriate language files based on users' desired UI language
+* Strings must not be composed in the code by string concatenation, even if those strings themselves are localizable; the order of a sentence or phrase is often quite different in various languages; use a numbered or named placeholder substitution technique appropriate to the source code languages / frameworks
+* Don't code runtime assumptions that UI text will have a certain hardcoded value (e.g. in "if" statements); either match against the localized string, or (better) have a different way to handle such things using non-visible attributes (CSS classes, element IDs, etc.)
+
+## GWT Code
+
+* For GWT, we use Java `.property` files, generally at each level of the Java namespace, and `Constants` and `Messages` interfaces (the latter if string has placeholders)
+* Eventually each `.property` file will have multiple instances, one per language with a language identifier in the filename, but there is only one Constants file for each set
+* Follow the many existing examples in the code; it's relatively straightforward
+* Example:
+    * [ClientWorkbenchConstants_en.properties](https://github.com/rstudio/rstudio/blob/main/src/gwt/src/org/rstudio/studio/client/workbench/ClientWorkbenchConstants_en.properties)
+    * [ClientWorkbenchConstants.java](https://github.com/rstudio/rstudio/blob/main/src/gwt/src/org/rstudio/studio/client/workbench/ClientWorkbenchConstants.java)
+    * [Usage example with placeholders](https://github.com/rstudio/rstudio/blob/a9098ab68f087082eb0bd0dbf4fec8b909f2bd18/src/gwt/src/org/rstudio/studio/client/workbench/Workbench.java#L415)
+    * [Usage example without placeholders](https://github.com/rstudio/rstudio/blob/a9098ab68f087082eb0bd0dbf4fec8b909f2bd18/src/gwt/src/org/rstudio/studio/client/workbench/Workbench.java#L592)
+* We aren't yet localizing the UIBinder files, but it can be done with property files as well
+* We also aren't providing localized versions of UI icons and images (we have several that contain text, so ideally these would eventually have per-language variants)
+* If you need leading whitespace in a localized string, one technique is to put a placeholder at the beginning and just pass in an empty string for that placeholder (.property strings ignore leading whitespace), e.g. "{0} Space before this"
+* [GWT i18n overview](http://www.gwtproject.org/doc/latest/DevGuideI18n.html)
+* [RStudio GWT i18n tools readme](https://github.com/rstudio/rstudio/blob/main/src/gwt/tools/i18n-helpers/README.md)
