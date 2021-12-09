@@ -1,6 +1,6 @@
 # Overview
 
-Internationalization (on this page) refers to code techniques to make the IDE's user-visible strings localizable into other languages. Other aspects of i18n such as date/time formats, currency symbols, sorting orders, icons and images containing "text", are not explicitly discussed here at this time.
+Internationalization (on this page) refers to code techniques to make the IDE's user-visible strings localizable into other languages. Other aspects of i18n such as date/time formats, currency symbols, sorting orders, icons and images containing "text", and auto-layout to handle different UI string lengths are not explicitly discussed here at this time.
 
 ## General Concepts
 
