@@ -22,7 +22,7 @@ Internationalization (on this page) refers to code techniques to make the IDE's 
     * [Usage example without placeholders](https://github.com/rstudio/rstudio/blob/a9098ab68f087082eb0bd0dbf4fec8b909f2bd18/src/gwt/src/org/rstudio/studio/client/workbench/Workbench.java#L592)
 * We aren't yet localizing the UIBinder files, but it can be done with `.properties` files as well
 * We also aren't providing localized versions of UI icons and images (we have several that contain text, so ideally these would eventually have per-language variants)
-* If you need leading whitespace in a localized string, one technique is to put a placeholder at the beginning and just pass in an empty string for that placeholder (`.properties` strings ignore leading whitespace), e.g. "{0} This has a leading space we want to keep."
+* If you need leading whitespace in a localized string, one technique is to put a placeholder at the beginning and just pass in an empty string for that placeholder (`.properties` strings ignore leading whitespace), e.g. `"{0} This has a leading space we want to keep."`
 * [GWT i18n overview](http://www.gwtproject.org/doc/latest/DevGuideI18n.html)
 * [RStudio GWT i18n tools readme](https://github.com/rstudio/rstudio/blob/main/src/gwt/tools/i18n-helpers/README.md)
 
