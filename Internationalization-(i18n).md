@@ -40,6 +40,12 @@ Internationalization (on this page) refers to code techniques to make the IDE's 
 
 * The new Electron-based RStudio desktop has some UI strings, and needs to be made localizable [tracked here](https://github.com/rstudio/rstudio/issues/10143)
 
+## Visual Editor (panmirror)
+
+* There's a  single translation point for panmirror here, `uiContext.translateText`:
+https://github.com/rstudio/rstudio/blob/f30420612a28f443620d7cebf9ac8f6788d374e0/src/gwt/src/org/rstudio/studio/client/workbench/views/source/editors/text/visualmode/VisualModePanmirrorContext.java#L175-L177
+* Inside panmirror there are various calls to `ui.context.translateText`, all of which will end up calling the above function.
+
 ## Desktop Installer (Windows)
 
 * The RStudio installer for Windows is currently English-only
