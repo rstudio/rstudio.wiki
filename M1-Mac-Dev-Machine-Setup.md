@@ -42,7 +42,8 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 ## Install dependencies
 
 - `cd ~/rstudio/dependencies/osx`
-- `install-dependencies-osx` Note: if your terminal uses .zsh you may need to run this as `./install-dependencies-osx`
+- `install-dependencies-osx` 
+  - Note: if your terminal uses .zsh you may need to run this as `./install-dependencies-osx`
 - The initial run takes a long time and may prompt you for credentials along the way
 - Good idea to re-run that script after each git pull (it doesn't take nearly as long on subsequent runs)
 
