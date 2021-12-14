@@ -18,6 +18,7 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 
 - (M1 Only) Install Rosetta2 so Intel binaries will work. You will be prompted to do this when necessary, but I like to get it out of the way up front. From the terminal: `/usr/sbin/softwareupdate --install-rosetta --agree-to-license`
     - You might see a "Package Authoring Error" message when running this command. You can ignore this.
+- Install R x86_64. For M1, this is fine because when running RStudio Desktop because both will be x86_64 and run with Rosetta2.
 - Install the XCode command-line tools (C++ compiler and friends), from the terminal: `xcode-select --install`
 - Install Qt 5.12.10 via "Download the Qt Online Installer" near bottom of https://www.qt.io/download-open-source
     - As of this writing, the installer warns that you need to install XCode and the command-line tools. You already installed the command-line tools and can ignore this erroneous warning.
