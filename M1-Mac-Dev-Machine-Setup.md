@@ -129,3 +129,11 @@ A "package build" is what is produced by the official build. On Mac, by default,
 To produce the Electron package:
 
 - `./make-package --rstudio-target=Electron`
+
+### Windows
+
+Microsoft provides preview releases of Windows 11 on ARM64 here: https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewARM64.
+
+The x86/x64 emulation done by Windows is pretty good, but in some cases you may want to install ARM64-native tools where possible.
+
+- Java: https://github.com/microsoft/openjdk-aarch64/releases
