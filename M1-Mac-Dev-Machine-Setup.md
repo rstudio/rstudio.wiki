@@ -130,7 +130,7 @@ To produce the Electron package:
 
 - `./make-package --rstudio-target=Electron`
 
-### Windows
+## Windows
 
 Microsoft provides preview releases of Windows 11 on ARM64 here: https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewARM64.
 
