@@ -132,8 +132,30 @@ To produce the Electron package:
 
 ## Windows
 
-Microsoft provides preview releases of Windows 11 on ARM64 here: https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewARM64.
+For running Windows VMs on an M1 Mac, we recommend using the native ARM architecture for Windows. This has not officially been released yet, but Microsoft provides preview releases of Windows 11 on ARM64 here: https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewARM64.
+
+You can use whatever VM software you prefer/are the most comfortable with, but if you have no preference, Parallels tends to be the easiest for new users to set up.
+
+Once you have a Windows VM, you will need to go through all the steps detailed on [Installing Rstudio Dependencies - Windows](https://github.com/rstudio/rstudio/wiki/Installing-RStudio-Dependencies#additional-dependencies-windows).
+
+Note that you can install multiple versions of R, but the most recently installed one will be the one available on the registry that Qt Creator will use in different builds. If you want to flip between different versions of R, you will need to run the following commands from a Windows command prompt run as Administrator (you can right-click to run as Administrator from the start menu):
+
+- Navigate to the RStudio repo base folder
+- Run the following command: <Path to R installation>\bin\x64\Rscript.exe src\cpp\tools\dll2lib.R
+- The path to your R installation will change depending on what version of R you installed and what settings you chose at install time. (e.g. C:\R\R-devel)
 
 The x86/x64 emulation done by Windows is pretty good, but in some cases you may want to install ARM64-native tools where possible.
 
-- Java: https://github.com/microsoft/openjdk-aarch64/releases
+- Java JDK: https://github.com/microsoft/openjdk-aarch64/releases
+
+### Running RStudio Desktop on Windows
+
+- Open Qt Creator, select Projects, Open, navigate to CMakeLists.txt in the rstudio repo.
+- Select the Projects tab, then Manage Kits. Make sure the MSVC 2017 kit is the default.
+- Under the Projects tab, select Run to view the Run Settings. In the drop-down menu for Run configuration, select RStudio.
+- Under the Projects tab, select Build to view the Build Settings. In the list of key-value pairs, you should be able to confirm that the LIBR variables point to the R x64 executable and directory of interest (i.e. LIBR_EXECUTABLE: C:/R/R-devel/bin/x64/R.exe, LIBR_HOME: C:/R/R-devel). The QT variables should point to the MSVC 2017 kit (i.e. QT_INSTALL_PATH: C:/Qt/5.12.10/msvc2017_64).
+- Select the Hammer icon on the lower-left to kick off a build.
+- In a command prompt, navigate to the `rstudio/src/gwt` directory and run `ant desktop`.
+- Select the Run/Play icon to run the desktop application. 
+
+
