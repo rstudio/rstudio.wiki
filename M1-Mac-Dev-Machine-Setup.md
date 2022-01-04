@@ -138,15 +138,19 @@ You can use whatever VM software you prefer/are the most comfortable with, but i
 
 Once you have a Windows VM, you will need to go through all the steps detailed on [Installing Rstudio Dependencies - Windows](https://github.com/rstudio/rstudio/wiki/Installing-RStudio-Dependencies#additional-dependencies-windows).
 
-Note that you can install multiple versions of R, but the most recently installed one will be the one available on the registry that Qt Creator will use in different builds. If you want to flip between different versions of R, you will need to run the following commands from a Windows command prompt run as Administrator (you can right-click to run as Administrator from the start menu):
-
-- Navigate to the RStudio repo base folder
-- Run the following command: <Path to R installation>\bin\x64\Rscript.exe src\cpp\tools\dll2lib.R
-- The path to your R installation will change depending on what version of R you installed and what settings you chose at install time. (e.g. C:\R\R-devel)
-
 The x86/x64 emulation done by Windows is pretty good, but in some cases you may want to install ARM64-native tools where possible.
 
 - Java JDK: https://github.com/microsoft/openjdk-aarch64/releases
+  - Make sure to add Java to your system path when installing
+
+### Installing R
+
+When installing R, there are some important things to watch out for during the installation. 
+1. Change the install path. Typically, you should install R into C:\R\R-{version}
+2. Uncheck the 32-bit installation, and check the 64-bit installation to make sure you are installing the x64 version of R.
+   - *This doesn't seem to work with the latest 4.1.2 64 bit R release.*
+3. Make sure the checkbox for "Save version number in registry" is checked.
+4. In the start menu, search for Settings > View advanced system settings > Environment variables, and edit the Path variable to point to the folder containing the R.exe executable version you wish to use.
 
 ### Running RStudio Desktop on Windows
 
@@ -154,6 +158,7 @@ The x86/x64 emulation done by Windows is pretty good, but in some cases you may 
 - Select the Projects tab, then Manage Kits. Make sure the MSVC 2017 kit is the default.
 - Under the Projects tab, select Run to view the Run Settings. In the drop-down menu for Run configuration, select RStudio.
 - Under the Projects tab, select Build to view the Build Settings. In the list of key-value pairs, you should be able to confirm that the LIBR variables point to the R x64 executable and directory of interest (i.e. LIBR_EXECUTABLE: C:/R/R-devel/bin/x64/R.exe, LIBR_HOME: C:/R/R-devel). The QT variables should point to the MSVC 2017 kit (i.e. QT_INSTALL_PATH: C:/Qt/5.12.10/msvc2017_64).
+- If you run into issues, in the menu bar, select Build > Clear CMake Configuration and then Build > Run CMake
 - Select the Hammer icon on the lower-left to kick off a build.
 - In a command prompt, navigate to the `rstudio/src/gwt` directory and run `ant desktop`.
 - Select the Run/Play icon to run the desktop application. 
