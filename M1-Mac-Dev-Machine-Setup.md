@@ -145,12 +145,36 @@ The x86/x64 emulation done by Windows is pretty good, but in some cases you may 
 
 ### Installing R
 
-When installing R, there are some important things to watch out for during the installation. 
+When installing R, there are some important things to watch out for during the installation. It is recommended to run the installation as Administrator in order to ensure your registry is appropriately updated.
 1. Change the install path. Typically, you should install R into C:\R\R-{version}
 2. Uncheck the 32-bit installation, and check the 64-bit installation to make sure you are installing the x64 version of R.
-   - *This doesn't seem to work with the latest 4.1.2 64 bit R release.*
+   - Note: R versions 4.0.3 through 4.1.2 do not work with Windows ARM architecture.
+   - R versions 3.6.3, 4.0.0, and 4.2.0 64-bit versions have been verified to run successfully on Windows ARM. 
 3. Make sure the checkbox for "Save version number in registry" is checked.
-4. In the start menu, search for Settings > View advanced system settings > Environment variables, and edit the Path variable to point to the folder containing the R.exe executable version you wish to use.
+4. [Optional] In the start menu, search for Settings > View advanced system settings > Environment variables, and edit the Path variable to point to the folder containing the R.exe executable version you wish to use.
+
+Note that you can install multiple versions of R, but the most recently installed one will be the one available on the registry that Qt Creator will use in different builds. If you want to flip between different versions of R, you will need to take the following steps:
+- From the Start menu, open the Registry Editor. Look for the entries from R-Core. They will generally be under `HKEY_LOCAL_MACHINE/SOFTWARE` if you installed R as an Administrator, or under `HKEY_CURRENT_USER/SOFTWARE` if you installed as a user. For Windows ARM, they may be under `SOFTWARE\WOW6432Node\R-core`. 
+  - If you did not check the box for Save version number in registry, they may be missing -- you may need to re-install R or manually add them to the Registry. 
+  - For each version of R, there should be an entry under both R and R64. Each entry should contain a InstallPath, where the value is set to the path where the R executable was installed (e.g. C:\R\R-devel). In addition, the R and R64 keys should have values for Current Version (set to your desired R version) and InstallPath (the InstallPath for the desired CurrentVersion). If these registry entries are missing, you can manually add them, or try re-installing R. For example:
+```
+HKEY_LOCAL_MACHINE/
+└── SOFTWARE/
+    └── WOW6432Node/
+        └── R-core/
+            ├── R/ [Current Version: 4.2.0 Pre-release; InstallPath: C:\R\R-devel]
+            │   ├── 4.2.0 Pre-release [InstallPath: C:\R\R-devel]
+            │   ├── 3.6.3 [InstallPath: C:\R\R-3.6.3]
+            │   └── 4.0.0 [InstallPath: C:\R\R-4.0.0]
+            └── R64/ [Current Version: 4.2.0 Pre-release; InstallPath: C:\R\R-devel]
+                ├── 4.2.0 Pre-release [InstallPath: C:\R\R-devel]
+                ├── 3.6.3 [InstallPath: C:\R\R-3.6.3]
+                └── 4.0.0 [InstallPath: C:\R\R-4.0.0]
+```
+- Open a Command Prompt as Administrator, and Navigate to the RStudio repo base folder
+- Run the following command: `<Path to R installation>\bin\x64\Rscript.exe src\cpp\tools\dll2lib.R`.
+- [Optional] In the start menu, search for Settings > View advanced system settings > Environment variables, and edit the Path variable to point to the folder containing the R executable version you wish to use.
+- In Qt Creator, select Build > Clear CMake Configuration and then Build > Run CMake
 
 ### Running RStudio Desktop on Windows
 
