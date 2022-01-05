@@ -113,6 +113,32 @@ Publisher: Microsoft
 ```
 VS Marketplace Link: https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools
 
+## IntelliSense C++
+Edit the C/C++ configuration (Cmd + Shift + P, C/C++: Edit Configurations) file to include the libs. This is what you want it to look like:
+```json
+{
+    "configurations": [
+        {
+            "name": "Mac",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "/opt/rstudio-tools/arm64/**", //path to where the RStudio dependencies were installed
+                "/usr/local/include/**", //this has some R includes
+                "${workspaceFolder}/../build-server/session" //this has a C header that will be present after your first build, adjust path to where you are building RStudio
+            ],
+            "defines": [],
+            "macFrameworkPath": [],
+            "compilerPath": "/opt/homebrew/bin/gcc-11",
+            "cStandard": "gnu11",
+            "cppStandard": "gnu++11",
+            "intelliSenseMode": "macos-gcc-arm64"
+        }
+    ],
+    "version": 4
+}
+```
+The `includePath` is what you'll update with any necessary includes. The paths should have the R includes, Boost, and your workspace. The **Problems** view will tell you if IntelliSense can't find any headers and you can update the include paths in the configuration.
+
 ## Debugging C++
 
 Sample configuration for attach:
