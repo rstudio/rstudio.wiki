@@ -1,5 +1,3 @@
-**WORK IN PROGRESS...**
-
 # M1 Mac Dev Machine Setup
 
 How to go from a clean M1 Mac to an RStudio IDE development machine. This will enable building and debugging RStudio Server and RStudio Desktop (both QtWebEngine and Electron flavors).
@@ -26,6 +24,8 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
     - Select "Custom installation" (the default)
     - On "Select Components" screen, select Archive then click Filter button, otherwise you won't see version 5.12.10
     - Find Qt 5.12.10, expand it, and select the `macOS` and `Qt WebEngine` components
+
+![Screenshot of Qt Online Installer](images/mac-qt-install.png "Qt Online Installer")
 
 ## Homebrew
 
