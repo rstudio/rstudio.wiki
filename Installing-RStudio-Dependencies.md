@@ -77,9 +77,9 @@ There is a separate script for systems with debian, yum, or zypper based package
 ```
 
 ### Qt SDK for Linux
-To build RStudio Desktop, the Qt 5.12.8 SDK must be installed from https://qt.io.
+To build RStudio Desktop, the Qt 5.12.10 SDK must be installed from https://qt.io.
 
-If 5.12.8 isn't showing up when installing via the Qt online installer click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include all versions.
+5.12.10 won't show up automatically when installing via the Qt online installer. To reveal it, click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include all versions.
 
 You should download and install this to the default location on your system (`~/Qt`).
 
