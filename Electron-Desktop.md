@@ -77,6 +77,20 @@ To see test coverage, use `yarn testcover`.
 
 Integration tests run the full application, driving the UI using the [Playwright framework](https://playwright.dev/). Run via `yarn testint`, or use `yarn testintwip` to run tests prefixed with "WIP". Mocha and Chai are also used when writing integration tests, and for reporting test results.
 
+If you have issues running the integration tests, these are some known errors:
+
+### electron.launch: Failed to launch: Error: spawn
+The Electron app has not been packaged or cannot be found. Run `yarn package` to package the app. It should be in `src/node/desktop/out`.
+
+For M1, the tests currently look for the x64 package. The x64 version can be packaged by specifying the architecture: `yarn package --arch x64`.
+
+### RStudio starts but hangs (no UI)
+It may be failing to start the R session. Check this by trying to run the RStudio entrypoint from your package (`src/node/desktop/out/RStudio-darwin-x64/RStudio.app/Contents/MacOS/RStudio`, adjust for your platform). On Mac, don't run the RStudio.app as it hides output so you won't see what went wrong.
+
+You might see this error:
+`terminating because inserted dylib '/Library/Frameworks/R.framework/Resources/lib/libR.dylib' could not be loaded: tried: '/Library/Frameworks/R.framework/Resources/lib/libR.dylib' (mach-o file, but is an incompatible architecture (have 'arm64', need 'x86_64'))`
+This means the version of R used is the wrong architecture. You can use RSwitch to swap to the expected version.
+
 # Command Summary
 
 Consult `package.json` for the full list of available `yarn` commands. Most commonly used are:
