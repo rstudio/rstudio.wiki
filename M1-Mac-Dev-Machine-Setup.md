@@ -187,4 +187,19 @@ HKEY_LOCAL_MACHINE/
 - In a command prompt, navigate to the `rstudio/src/gwt` directory and run `ant desktop`.
 - Select the Run/Play icon to run the desktop application. 
 
+## Linux
 
+### Installing R
+
+There is not currently a 4.x binary version of R for aarch64 available in the [focal-cran40](https://cran.r-project.org/bin/linux/ubuntu/focal-cran40/) package repository, so you may have to build R from source for your architecture.
+
+### Installing Qt
+If you are using a Linux ARM VM, you will not be able to use the Qt online installer to install Qt and the Qt web engine in order to run the RStudio Desktop. You can install qmake and dependencies with 
+```
+sudo apt install -y qt5-qmake qtbase5 qtwebengine5 libqt5x11extras5 libqt5sensors5 libqt5svg5 libqt5xmlpatterns5
+```
+And then after creating and navigating to your build directory, running
+```
+cmake ../cpp -DQT_QMAKE_EXECUTABLE=/usr/lib/qt5/bin/qmake -DRSTUDIO_DESKTOP=TRUE
+```
+which will build both Desktop and Server. If qmake is installed to another location, adjust the `DQT_QMAKE_EXECUTABLE` argument accordingly.
