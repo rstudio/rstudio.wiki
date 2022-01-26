@@ -119,6 +119,23 @@ For GWT, either use `ant desktop` or the results of `ant` or `ant draft`.
 - `yarn`
 - `yarn start`
 
+### Debugging Electron Desktop
+
+- In VS Code, create a `launch.json` and add this target:
+```
+{
+    "type": "node",
+    "request": "launch",
+    "name": "RStudio Electron",
+    "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron-forge",
+    // runtimeArgs will be passed directly to your Electron application
+    "runtimeArgs": [
+        "start"
+    ],
+    "cwd": "${workspaceFolder}"
+}
+```
+
 ## Package Build
 
 A "package build" is what is produced by the official build. On Mac, by default, it creates a DMG containing the Intel version of desktop, and both the Intel and M1 versions of the rsession binary.
@@ -128,7 +145,7 @@ A "package build" is what is produced by the official build. On Mac, by default,
 
 To produce the Electron package:
 
-- `./make-package --rstudio-target=Electron`
+- `./make-package --electron`
 
 ## Windows
 
