@@ -77,6 +77,16 @@ To see test coverage, use `yarn testcover`.
 
 Integration tests run the full application, driving the UI using the [Playwright framework](https://playwright.dev/). Run via `yarn testint`, or use `yarn testintwip` to run tests prefixed with "WIP". Mocha and Chai are also used when writing integration tests, and for reporting test results.
 
+## Running
+The tests execute the packaged app from `src/node/desktop/out`. RStudio must be built and packaged before running the tests.
+
+### Mac
+1. `package/osx/make-package` - This builds and packages RStudio without Electron
+2. From `src/node/desktop`
+   * run `yarn package` - This takes the non-Electron package and packages it with Electron
+      * the Electron package will be in `src/node/desktop/out`
+   * run `yarn testint` - This runs the tests
+
 If you have issues running the integration tests, these are some known errors:
 
 ### electron.launch: Failed to launch: Error: spawn
