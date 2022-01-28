@@ -81,11 +81,9 @@ Integration tests run the full application, driving the UI using the [Playwright
 The tests execute the packaged app from `src/node/desktop/out`. RStudio must be built and packaged before running the tests.
 
 ### Mac
-1. `package/osx/make-package` - This builds and packages RStudio without Electron
+1. `package/osx/make-package --electron` - This builds and packages RStudio with Electron in one package for arm64 (if on M1) and x86_64
 2. From `src/node/desktop`
-   * run `yarn package` - This takes the non-Electron package and packages it with Electron
-      * the Electron package will be in `src/node/desktop/out`
-   * run `yarn testint` - This runs the tests
+   * run `yarn testint` - This runs the tests against the packaged app
 
 If you have issues running the integration tests, these are some known errors:
 
