@@ -50,7 +50,7 @@ More on Electron process model and preload scripts here: https://www.electronjs.
 
 # Coding Conventions
 
-The coding style is defined via an ESLint configuration, and we require a clean `yarn lint` result for all commits. If using an editor such as VSCode, you should configure it to use ESLint as the code linter and formatter.
+The coding style is defined via a prettier. Run `yarn format` to ensure all sources match the expected style.
 
 # Error Handling
 
@@ -98,17 +98,3 @@ It may be failing to start the R session. Check this by trying to run the RStudi
 You might see this error:
 `terminating because inserted dylib '/Library/Frameworks/R.framework/Resources/lib/libR.dylib' could not be loaded: tried: '/Library/Frameworks/R.framework/Resources/lib/libR.dylib' (mach-o file, but is an incompatible architecture (have 'arm64', need 'x86_64'))`
 This means the version of R used is the wrong architecture. You can use RSwitch to swap to the expected version.
-
-# Command Summary
-
-Consult `package.json` for the full list of available `yarn` commands. Most commonly used are:
-
-* `yarn start` -- build and start the desktop application (TypeScript components only)
-* `yarn lint` -- run eslint against all sources; we maintain zero errors and warnings at all times
-* `yarn test` -- run unit tests
-* `yarn testint` -- run integration tests
-* `yarn clean` -- delete build output and package output
-
-# Builds
-
-Not yet producing official builds. Soon!
