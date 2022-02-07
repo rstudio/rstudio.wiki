@@ -73,7 +73,9 @@ Beware: Remote SSH extension won't work unless your shell on the remote host is 
 
 On Windows we use Ninja as our make program. This requires some custom configuration.
 
-First add a new CMake toolkit for Ninja by modifying the `cmake-tools-kits.json` file as follows:
+First, make sure you have the [CMake](https://marketplace.visualstudio.com/items?itemName=twxs.cmake) and [CMake Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools) extensions installed.
+
+Next add a new CMake toolkit for Ninja by modifying the `cmake-tools-kits.json` file as follows:
 
 1. Use `ctrl-shift-p` to open the command pallet.
 2. Select `CMake: Edit User-Local CMake Kits` to open `cmake-tools-kits.json` in the VS Code editor pane.
