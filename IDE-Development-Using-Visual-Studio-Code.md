@@ -94,7 +94,7 @@ Next add a new CMake toolkit for Ninja by modifying the `cmake-tools-kits.json` 
 
 Next, it is necessary to set the path to both `ninja.exe` and `cl.exe` by doing the following:
 
-1. Use `ctrl-,` to open the preferences pane.
+1. Use `ctrl-,` to open the Settings pane.
 2. Under `Extensions` select `CMake Tools configuration`.
 3. Scroll down to find the `Cmake: Configure Settings` entry and select `Edit in settings.json` to open the `settings.json` file.
 4. In the `"cmake.configurationSettings"` object that has been created, add the following three values:
@@ -104,6 +104,7 @@ Next, it is necessary to set the path to both `ninja.exe` and `cl.exe` by doing 
 5. Save and close this file.
 
 Next, delete any pre-existing build folder and restart VS Code. Then from the kit selection menu, choose the new `Ninja` kit and configure CMake.
+You may find that CMake is unable to find the correct Qt executable or R executable. If that's the case, open the `Settings > Extensions > CMake Tools configuration` as above, scroll to `CMake: Configure Args` and pass additional arguments to CMake. For Qt, pass `-DQT_QMAKE_EXECUTABLE=C:/path/to/qmake.exe` (e.g. `C:/Qt/5.12.10/msvc2017_64/bin/qmake.exe`). For R, pass the path to the `bin/R.exe` for the appropriate version of x64 R as `DLIBR_HOME=C:/path/to/R` (e.g. `C:/R/R-devel`). By default, CMake will find the version of R that has been most recently added to the registry.
 
 # Extensions:
 ```
