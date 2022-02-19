@@ -94,10 +94,9 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 
 The Electron desktop can be built entirely M1 native (unlike Qt desktop).
 
-To build and execute RStudio Electron, you must have node.js and yarn installed and on the path. For this tutorial we'll install them directly via brew, but you might want to consider using the [node version manager](https://github.com/nvm-sh/nvm), as it will let you switch between different versions of node.
+To build and execute RStudio Electron, you must have node.js installed and on the path. For this tutorial we'll install them directly via brew, but you might want to consider using the [node version manager](https://github.com/nvm-sh/nvm), as it will let you switch between different versions of node.
 
-- `brew install node@14`
-- `npm --global install yarn`
+- `brew install node@16`
 
 ### Building Electron Desktop
 
@@ -116,8 +115,8 @@ For GWT, either use `ant desktop` or the results of `ant` or `ant draft`.
 ### Running Electron desktop
 
 - `cd ~/rstudio/src/node/desktop`
-- `yarn`
-- `yarn start`
+- `npm ci`
+- `npm start`
 
 ### Debugging Electron Desktop
 
