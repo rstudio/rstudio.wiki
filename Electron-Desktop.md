@@ -12,7 +12,7 @@ The majority of the user interface (the JavaScript-based single-page application
 
 To build and run the Electron desktop from the ground up, a full RStudio development environment is needed (Qt is not needed, though), and you need to have built the native components such as "rsession" and run the GWT compiler (or have `ant desktop` running).
 
-As with any Electron/node project, just go into the `src/node/desktop` folder and run `yarn` to install dependencies.
+As with any Electron/node project, just go into the `src/node/desktop` folder and run `npm ci` to install dependencies.
 
 # Source Code Organization
 
@@ -31,7 +31,7 @@ src/node/desktop
     package.json
     tsconfig.json
     .eslintrc.js
-    yarn.lock
+    package-lock.json
 ```
    
 The Electron code roughly mirrors the structure of the C++ version.
@@ -50,7 +50,7 @@ More on Electron process model and preload scripts here: https://www.electronjs.
 
 # Coding Conventions
 
-The coding style is defined via a prettier. Run `yarn format` to ensure all sources match the expected style.
+The coding style is defined via a prettier. Run `npm run format` to ensure all sources match the expected style.
 
 # Error Handling
 
@@ -69,13 +69,13 @@ General guidance:
 
 Unit tests are written using [Mocha](https://mochajs.org/) with the [Chai Assertion Library](https://www.chaijs.com/) and the [SinonJS mocking library](https://sinonjs.org/).
 
-To run all unit tests, use `yarn test`. To run a subset of tests, prefix the test's description (or test group description) with "WIP" and run with `yarn testwip` and only those tests with be run.
+To run all unit tests, use `npm test`. To run a subset of tests, prefix the test's description (or test group description) with "WIP" and run with `npm run testwip` and only those tests with be run.
 
-To see test coverage, use `yarn testcover`.
+To see test coverage, use `npm run testcover`.
 
 # Integration Tests
 
-Integration tests run the full application, driving the UI using the [Playwright framework](https://playwright.dev/). Run via `yarn testint`, or use `yarn testintwip` to run tests prefixed with "WIP". Mocha and Chai are also used when writing integration tests, and for reporting test results.
+Integration tests run the full application, driving the UI using the [Playwright framework](https://playwright.dev/). Run via `npm run testint`, or use `npm run testintwip` to run tests prefixed with "WIP". Mocha and Chai are also used when writing integration tests, and for reporting test results.
 
 ## Running
 The tests execute the packaged app from `src/node/desktop/out`. RStudio must be built and packaged before running the tests.
@@ -83,14 +83,14 @@ The tests execute the packaged app from `src/node/desktop/out`. RStudio must be 
 ### Mac
 1. `package/osx/make-package --electron` - This builds and packages RStudio with Electron in one package for arm64 (if on M1) and x86_64
 2. From `src/node/desktop`
-   * run `yarn testint` - This runs the tests against the packaged app
+   * run `npm run testint` - This runs the tests against the packaged app
 
 If you have issues running the integration tests, these are some known errors:
 
 ### electron.launch: Failed to launch: Error: spawn
-The Electron app has not been packaged or cannot be found. Run `yarn package` to package the app. It should be in `src/node/desktop/out`.
+The Electron app has not been packaged or cannot be found. Run `npm run package` to package the app. It should be in `src/node/desktop/out`.
 
-For M1, the tests currently look for the x64 package. The x64 version can be packaged by specifying the architecture: `yarn package --arch x64`.
+For M1, the tests currently look for the x64 package. The x64 version can be packaged by specifying the architecture: `npm run package --arch x64`.
 
 ### RStudio starts but hangs (no UI)
 It may be failing to start the R session. Check this by trying to run the RStudio entrypoint from your package (`src/node/desktop/out/RStudio-darwin-x64/RStudio.app/Contents/MacOS/RStudio`, adjust for your platform). On Mac, don't run the RStudio.app as it hides output so you won't see what went wrong.
