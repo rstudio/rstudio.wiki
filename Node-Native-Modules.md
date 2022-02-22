@@ -4,6 +4,19 @@
 The desktop edition of RStudio uses Electron, which allows for native code extensions via [native modules](https://nodejs.org/api/addons.html). This document briefly outlines the approach used to implement new native module methods.
 
 
+## Roadmap
+
+These are (roughly speaking) the following steps to take when adding or extending a native node module to be used with RStudio:
+
+- Add your methods in `src/native/desktop.cc` or another similar appropriate file,
+- If you added more C++ sources, make sure to update the "sources" field in `binding.gyp`,
+- Update the appropriate `.d.ts` files in `src/native`,
+- Run `npm install` to rebuild the module,
+- Use it in Typescript like any other module.
+
+The rest of the document describes these steps in more detail.
+
+
 ## Adding a Method
 
 Our native modules are implemented using C++. The sources for our native module(s) live within the `src/native` folder. The general structure is something like the following:
@@ -109,14 +122,6 @@ An accompanying `desktop.node.d.ts` file is used to define the interface actuall
 export declare function method(a: int): bool;
 ```
 
-
-## tl;dr
-
-- Add your methods in `src/native/desktop.cc` or another similar appropriate file,
-- If you added more C++ sources, make sure to update the "sources" field in `binding.gyp`,
-- Update the appropriate `.d.ts` files in `src/native`,
-- Run `npm install` to rebuild the module,
-- Use it in Typescript like any other module.
-
+## Epilogue
 
 Finally, see https://github.com/nodejs/node-addon-examples if you need inspiration or more examples on how `node-addon-api` can be used. Note that each folder provides examples for multiple different node interfaces; we're mainly interested in the `node-addon-api` versions.
