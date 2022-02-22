@@ -10,7 +10,6 @@ Our native modules are implemented using C++. The sources for our native module(
 
 
 ```
-
 // actual method implementation
 bool methodImpl(int a) { ... }
 
@@ -45,7 +44,6 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
 	return exports;
 
 }
-
 ```
 
 If multiple C++ source files are used for compilation of a node module, then only one source file should define the `Init()` method.
