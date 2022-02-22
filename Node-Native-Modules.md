@@ -103,7 +103,11 @@ From the Typescript side, modules can be imported like "regular" Typescript modu
 import desktop from '../native/desktop.node'
 ```
 
-An accompanying `desktop.node.d.ts` file is used to define the interface actually available for interacting with the module. This file needs to be manually updated and kept in sync with the underlying native module as it changes.
+An accompanying `desktop.node.d.ts` file is used to define the interface actually available for interacting with the module. This file needs to be manually updated and kept in sync with the underlying native module as it changes. For example, the above method would be "documented" as:
+
+```
+export declare function method(a: int): bool;
+```
 
 
 ## tl;dr
