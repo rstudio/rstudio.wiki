@@ -1,3 +1,10 @@
+> ### ⚠️ Warning ⚠️
+
+> 2022 Update: The Vagrant scripts have not recently been maintained, and so these instructions are moderately out of date. Most the team builds with VMs that are manually created and then automatically provisioned using the dependency scripts in `dependencies/`. Consider using that approach, or proceed here at your own peril.
+
+
+## Original Vagrant Instructions
+
 RStudio includes a script for creating a virtual machine using [Vagrant](https://www.vagrantup.com/). This is a convenient way to get a fully functioning development environment running without touching your host machine or installing dependencies manually. Here's how to get it running:
 
 ### Install a virtual machine provider
