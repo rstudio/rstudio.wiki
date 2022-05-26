@@ -4,7 +4,7 @@ This page is intended to help you configure your own machine for RStudio develop
 
 ## Windows Bootstrapper
 
-On a **clean** Windows-10 64-bit system, you can bootstrap RStudio development by following the instructions [here](https://github.com/rstudio/rstudio/blob/master/dependencies/windows/README.md). Otherwise, configure manually per the following instructions.
+On a **clean** Windows-10 64-bit system, you can bootstrap RStudio development by following the instructions [here](https://github.com/rstudio/rstudio/blob/main/dependencies/windows/README.md). Otherwise, configure manually per the following instructions.
 
 ## Installing R
 
