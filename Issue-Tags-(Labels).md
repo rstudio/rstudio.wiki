@@ -21,7 +21,7 @@ Everything else that is posted as an issue -- questions, etc. -- should be close
 
 ## Workflow
 
-Most of these tags are managed by Codetree for its columns.  For example, when moving an issue from 'in progress' to test, if you do that within Codetree, Codetree will automatically set the labels for you.  If you do it in Github, you'll need to add the 'test' label and remove the 'in progress' label.
+Most of these tags are managed by Codetree for its agile columns.  For example, when moving an issue from 'in progress' to test, if you do that within Codetree, Codetree will automatically set the labels for you.  If you do it in Github, you'll need to add the 'test' label and remove the 'in progress' label.
 
 | tag            | meaning                                                                               |
 | ---            | ---                                                                                   |
@@ -29,6 +29,10 @@ Most of these tags are managed by Codetree for its columns.  For example, when m
 | `current`      | Has been selected by the team for the current sprint, but not yet actively worked on. |
 | `in progress`  | Is actively being worked on by a developer.                                           |
 | `test`         | Developer work is complete; issue is being verified.                                  |
+
+Other workflow tags:
+| tag            | meaning                                                                               |
+| ---            | ---  
 | `repro needed` | Cannot be reproduced, but hope exists; waiting for additional info or repro attempts. |
 
 
