@@ -76,8 +76,11 @@ There is a separate script for systems with debian, yum, or zypper based package
 ./install-dependencies-debian
 ```
 
-### Qt SDK for Linux
-To build RStudio Desktop, the Qt 5.12.10 SDK must be installed from https://qt.io.
+### Qt SDK for Linux (RStudio Spotted-Wakerobin or older)
+
+If you are building against `main`, then the Qt SDK is no longer required. Starting with the Elsbeth-Geranium release (late 2022) we have moved RStudio Desktop off of Qt and onto Electron.
+
+To build an older branch of RStudio Desktop, the Qt 5.12.10 SDK must be installed from https://qt.io.
 
 5.12.10 won't show up automatically when installing via the Qt online installer. To reveal it, click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include all versions.
 
@@ -141,8 +144,11 @@ Next, you can install Ant from one of the following URLs:
 
 - https://ant.apache.org/bindownload.cgi
 
-### Qt SDK for macOS
-To build RStudio Desktop, the Qt 5.12.10 SDK must be installed from https://qt.io.
+### Qt SDK for macOS (RStudio Spotted-Wakerobin or older)
+
+If you are building against `main`, then the Qt SDK is no longer required. Starting with the Elsbeth-Geranium release (late 2022) we have moved RStudio Desktop off of Qt and onto Electron.
+
+To build an older branch of RStudio Desktop, the Qt 5.12.10 SDK must be installed from https://qt.io.
 
 5.12.10 won't show up automatically when installing via the Qt online installer. To reveal it, click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include all versions.
 
@@ -161,8 +167,11 @@ On Windows, prefer installing R into a location where your user account has writ
 
 You will also want to be sure that the R executable is in your system or user `%PATH%`, such that typing `R` in `cmd.exe` starts the R interpreter. This is required by several RStudio dependency installation scripts.
 
-### Qt SDK for Windows
-To build RStudio Desktop, the Qt 5.12.10 SDK must be installed from https://qt.io.
+### Qt SDK for Windows (RStudio Spotted-Wakerobin or older)
+
+If you are building against `main`, then the Qt SDK is no longer required. Starting with the Elsbeth-Geranium release (late 2022) we have moved RStudio Desktop off of Qt and onto Electron.
+
+To build an older branch of RStudio Desktop, the Qt 5.12.10 SDK must be installed from https://qt.io.
 
 5.12.10 won't show up automatically when installing via the Qt online installer. To reveal it, click the "Archive" checkbox on the "Select Components" screen, then the Filter button. The list of available versions will expand to include all versions.
 
