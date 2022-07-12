@@ -10,7 +10,7 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 
 - Homebrew package manager (https://brew.sh/) must be installed twice; once for M1, once for Intel
 - RStudio Server and Electron desktop can be built and executed entirely M1 native
-- RStudio Desktop (Qt) can only be built for Intel (Qt limitation)
+- RStudio Desktop (Qt) can only be built for Intel (Qt limitation); UPDATE: as of Elsbeth Geranium (starting summer 2022) we are no longer building the Qt-based desktop, only Electron, so it is no longer necessary to install Qt unless you need to build Qt-based Desktop IDE for Spotted-Wakerobin or older.
 
 ## Preliminaries
 
@@ -18,7 +18,7 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
     - You might see a "Package Authoring Error" message when running this command. You can ignore this.
 - Install R x86_64. For M1, this is fine because when running RStudio Desktop because both will be x86_64 and run with Rosetta2.
 - Install the XCode command-line tools (C++ compiler and friends), from the terminal: `xcode-select --install`
-- Install Qt 5.12.10 via "Download the Qt Online Installer" near bottom of https://www.qt.io/download-open-source
+- (Spotted Wakerobin or older only) Install Qt 5.12.10 via "Download the Qt Online Installer" near bottom of https://www.qt.io/download-open-source
     - As of this writing, the installer warns that you need to install XCode and the command-line tools. You already installed the command-line tools and can ignore this erroneous warning.
     - Use the default installation folder (~/Qt)
     - Select "Custom installation" (the default)
@@ -76,6 +76,7 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 
 ## Building RStudio Desktop (QtWebEngine)
 
+- UPDATE: only applies to Spotted-Wakerobin (July 2022 release) or older; starting with Elsbeth Geranium we are only building the Electron version of Desktop so these steps no longer apply
 - this can only be built for Intel; Qt itself is only available for Intel Mac
 - the trick is to run the Intel version of cmake when generating the build (done below by using `/usr/local/bin/cmake`)
 - `mkdir ~/rstudio/src/build-desktop`
@@ -83,7 +84,7 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 - `/usr/local/bin/cmake ../cpp -DRSTUDIO_TARGET=Desktop -GNinja`
 - `ninja`
 
-### Running RStudio Desktop
+### Running RStudio Desktop (QtWebEngine)
 
 - cd `~/rstudio/src/gwt`
 - `./ant desktop`
