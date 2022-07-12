@@ -1,10 +1,3 @@
-Issues
-
-- [Good bug reports](https://github.com/rstudio/rstudio/wiki/Writing-Good-Bug-Reports)
-- [Good feature requests](https://github.com/rstudio/rstudio/wiki/Writing-Good-Feature-Requests)
-- [Issue tags](https://github.com/rstudio/rstudio/wiki/Issue-Tags-(Labels))
-- [Issue grooming](https://github.com/rstudio/rstudio/wiki/Issue-Grooming)
-
 Developing
 
 - [Beginners guide](https://github.com/rstudio/rstudio/wiki/A-Beginner's-Guide-to-Writing-RStudio-IDE-Features)
@@ -19,12 +12,18 @@ Developing
 - [Localization](https://github.com/rstudio/rstudio/wiki/Localization)
 - [Node Native Modules](https://github.com/rstudio/rstudio/wiki/Node-Native-Modules)
 
+Issues
+
+- [Good bug reports](https://github.com/rstudio/rstudio/wiki/Writing-Good-Bug-Reports)
+- [Good feature requests](https://github.com/rstudio/rstudio/wiki/Writing-Good-Feature-Requests)
+- [Issue tags](https://github.com/rstudio/rstudio/wiki/Issue-Tags-(Labels))
+- [Issue grooming](https://github.com/rstudio/rstudio/wiki/Issue-Grooming)
+
 Personal development environment
 
 - [M1 Mac Dev Machine Setup](https://github.com/rstudio/rstudio/wiki/M1-Mac-Dev-Machine-Setup)
 - [Installing RStudio Dependencies](https://github.com/rstudio/rstudio/wiki/Installing-RStudio-Dependencies)
 - [Visual Markdown Editing](https://github.com/rstudio/rstudio/wiki/Visual-Markdown-Editing)
-
 
 Building
 
@@ -35,7 +34,6 @@ Coding standards
 
 - [Java, C++](https://github.com/rstudio/rstudio/wiki/Coding-Standards-(java,-cpp))
 - [JavaScript, TypeScript](https://github.com/rstudio/rstudio/wiki/Coding-Standards-(js,-ts))
-
 
 Tests
 
