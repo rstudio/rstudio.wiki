@@ -7,7 +7,6 @@ Developing
 - [Development with Vagrant](https://github.com/rstudio/rstudio/wiki/Development-with-Vagrant)
 - [Electron desktop](https://github.com/rstudio/rstudio/wiki/Electron-Desktop)
 - [GWT](https://github.com/rstudio/rstudio/wiki/GWT-(Google-Web-Toolkit))
-- [IDE Development Using Visual Studio Code](https://github.com/rstudio/rstudio/wiki/IDE-Development-Using-Visual-Studio-Code)
 - [Internationalization (i18n)](https://github.com/rstudio/rstudio/wiki/Internationalization-(i18n))
 - [Localization](https://github.com/rstudio/rstudio/wiki/Localization)
 - [Node Native Modules](https://github.com/rstudio/rstudio/wiki/Node-Native-Modules)
@@ -21,9 +20,10 @@ Issues
 
 Personal development environment
 
-- [M1 Mac Dev Machine Setup](https://github.com/rstudio/rstudio/wiki/M1-Mac-Dev-Machine-Setup)
 - [Installing RStudio Dependencies](https://github.com/rstudio/rstudio/wiki/Installing-RStudio-Dependencies)
+- [M1 Mac Dev Machine Setup](https://github.com/rstudio/rstudio/wiki/M1-Mac-Dev-Machine-Setup)
 - [Visual Markdown Editing](https://github.com/rstudio/rstudio/wiki/Visual-Markdown-Editing)
+- [IDE Development Using Visual Studio Code](https://github.com/rstudio/rstudio/wiki/IDE-Development-Using-Visual-Studio-Code)
 
 Building
 
