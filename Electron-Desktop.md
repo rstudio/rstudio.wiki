@@ -75,7 +75,7 @@ To see test coverage, use `npm run testcover`.
 
 # Integration Tests
 
-Integration tests run the full application, driving the UI using the [Playwright framework](https://playwright.dev/). Run via `npm run testint`, or use `npm run testintwip` to run tests prefixed with "WIP". Mocha and Chai are also used when writing integration tests, and for reporting test results.
+Integration tests are executed with Selenium. They are maintained by the QA team.
 
 ## Running
 The tests execute the packaged app from `src/node/desktop/out`. RStudio must be built and packaged before running the tests.
@@ -98,3 +98,10 @@ It may be failing to start the R session. Check this by trying to run the RStudi
 You might see this error:
 `terminating because inserted dylib '/Library/Frameworks/R.framework/Resources/lib/libR.dylib' could not be loaded: tried: '/Library/Frameworks/R.framework/Resources/lib/libR.dylib' (mach-o file, but is an incompatible architecture (have 'arm64', need 'x86_64'))`
 This means the version of R used is the wrong architecture. You can use RSwitch to swap to the expected version.
+
+## Keeping Electron Updated
+* Visit https://www.npmjs.com/package/electron to see the latest release
+* If there is, try it out (does it build, can I run the app, and do the unit tests pass)
+* Check the release notes for each build by looking at this URL: [https://releases.electronjs.org/](https://releases.electronjs.org/) (it's also nice to link the release notes in the PR)
+
+Patch releases are lower risk to upgrade to. Major and minor updates may be riskier to adopt so ensure there is enough time before release to upgrade and test.
