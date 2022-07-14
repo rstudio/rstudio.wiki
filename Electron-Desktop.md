@@ -77,9 +77,6 @@ To see test coverage, use `npm run testcover`.
 
 Integration tests are executed with Selenium. They are maintained by the QA team.
 
-## Running
-The tests execute the packaged app from `src/node/desktop/out`. RStudio must be built and packaged before running the tests.
-
 ### Mac
 1. `package/osx/make-package --electron` - This builds and packages RStudio with Electron in one package for arm64 (if on M1) and x86_64
 2. From `src/node/desktop`
