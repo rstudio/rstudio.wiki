@@ -77,13 +77,7 @@ To see test coverage, use `npm run testcover`.
 
 Integration tests are executed with Selenium. They are maintained by the QA team.
 
-### Mac
-1. `package/osx/make-package --electron` - This builds and packages RStudio with Electron in one package for arm64 (if on M1) and x86_64
-2. From `src/node/desktop`
-   * run `npm run testint` - This runs the tests against the packaged app
-
-If you have issues running the integration tests, these are some known errors:
-
+## Common errors running Electron
 ### electron.launch: Failed to launch: Error: spawn
 The Electron app has not been packaged or cannot be found. Run `npm run package` to package the app. It should be in `src/node/desktop/out`.
 
