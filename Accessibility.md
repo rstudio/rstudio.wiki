@@ -42,7 +42,7 @@ If you have rolled your own custom controls, then you'll need to learn about ARI
 
 Also, be sure to occasionally validate your HTML. Web browsers deal with poorly structured HTML as best they can when rendering, but bad HTML increases the chances of the browser misrepresenting your page when presenting it to accessibility tools like screen readers.
 
-## Accessiblity Testing in the Browser
+## Accessibility Testing in the Browser
 
 There are many browser plugsin that can scan a page and identify common accessiblity problems such as insufficient contrast, images without alt-text, misuse of headings and landmarks, and many others.
 
