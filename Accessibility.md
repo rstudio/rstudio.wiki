@@ -2,7 +2,9 @@
 
 Web accessibility is a huge topic, and this page attempts to highlight key development practices which can improve product accessibility and reduce expensive after-the-fact fixes without having to become an accessibility expert.
 
-That said, please reach out early to the Product Accessibility Team for assistance in designing and evaluating new product UI.
+Please reach out early to the Product Accessibility Team for assistance in designing and evaluating new product UI.
+
+For more on this topic, see the [W3C accessibility site](https://www.w3.org/WAI/). 
 
 ## Keyboard
 
@@ -31,6 +33,7 @@ Now try to do real world scenarios with your product from beginning to end, and 
 * In all of the above: would I actually want to use the product if this is how I use my computer all the time? Did I have to hit tab key 75 times to reach something I'll need to use frequently, and so on?
 
 ## Semantic HTML, Valid HTML
+
 Use a `<button>` for a button, an anchor for a link, headings as headings, and so on. Resist using a `<div>` for everything and relying on CSS to make it look like something it isn't. Semantic HTML brings a significant amount of automatic screen reader and keyboard support.
 
 For complex concepts that don't have HTML equivalents (tab controls, menus, interactive grids), then use a framework that already does the right things for those components, or be prepared to work around or fix those frameworks (often very expensive).
@@ -48,16 +51,15 @@ The Product Accessibility Team uses Axe Dev Tools Pro (paid) when doing audits; 
 You could also use the built-in Lighthouse tool (Chrome), but it is just a rebranded (and generally older) copy of Axe Dev Tools, and we recommend using the standalone Axe tool for consistency and cross-browser support.
 
 ## Next Steps
+
 Full keyboard support and semantic HTML will actually take your product a long way towards being accessible to a much wider range of users. Here are some next-steps.
 
 ## WCAG 2.1 AA Validation
-Moving forward, RStudio aspires to meet Web Content Accessibility Guidelines (WCAG) 2.1 AA level of accessibility compliance. We will eventually perform audits of our products against these guidelines and publish the results on rstudio.com (e.g. as VPATS in the United States). We don't expect to achieve 100% compliance, but want to honestly represent where we are at and strive to improve.
 
-Many of these guidelines can be mechanically tested via tools, which ideally will run via the product's automation suite. In the short-term, using a browser plugin such as Axe can give you an idea where product stands and identify common and easily fixed problems such as low-contrast colors and mislabeled controls. Other tools provide guidance on performing tests that can't be done manually, including Axe Pro and Accessibility Insights.
-
-Be aware you must eventually run such tests against every permutation of your user interface (e.g. show each pane, dialog, different responsive layouts). The Lighthouse tool in Chrome is built on Axe, but forces a page reload for every run, so is not useful if your user-interface permutations aren't URL addressable. For example, in the RStudio IDE, showing a dialog (Help / About) then running Lighthouse reloads the page and eliminates the dialog before it can be tested.
+Moving forward, RStudio aspires to meet Web Content Accessibility Guidelines (WCAG) 2.1 AA level of accessibility compliance. We will eventually perform audits of our products against these guidelines and publish the results on rstudio.com (e.g. as VPATS). We don't expect to achieve 100% compliance, but want to honestly represent where we are at and strive to improve.
 
 ## Screen Reader Testing
+
 I don't recommend this for most people. Leave this to actual screen reader users or people who have devoted a significant amount of time to learning and maintaining screen reader skills. There is a big learning curve and a very high risk of failing to find real issues and flooding team with issues that wouldn't actually be a problem for people who use screen readers all day, every day.
 
 The best thing to do here is identify and document the key scenarios of your product then have a screen reader user attempt to achieve those goals. That will quickly identify the highest-value problems to tackle. Then work your way down the list as time and resources permit.
