@@ -19,7 +19,6 @@ No cheating, no grabbing the mouse just once as a shortcut or to scroll somethin
 > ![Screen Shot of macOS Safari advanced preferences](https://user-images.githubusercontent.com/10569626/182686934-f3e491e4-0168-4de5-b385-799c2d5ecb89.png)
 >
 
-
 Now try to do real world scenarios with your product from beginning to end, and ask these questions:
 
 * Can I get keyboard focus to every interactive control (e.g. buttons, links, and so forth)?
@@ -39,6 +38,14 @@ For complex concepts that don't have HTML equivalents (tab controls, menus, inte
 If you have rolled your own custom controls, then you'll need to learn about ARIA, write keyboard event handlers, and perform a lot of extra testing on multiple browsers and screen readers.
 
 Also, be sure to occasionally validate your HTML. Web browsers deal with poorly structured HTML as best they can when rendering, but bad HTML increases the chances of the browser misrepresenting your page when presenting it to accessibility tools like screen readers.
+
+## Accessiblity Testing in the Browser
+
+There are many browser plugsin that can scan a page and identify common accessiblity problems such as insufficient contrast, images without alt-text, misuse of headings and landmarks, and many others.
+
+The Product Accessibility Team uses Axe Dev Tools Pro (paid) when doing audits; recommend that developers install and use the free version. https://www.deque.com/axe/
+
+You could also use the built-in Lighthouse tool (Chrome), but it is just a rebranded (and generally older) copy of Axe Dev Tools, and we recommend using the standalone Axe tool for consistency and cross-browser support.
 
 ## Next Steps
 Full keyboard support and semantic HTML will actually take your product a long way towards being accessible to a much wider range of users. Here are some next-steps.
