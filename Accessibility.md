@@ -3,9 +3,20 @@
 This page distills development practices which can improve product accessibility and reduce expensive after-the-fact fixes.
 
 ## Keyboard
-Use your product entirely via the keyboard.
+
+Use your product entirely via the keyboard. People who are blind, or have mobility issues, cannot effectively use a pointing device, and must operate the page using the keyboard (or input devices that behave like a keyboard).
 
 No cheating, no grabbing the mouse just once as a shortcut or to scroll something into view. If you can't resist, disconnect the mouse or disable your trackpad. If you've never worked this way, some preliminary learning on navigating your operating system and browser may be necessary.
+
+> On MacOS, you need to enable full keyboard support, otherwise the Tab key won't take you to all interactive controls. Do so via keyboard settings, as shown here:
+> 
+> ![Screen Shot of macOS keyboard settings showing the shortcuts tab](https://user-images.githubusercontent.com/10569626/182686300-abcd847c-b928-46a3-b446-e82a33054527.png)
+>
+> If you are using Safari you must also enable it in Safari preferences:
+>
+> ![Screen Shot of macOS Safari advanced preferences](https://user-images.githubusercontent.com/10569626/182686934-f3e491e4-0168-4de5-b385-799c2d5ecb89.png)
+>
+
 
 Now try to do real world scenarios with your product from beginning to end, and ask these questions:
 
