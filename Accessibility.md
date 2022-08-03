@@ -1,6 +1,8 @@
 # Introduction
 
-This page distills development practices which can improve product accessibility and reduce expensive after-the-fact fixes.
+Web accessibility is a huge topic, and this page attempts to highlight key development practices which can improve product accessibility and reduce expensive after-the-fact fixes without having to become an accessibility expert.
+
+That said, please reach out early to the Product Accessibility Team for assistance in designing and evaluating new product UI.
 
 ## Keyboard
 
