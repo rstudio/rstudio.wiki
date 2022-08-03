@@ -10,7 +10,7 @@ For more on this topic, see the [W3C accessibility site](https://www.w3.org/WAI/
 
 Use your product entirely via the keyboard. People who are blind, or have mobility issues, cannot effectively use a pointing device, and must operate the page using the keyboard (or input devices that behave like a keyboard).
 
-No cheating, no grabbing the mouse just once as a shortcut or to scroll something into view. If you can't resist, disconnect the mouse or disable your trackpad. If you've never worked this way, some preliminary learning on navigating your operating system and browser may be necessary.
+No cheating, no grabbing the mouse just once as a shortcut or to scroll something into view. If you can't resist, disconnect the mouse or disable your trackpad. If you've never worked this way, some preliminary learning on navigating your operating system and browser without a mouse may be necessary.
 
 > On MacOS, you need to enable full keyboard support, otherwise the Tab key won't take you to all interactive controls. Do so via keyboard settings, as shown here:
 > 
