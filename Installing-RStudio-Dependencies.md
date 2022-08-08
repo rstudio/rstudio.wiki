@@ -58,7 +58,7 @@ Make sure to install R to `C:\R`, not `C:\Program Files\R` as is the default, si
 
 It is recommended that you build RStudio with GCC 4.8 or above. For Pro builds, this is required.
 
-Also, on some platforms you must manually select and install an OpenJDK-8. Some of the dependency scripts mentioned below have been updated to install this for you, others have not. Please check the script to see if there is an openjdk reference in it. 
+Also, on some platforms you must manually select and install an OpenJDK-8 or 11. Some of the dependency scripts mentioned below have been updated to install this for you, others have not. Please check the script to see if there is an openjdk reference in it. 
 
 ### Install Linux Dependencies
 
@@ -131,11 +131,15 @@ You should switch to this directory and then execute:
 
 Note that this script requires [Homebrew](http://brew.sh/).
 
-Also Note: As part of the `install-dependencies-osx` script, `brew` will install both `ant` and `openjdk@11`. As of 10/20/2021, `ant v1.10.11` will install `openjdk@17` as a dependency, which is incompatible with GWT. If you run into GWT compile issues, make sure `JAVA_HOME` is set to use JDK 8 or 11, for example you can set it to 11 by running ``export JAVA_HOME=`/usr/libexec/java_home -v 11` `` (or adding it to your `.zshrc`)
+Also Note: As part of the `install-dependencies-osx` script, `brew` will install both `ant` and `openjdk@11`. If you run into GWT compile issues, make sure `JAVA_HOME` is set to use JDK 8 or 11, for example you can set it to 11 by running ``export JAVA_HOME=`/usr/libexec/java_home -v 11` `` (or adding it to your `.zshrc`).
+
+Alternatively, on Mac or Linux (but not Windows), try using the shell script `src/gwt/ant` instead of running `ant` directly. This script will attempt to use the correct JDK (must be already installed) without you having to set JAVA_HOME yourself.
+
+Another troubleshooting step when encountering GWT build failures is to do `ant clean` then try your build again.
 
 ### Java Tools
 
-In order to build the RStudio client GWT code, you need a JDK as well as the Ant build tool. You can install Java 8 or 11 from the following URL (note that Java 9, 10, and 17 are currently unsupported):
+In order to build the RStudio client GWT code, you need a JDK as well as the Ant build tool. You can install Java 8 or 11 from the following URL (note that newer JDKs are currently unsupported):
 
 - <http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html>
 - <https://www.oracle.com/java/technologies/downloads/#java11>
