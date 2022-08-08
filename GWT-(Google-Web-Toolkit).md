@@ -25,11 +25,22 @@ In the early 2000s, building large-scale AJAX web applications in JavaScript was
 
 Build using `ant` from the src/gwt folder. Ant is configured with `build.xml`.
 
-- `ant` (full optimized build, takes a long time)
-- `ant draft` (full build without most optimizations, significantly faster, though still slow)
-- `ant devmode` (RStudio Server dev mode <-- best way to work, only available on Mac and Linux)
-- `ant desktop` (RStudio Desktop dev mode)
-- `ant unittest`
+On Linux and Mac, recommend using the shell script `src/gwt/ant` rather than invoking `ant` directly. The
+script will attempt to locate and use a suitable already-installed JDK.
+
+That is, use `./ant` instead of just `ant`. On Windows, continue using `ant` directly.
+
+- `./ant` (full optimized build, takes a long time)
+- `./ant draft` (full build without most optimizations, significantly faster, though still slow)
+- `./ant devmode` (RStudio Server dev mode <-- best way to work, only available on Mac and Linux)
+- `./ant desktop` (RStudio Desktop dev mode)
+- `./ant unittest`
+
+## Troubleshooting Builds
+
+If you encounter errors while building GWT, try doing `./ant clean` then running the build command again.
+There are sometimes issues switching between different types of builds, or if running builds with different
+versions of the JDK (for example, if you build with 8, then try to do an incremental build with 11, it will fail).
 
 ## GWT Modules
 
