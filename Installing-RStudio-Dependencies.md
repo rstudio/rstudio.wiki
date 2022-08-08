@@ -135,7 +135,7 @@ Also Note: As part of the `install-dependencies-osx` script, `brew` will install
 
 Alternatively, on Mac or Linux (but not Windows), try using the shell script `src/gwt/ant` instead of running `ant` directly. This script will attempt to use the correct JDK (must be already installed) without you having to set JAVA_HOME yourself.
 
-Another troubleshooting step when encountering GWT build failures is to do `ant clean` then try your build again.
+Another troubleshooting step when encountering GWT build failures (especially of the form "class file has wrong version" is to run `./ant clean` then try building again.
 
 ### Java Tools
 
