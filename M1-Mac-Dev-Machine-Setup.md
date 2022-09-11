@@ -10,7 +10,7 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 
 - Homebrew package manager (https://brew.sh/) must be installed twice; once for M1, once for Intel
 - RStudio Server and Electron desktop can be built and executed entirely M1 native
-- RStudio Desktop (Qt) can only be built for Intel (Qt limitation); UPDATE: as of Elsbeth Geranium (starting summer 2022) we are no longer building the Qt-based desktop, only Electron, so it is no longer necessary to install Qt unless you need to build Qt-based Desktop IDE for Spotted-Wakerobin or older.
+- RStudio Desktop (Qt) can only be built for Intel (Qt limitation); UPDATE: as of Elsbeth Geranium (starting summer 2022) we are no longer building the Qt-based open-source desktop, only Electron, so it is no longer necessary to install Qt unless you need to build Qt-based Desktop IDE for Spotted-Wakerobin or older or need to build RStudio Desktop Pro, which is still Qt-based but will be converted to Electron in a future release.
 
 ## Preliminaries
 
