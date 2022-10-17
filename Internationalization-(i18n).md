@@ -39,11 +39,15 @@ Internationalization (on this page) refers to code techniques to make the IDE's 
 
 ## UI strings in C++ Code
 
-* There are strings surfaced in the UI that come from the rserver, rstudio desktop, and rsession; these are all C++ and currently we haven't enabled string localization for them
+* There are strings surfaced in the UI that come from the rserver and rsession executables; these are C++ projects and currently we haven't enabled string localization for them
+
+## Qt-Based Desktop (C++ specific)
+
+* We are not localizing any UI strings contained in the C++ desktop code for the legacy QtWebEngine-based desktop IDE
 
 ## Electron UI Code
 
-* The new Electron-based RStudio desktop has some UI strings, and needs to be made localizable [tracked here](https://github.com/rstudio/rstudio/issues/10143)
+* The Electron-based RStudio desktop uses the `i18next` package to handle localized strings. The localized strings are in JSON files found in the `src/node/desktop/src/assets/locales` folder (e.g. `en.json`, `fr.json`).
 
 ## Visual Editor (panmirror)
 
