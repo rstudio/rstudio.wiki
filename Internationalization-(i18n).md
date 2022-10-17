@@ -10,6 +10,12 @@ Internationalization (on this page) refers to code techniques to make the IDE's 
 * Ideally, UI will automatically adapt to different UI text length and not be hardcoded to only fit the English text and/or localizers are provided a way to localize the actual layout (neither of these are currently implemented in much of the UI)
 * We are not localizing logging / diagnostics messages, our command-line utilities such as `rstudio-server`, or our documentation
 
+## String Localization Process
+
+* at this time we are maintaining English and French strings
+* at a suitable point in the product cycle (when all or most UI changes have been completed), use the "locdiff" tool to generate a report showing new and modified strings, as an aid in updating the French strings
+* see the README here: https://github.com/rstudio/rstudio/tree/main/src/gwt/tools/locdiff 
+
 ## GWT Code
 
 * For GWT, we use Java `.properties` files, generally at each level of the Java namespace, and `Constants` and `Messages` interfaces (the latter if string has placeholders)
