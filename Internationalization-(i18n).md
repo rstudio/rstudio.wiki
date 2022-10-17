@@ -21,7 +21,7 @@ Internationalization (on this page) refers to code techniques to make the IDE's 
     * [Usage example with placeholders](https://github.com/rstudio/rstudio/blob/a9098ab68f087082eb0bd0dbf4fec8b909f2bd18/src/gwt/src/org/rstudio/studio/client/workbench/Workbench.java#L415)
     * [Usage example without placeholders](https://github.com/rstudio/rstudio/blob/a9098ab68f087082eb0bd0dbf4fec8b909f2bd18/src/gwt/src/org/rstudio/studio/client/workbench/Workbench.java#L592)
 * We aren't yet localizing the UIBinder files, but it can be done with `.properties` files as well
-* We also aren't providing localized versions of UI icons and images (we have several that contain text, so ideally these would eventually have per-language variants)
+* We aren't currently providing localized versions of UI icons and images (we have several that contain text, so ideally these would eventually have per-language variants)
 * If you need leading whitespace in a localized string, one technique is to put a placeholder at the beginning and just pass in an empty string for that placeholder (`.properties` strings ignore leading whitespace), e.g. `"{0} This has a leading space we want to keep."`
 * [GWT i18n overview](http://www.gwtproject.org/doc/latest/DevGuideI18n.html)
 * [RStudio GWT i18n tools readme](https://github.com/rstudio/rstudio/blob/main/src/gwt/tools/i18n-helpers/README.md)
@@ -30,7 +30,12 @@ Internationalization (on this page) refers to code techniques to make the IDE's 
 
 * The source file for Menus and Commands is `Commands.cmd.xml`
 * When you build GWT (e.g. `ant`), scripts will generate/update the English property and constants files (only if Commands.cmd.xml has been modified since those files were last generated)
-* Developers modifying Commands.cmd.xml are responsible for ensuring they have done a GWT build, and must commit the modified property and constants files along with Commands.cmd.xml; failure to do so will break the build (by design)
+* Developers modifying Commands.cmd.xml are responsible for ensuring they have done a GWT build, and must commit the modified property and constants files along with Commands.cmd.xml; failure to do so will break the build (by design) with the build error:
+
+```
+ [echo] Commands.cmd.xml i18n checksum matches: false
+```
+
 
 ## UI strings in C++ Code
 
