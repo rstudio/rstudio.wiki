@@ -8,7 +8,6 @@ Developing
 - [Electron desktop](https://github.com/rstudio/rstudio/wiki/Electron-Desktop)
 - [GWT](https://github.com/rstudio/rstudio/wiki/GWT-(Google-Web-Toolkit))
 - [Internationalization (i18n)](https://github.com/rstudio/rstudio/wiki/Internationalization-(i18n))
-- [Localization](https://github.com/rstudio/rstudio/wiki/Localization)
 - [Node Native Modules](https://github.com/rstudio/rstudio/wiki/Node-Native-Modules)
 
 Issues
