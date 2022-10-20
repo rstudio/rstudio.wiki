@@ -39,7 +39,7 @@ Other workflow tags:
 ## Platforms and Areas
 
 These tags should be used to indicate where the issue (or request) lies in the product. They are mutually exclusive in most cases.
-**This is out of date.**
+**This is out of date.**. The updated list is on our [internal confluence page](https://rstudiopbc.atlassian.net/wiki/spaces/ENG/pages/123633688/Area+Owners+-+IDE+and+Workbench).
 
 | tag              | meaning                                                                                  |
 | ---              | ---                                                                                      |
