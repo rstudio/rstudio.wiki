@@ -203,7 +203,7 @@ To resolve this, ptracing by non-root users can be allowed by running:
 echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
 ```
 
-The file `/etc/sysctl.d/10-ptrace.conf` can also be modified to change this setting permenately:
+The file `/etc/sysctl.d/10-ptrace.conf` can also be modified to change this setting permanently:
 
 ```
 kernel.yama.ptrace_scope = 0
