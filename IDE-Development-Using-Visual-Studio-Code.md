@@ -145,7 +145,7 @@ The `includePath` is what you'll update with any necessary includes. The paths s
 ## Debugging C++
 
 Sample configuration for attach:
-```
+```json
         {
             "name": "(gdb) rserver",
             "type": "cppdbg",
@@ -181,6 +181,54 @@ Version: 1.4.1
 Publisher: Microsoft
 ```
 VS Marketplace Link: https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools
+
+### gdb Debugging with Remote SSH
+
+If you are attempting to debug using GDB with the configuration above and your VS Code environment is setup to develop remotely via the [Remote - SSH Extension](#remote-ssh) (common when developing with a Linux VM and running VS Code locally), you may run into some issues and errors when attempting to run the debug configuration.
+
+#### Allow ptracing by non-root users
+
+One error that may crop up when trying to debug is:
+
+```
+==== AUTHENTICATING FOR org.freedesktop.policykit.exec ===
+Authentication is needed to run `/usr/bin/gdb' as the super user
+Authenticating as: Parallels (parallels)
+Password: [1] + Stopped (tty output)       /usr/bin/pkexec "/usr/bin/gdb" --interpreter=mi --tty=${DbgTerm} 0<"/tmp/Microsoft-MIEngine-In-abwd3x5z.w1d" 1>"/tmp/Microsoft-MIEngine-Out-avlro1zq.zz5"
+You have stopped jobs.
+```
+
+To resolve this, ptracing by non-root users can be allowed by running:
+```sh
+echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+```
+
+The file `/etc/sysctl.d/10-ptrace.conf` can also be modified to change this setting permenately:
+
+```
+kernel.yama.ptrace_scope = 0
+```
+
+See [this page](https://github.com/Microsoft/MIEngine/wiki/Troubleshoot-attaching-to-processes-using-GDB) for more troubleshooting information regarding this solution.
+
+#### Running gdb with `sudo`
+
+Unfortunately, this may not be enough to get debugging working over Remote SSH. You may still see issues such as error messages attempting to attach to processes, or missing debug symbols (unable to set breakpoints or see the call stack, for example). You may also need to configure your `launch.json` to run gdb with `sudo`.
+
+Create an executable script to launch gdb with `sudo`, such as:
+
+`gdb.sh`:
+```sh
+#!/bin/bash
+sudo /usr/bin/gdb "$@"
+```
+
+Then, in your `launch.json` configuration, add the property:
+```json
+"miDebuggerPath": "$PATH_TO/gdb.sh",
+```
+
+This modification, along with the change to the `ptrace_scope` setting, should allow you to debug remotely via VS Code.
 
 ## GWT:
 ```
