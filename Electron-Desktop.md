@@ -12,7 +12,7 @@ The majority of the user interface (the JavaScript-based single-page application
 
 To build and run the Electron desktop from the ground up, a full RStudio development environment is needed (Qt is not needed, though), and you need to have built the native components such as "rsession" and run the GWT compiler (or have `ant desktop` running).
 
-As with any Electron/node project, just go into the `src/node/desktop` folder and run `npm ci` to install dependencies.
+As with any Electron/node project, just go into the `src/node/desktop` folder and run `npm ci` to install dependencies (or `npm i` to install updated dependencies).
 
 # Source Code Organization
 
