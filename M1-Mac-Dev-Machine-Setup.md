@@ -70,6 +70,8 @@ If you're familiar with setting up an Intel Mac for RStudio development, here ar
 - `cd ~/rstudio/src/gwt`
 - `./ant devmode`
   - NOTE the above `./ant` invokes a shell script named `ant` which tries to configure appropriate JDK then launches ant itself to do the build
+  - If you encounter an error like `node: No such file or directory`, you may need to install `node` and/or ensure the path to your `node` installation is correct
+     - install: `brew install node@16` (you may also need to `brew link node@16`)
 - Once the "GWT Development Mode" window appears, and the button "Launch Default Browser" is available, load http://localhost:8787 in web browser
 - You can now sign-in and run RStudio Server (use the same credentials you use to login to the Mac)
 - GWT code changes (src/gwt/...) will recompile on demand when you refresh the web browser
@@ -99,7 +101,7 @@ The Electron desktop can be built entirely M1 native (unlike Qt desktop).
 
 To build and execute RStudio Electron, you must have node.js installed and on the path. For this tutorial we'll install them directly via brew, but you might want to consider using the [node version manager](https://github.com/nvm-sh/nvm), as it will let you switch between different versions of node.
 
-- `brew install node@16`
+- `brew install node@16` (you may also need to `brew link node@16`)
 
 ### Building Electron Desktop
 
