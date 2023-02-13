@@ -154,8 +154,9 @@ To produce the Electron package:
 ## Windows
 
 For running Windows VMs on an M1 Mac, we recommend using the native ARM architecture for Windows. This has not officially been released yet, but Microsoft provides preview releases of Windows 11 on ARM64 here: https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewARM64.
+- Note: you may need to register an account for the Windows Insider Program in order to download the preview releases
 
-You can use whatever VM software you prefer/are the most comfortable with, but if you have no preference, Parallels tends to be the easiest for new users to set up.
+You can use whatever VM software you prefer/are the most comfortable with, but if you have no preference, [Parallels](https://parallels.com) tends to be the easiest for new users to set up.
 
 Once you have a Windows VM, you will need to go through all the steps detailed on [Installing Rstudio Dependencies - Windows](https://github.com/rstudio/rstudio/wiki/Installing-RStudio-Dependencies#additional-dependencies-windows).
 
