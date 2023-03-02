@@ -1,5 +1,7 @@
 ## JavaScript / TypeScript
 
+> Note: you can set up the `pre-commit` git hook to automatically run linting and formatting. Refer to the git hook setup instructions here: [git_hooks/README.md](https://github.com/rstudio/rstudio/blob/main/git_hooks/README.md)
+
 ### General
 - indent with 2 spaces
 - no line break before opening braces (types, functions, lambdas, etc)
