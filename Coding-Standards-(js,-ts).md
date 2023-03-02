@@ -9,16 +9,8 @@
 - source file names must be all lowercase and may include dashes
 - maximum line width of 120
 
-Sample `.prettierrc`:
-```
-{
-  "tabWidth": 2,
-  "printWidth": 120,
-  "trailingComma": "all",
-  "singleQuote": true,
-  "semi": true
-}
-```
+Our `.prettierrc`: https://github.com/rstudio/rstudio/blob/main/src/node/desktop/.prettierrc
+
 
 ### Naming
 - Use PascalCase for `type` names
