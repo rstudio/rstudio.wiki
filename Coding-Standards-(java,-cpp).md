@@ -127,10 +127,10 @@ All C++ and Java source files should start with the following comment header (ad
 /*
  * NameOfFile.cpp
  *
- * Copyright (C) 2021 by RStudio, PBC
+ * Copyright (C) 2023 by Posit Software, PBC
  *
- * Unless you have received this program directly from RStudio pursuant
- * to the terms of a commercial license agreement with RStudio, then
+ * Unless you have received this program directly from Posit Software pursuant
+ * to the terms of a commercial license agreement with Posit Software, then
  * this program is licensed to you under the terms of version 3 of the
  * GNU Affero General Public License. This program is distributed WITHOUT
  * ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING THOSE OF NON-INFRINGEMENT,
@@ -140,7 +140,7 @@ All C++ and Java source files should start with the following comment header (ad
  */
 ```
  
-Set the copyright date to the current year. We update it once a year with a script so that the copyright dates are the same on all files.
+Set the copyright date to the current year when creating a new file.
 
 ## Java
 
