@@ -16,9 +16,11 @@ The R session processes, or R sessions, are responsible for executing any R code
 ### Desktop
 As you can see from the diagram below, the RStudio Desktop architecture, while still multi-process, is significantly simpler. The main differences between RStudio Server and RStudio Desktop are the apparent lack of a web browser and the existence of only one R session.
 
-The R session in RStudio Desktop has the same responsibilities as each R session in RStudio Server. Since there can only be one user, there is no need for more R sessions. The "Desktop" process, on the other hand, does have the same responsibilities as the "Server" process, but it also is responsible for acting as the web browser and displaying a GUI. This is achieved using QtWebEngine. [See here for more details on QtWebEngine](https://doc.qt.io/qt-5.12/qtwebengine-overview.html).
+The R session in RStudio Desktop has the same responsibilities as each R session in RStudio Server. Since there can only be one user, there is no need for more R sessions. The "Desktop" process, on the other hand, does have the same responsibilities as the "Server" process, but it also is responsible for acting as the web browser and displaying a GUI.
 
-> Note: We are in the process of moving away from QtWebEngine and replacing it with Electron. [See here for more details on the Electron project](https://github.com/rstudio/rstudio/wiki/Electron-Desktop).
+Starting with RStudio version 2022.12.0+353 (Elsbeth Geranium) this is achieved using [Electron](https://www.electronjs.org/).
+
+In older versions, this was achieved using QtWebEngine. [See here for more details on QtWebEngine](https://doc.qt.io/qt-5.12/qtwebengine-overview.html).
 
 ![RStudio Desktop Architecture](images/RStudioDesktopArch.png "RStudio Desktop Arch")
 
