@@ -398,7 +398,7 @@ Then you just need to call `myRpcFunction` from the class that is called by the 
 /*
  * MyModule.java
  *
- * Copyright (C) 2019 by Posit Software, PBC.
+ * Copyright (C) 2023 by Posit Software, PBC.
  *
  * Unless you have received this program directly from Posit Software pursuant
  * to the terms of a commercial license agreement with Posit Software, then
