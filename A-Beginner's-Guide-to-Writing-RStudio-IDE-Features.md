@@ -116,10 +116,10 @@ To add a module to RStudio, you will need to create an initialization function f
 /*
  * SessionMyModule.hpp
  *
- * Copyright (C) 2019 by RStudio, Inc.
+ * Copyright (C) 2023 by Posit Software, PBC.
  *
- * Unless you have received this program directly from RStudio pursuant
- * to the terms of a commercial license agreement with RStudio, then
+ * Unless you have received this program directly from Posit Software pursuant
+ * to the terms of a commercial license agreement with Posit Software, then
  * this program is licensed to you under the terms of version 3 of the
  * GNU Affero General Public License. This program is distributed WITHOUT
  * ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING THOSE OF NON-INFRINGEMENT,
@@ -174,10 +174,10 @@ Below is an example of calling `myNewFunction` from inside a helper function in 
 /*
  * SessionMyModule.cpp
  *
- * Copyright (C) 2019 by RStudio, Inc.
+ * Copyright (C) 2023 by Posit Software, PBC.
  *
- * Unless you have received this program directly from RStudio pursuant
- * to the terms of a commercial license agreement with RStudio, then
+ * Unless you have received this program directly from Posit Software pursuant
+ * to the terms of a commercial license agreement with Posit Software, then
  * this program is licensed to you under the terms of version 3 of the
  * GNU Affero General Public License. This program is distributed WITHOUT
  * ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING THOSE OF NON-INFRINGEMENT,
@@ -340,10 +340,10 @@ Now suppose that you want to call the `my_rpc_function` that was defined in an e
 /*
  * MyModuleOperations.java
  *
- * Copyright (C) 2019 by RStudio, Inc.
+ * Copyright (C) 2023 by Posit Software, PBC.
  *
- * Unless you have received this program directly from RStudio pursuant
- * to the terms of a commercial license agreement with RStudio, then
+ * Unless you have received this program directly from Posit Software pursuant
+ * to the terms of a commercial license agreement with Posit Software, then
  * this program is licensed to you under the terms of version 3 of the
  * GNU Affero General Public License. This program is distributed WITHOUT
  * ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING THOSE OF NON-INFRINGEMENT,
@@ -398,10 +398,10 @@ Then you just need to call `myRpcFunction` from the class that is called by the 
 /*
  * MyModule.java
  *
- * Copyright (C) 2019 by RStudio, Inc.
+ * Copyright (C) 2019 by Posit Software, PBC.
  *
- * Unless you have received this program directly from RStudio pursuant
- * to the terms of a commercial license agreement with RStudio, then
+ * Unless you have received this program directly from Posit Software pursuant
+ * to the terms of a commercial license agreement with Posit Software, then
  * this program is licensed to you under the terms of version 3 of the
  * GNU Affero General Public License. This program is distributed WITHOUT
  * ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING THOSE OF NON-INFRINGEMENT,
