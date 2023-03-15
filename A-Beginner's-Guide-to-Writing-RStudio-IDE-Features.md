@@ -145,7 +145,7 @@ namespace my_module {
 }
 ```
 
-You may add other things to your header file as you find the need, but keep in mind that it is a good idea to keep your headers as minimal as possible and avoid including other headers wherever possible to avoid polluting translation units. You can find more guidance in the [[Coding Standards|Coding-Standards]] document.
+You may add other things to your header file as you find the need, but keep in mind that it is a good idea to keep your headers as minimal as possible and avoid including other headers wherever possible to avoid polluting translation units. You can find more guidance in the [[Coding Standards|Coding-Standards-(java,-cpp)]] document.
 
 Later you'll want to add things to your `initialize` function, but for now it should be enough to just return `Success()` (include from `"core/Error.hpp"`)
 
