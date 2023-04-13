@@ -52,6 +52,64 @@ More on Electron process model and preload scripts here: https://www.electronjs.
 
 The coding style is defined via a prettier. Run `npm run format` to ensure all sources match the expected style.
 
+# Logging
+
+## In startup code (before logging has been initialized)
+
+Use [`console` instance methods](https://developer.mozilla.org/en-US/docs/Web/API/console#instance_methods) in startup code that runs before logging is initialized.
+
+* e.g. `console.log()`, `console.error()`, etc.
+
+An example of logging from startup code in `src/node/desktop/src/main/args-manager.ts`:
+
+```typescript
+import { safeError } from '../core/err';
+
+console.log('  --version          Display RStudio version');
+console.error(safeError(error));
+```
+
+## In main process code (after logging has been initialized)
+
+Use [Logger interface methods](https://github.com/rstudio/rstudio/blob/main/src/node/desktop/src/core/logger.ts) (definitions in [winston-logger](https://github.com/rstudio/rstudio/blob/main/src/node/desktop/src/core/winston-logger.ts)) in the main process code once logging has been initialized.
+
+This is generally what we want to use, since it pays attention to the `--log-level` and also logs to a file.
+
+* e.g. `logger().logInfo()`, `logger().logError()`, etc.
+
+An example of logging from main process code in `src/node/desktop/src/main/gwt-callback.ts`:
+
+```typescript
+import { logger } from '../core/logger';
+
+logger().logError(error);
+```
+
+## In `preload` scripts or the renderer process
+
+Use [Logger Bridge helpers](https://github.com/rstudio/rstudio/blob/main/src/node/desktop/src/renderer/logger-bridge.ts), which will then be invoked as regular logging calls in the main process via the `ContextBridge` mechanism.
+
+* e.g. `logString(level, message)` and `logError(error)`
+
+An example of logging from preload in `src/node/desktop/src/renderer/preload.ts`:
+
+```typescript
+import { getDesktopLoggerBridge, logString } from './logger-bridge';
+
+logString('debug', `[preload] ignoring unsupported apiKey: '${apiKey}'`);
+```
+
+An example of logging from renderer code in `src/node/desktop/src/ui/widgets/choose-r/load.ts`:
+
+```typescript
+import { logString } from '../../renderer-logging';
+
+logString('debug', `Error occurred when trying to browse for R: ${err}`);
+```
+
+Currently not being used, but you can also do logging from any code running in the renderer (e.g. GWT code, dev tools console), via: `window.desktopLogger.logString()`. This would only work for Electron desktop so would require additional logic to prevent invocation on Server or Qt desktop.
+
+
 # Error Handling
 
 General guidance:
