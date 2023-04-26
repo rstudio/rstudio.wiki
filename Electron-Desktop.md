@@ -154,3 +154,19 @@ This means the version of R used is the wrong architecture. You can use RSwitch 
 * Check the release notes for each build by looking at this URL: [https://releases.electronjs.org/](https://releases.electronjs.org/) (it's also nice to link the release notes in the PR)
 
 Patch releases are lower risk to upgrade to. Major and minor updates may be riskier to adopt so ensure there is enough time before release to upgrade and test.
+
+# Environment Variables
+
+These environment variables may be set to help with the development, testing, and troubleshooting of certain features.
+
+| Variable                       | Values                      | Default | Description                                                                                                   |
+| ------------------------------ | --------------------------- | ------- | ------------------------------------------------------------------------------------------------------------- |
+| RSTUDIO_ENABLE_CRASHPAD        | 1, true, 0, false           | false   | When enabled, an Electron crash saves a dump file                                                             |
+| RSTUDIO_DESKTOP_PROMPT_FOR_R   | any string                  | empty   | When non-empty, the Choose R dialog will be displayed at launch (Windows only)                                |
+| RSTUDIO_QUERY_FONTS            | 1, true, 0, false           | true    | When set to false, skip querying for fonts                                                                    |
+| RSTUDIO_DESKTOP_MODAL_DEVTOOLS | any string                  | empty   | When non-empty, Chrome devtools will be displayed for standalone modal dialogs such as Choose R and Licensing |
+| RS_LOG_CONF_FILE               | path to logging.conf        | empty   | Locate logging.conf in a non-standard location                                                                |
+| RS_LOG_LEVEL                   | error, warning, info, debug | error   | Controls logging level                                                                                        |
+| RSTUDIO_DESKTOP_LOG_LEVEL      | error, warning, info, debug | error   | Controls logging level (synonym for RS_LOG_LEVEL)                                                                                                              |
+| RS_NO_SPLASH                   | any string                  | empty   | When non-empty, suppress the splash screen at startup                                                         |
+| RS_SPLASH_DELAY                | integer                     | 500     | Delay before showing splash screen, in milliseconds                                                           |
