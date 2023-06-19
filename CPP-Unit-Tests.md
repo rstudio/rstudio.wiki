@@ -71,3 +71,54 @@ Note that, unlike tests written in C++, R tests do not need to be compiled. You 
 
 [Valgrind](http://valgrind.org/) is a useful tool for detecting memory problems and other bad runtime behavior. If you pass any arguments to `rstudio-tests` other than those listed here, the script will run the tests under Valgrind and pass Valgrind the arguments you give it.
 
+## CPP Test Section Output
+
+For **temporary** debugging purposes, it's possible to edit [catch.hpp](https://github.com/rstudio/rstudio/blob/main/src/cpp/tests/cpp/tests/vendor/catch.hpp) to print out the test section and location. The output will look something like this:
+
+```
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2023-06-19T21:01:25.297Z] catch-unit-tests is a Catch v2.13.8 host application.
+
+[2023-06-19T21:01:25.297Z] Run with -? for options
+
+[2023-06-19T21:01:25.297Z] 
+
+[2023-06-19T21:01:25.297Z] -------------------------------------------------------------------------------
+
+[2023-06-19T21:01:25.297Z] ConsoleProcessInfo
+
+[2023-06-19T21:01:25.297Z] -------------------------------------------------------------------------------
+
+[2023-06-19T21:01:25.297Z] linux-pipeline/main/src/cpp/session/SessionConsoleProcessInfoTests.cpp:94
+
+[2023-06-19T21:01:25.297Z] ...............................................................................
+
+...
+
+[2023-06-19T21:01:26.317Z] -------------------------------------------------------------------------------
+
+[2023-06-19T21:01:26.317Z] Session Suspend Filters
+
+[2023-06-19T21:01:26.317Z] -------------------------------------------------------------------------------
+
+[2023-06-19T21:01:26.317Z] linux-pipeline/main/src/cpp/session/SessionSuspendFilterTests.cpp:50
+
+[2023-06-19T21:01:26.317Z] ...............................................................................
+
+...
+[2023-06-19T21:01:27.846Z] -------------------------------------------------------------------------------
+
+[2023-06-19T21:01:27.846Z] SessionFind
+
+[2023-06-19T21:01:27.846Z] -------------------------------------------------------------------------------
+
+[2023-06-19T21:01:27.846Z] linux-pipeline/main/src/cpp/session/modules/SessionFindTests.cpp:57
+
+[2023-06-19T21:01:27.846Z] ...............................................................................
+...
+```
+
+See commit: https://github.com/rstudio/rstudio/commit/96b0fcbd6da362450415c764565e82a3a2152dd1 on how to enable this.
+
+Since this file was merged from multiple files, we want to avoid making actual edits to the file. So please revert any changes to this file once you're done debugging! :)
