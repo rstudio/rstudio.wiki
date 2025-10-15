@@ -2,9 +2,7 @@
 
 The RStudio IDE is a single-page web application. It is distributed both as a Linux server application (RStudio Server / RStudio Workbench) and a desktop application (Windows, Mac, Linux). More details here: [Understanding the Architecture](https://github.com/rstudio/rstudio/wiki/A-Beginner's-Guide-to-Writing-RStudio-IDE-Features#understanding-the-architecture).
 
-RStudio Server/Workbench is used via a web browser pointed at the server; RStudio Desktop is displayed in what is essentially a custom Chromium-based web browser and local server in one. Currently this is built using QtWebEngine (the sources live in `src/cpp/desktop`).
-
-The Electron desktop (under development) replaces QtWebEngine with Electron. The sources live in `src/node/desktop`; it is written primarily in TypeScript.
+RStudio Server/Workbench is used via a web browser pointed at the server; RStudio Desktop is built using Electron. It used to use QtWebEngine but this changed several years ago.
 
 The majority of the user interface (the JavaScript-based single-page application shown inside the window frame) is built from the exact same sources (Java/GWT transpiled to JavaScript) as existing RStudio Desktop and RStudio Server. The same is true for the `rsession.exe` code (C++/R).
 
